@@ -1,0 +1,14 @@
+{
+  "identifier": "0be0f2ef-0518-42aa-b1a4-0da972b3d174",
+  "session_id": "20230223",
+  "session_start_time": "2023-02-23 13:54:01-05:00",
+  "description": "Data from macaque performing a task",
+  "subject_id": "Lalo",
+  "unit_count": 52,
+  "trial_count": 1022,
+  "processing_modules": [
+    "ecephys"
+  ],
+  "source_dandiset": "001435",
+  "source_asset_path": "sub-Lalo/sub-Lalo_ses-20230223.nwb"
+}
