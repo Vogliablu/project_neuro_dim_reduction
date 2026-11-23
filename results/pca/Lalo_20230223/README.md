@@ -57,10 +57,14 @@ Source: https://github.com/jazlab/RC_SR_NV_SBY_MJ_2025/tree/34ed82a7f34137da3d8e
 
 ## Output files
 
+Exact created-file inventory: `created_files.txt`. Output checksums: `output_checksums.json`.
+
+- `README.md`
 - `all_columns_event_audit.csv`
 - `behavior_alignment.json`
 - `behavior_clock_residuals.csv`
 - `column_qc.csv`
+- `created_files.txt`
 - `environment.txt`
 - `event_validation_coverage_90.csv`
 - `event_validation_coverage_95.csv`
@@ -71,8 +75,10 @@ Source: https://github.com/jazlab/RC_SR_NV_SBY_MJ_2025/tree/34ed82a7f34137da3d8e
 - `mean_trajectories.csv`
 - `missingness_summary.json`
 - `normalization_qc.csv`
+- `notebook_validation.json`
 - `nwb_schema.json`
 - `original_label_retention.csv`
+- `output_checksums.json`
 - `pca_choice_fdbk_trajectories.png`
 - `pca_choice_fdbk_trajectories.svg`
 - `pca_explained_variance.png`

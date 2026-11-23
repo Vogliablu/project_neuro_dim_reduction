@@ -1,4 +1,29 @@
 {
-  "status": "validating",
-  "pca_permitted": false
+  "status": "complete",
+  "pca_permitted": true,
+  "input_sha256": "ae28883797d37284887ed637fcad84fa28cd71e43d8c4a37b8ca6f13bf33d7fc",
+  "n_trials": 1003,
+  "n_neural_columns": 7,
+  "array_columns": [
+    0,
+    2,
+    12,
+    13,
+    18,
+    21,
+    27
+  ],
+  "nwb_spike_rows": [
+    1,
+    6,
+    19,
+    20,
+    28,
+    34,
+    44
+  ],
+  "n_event_checks": 2006,
+  "all_column_event_conflicts": 2,
+  "pc1_fraction": 0.1555023937773593,
+  "pc1_pc2_fraction": 0.30166734621196656
 }
