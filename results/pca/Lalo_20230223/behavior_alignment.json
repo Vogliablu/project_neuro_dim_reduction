@@ -1,0 +1,39 @@
+{
+  "matched_columns": [
+    "attention_full",
+    "attention_full_L",
+    "better_choice",
+    "choice_a0",
+    "choice_a1",
+    "difficulty",
+    "history",
+    "n_pre_switch_actor",
+    "player",
+    "pos_in_block",
+    "pos_in_block_obj",
+    "reward",
+    "touched_polls",
+    "trial_num"
+  ],
+  "clock_fits": {
+    "choice": {
+      "slope": 1.000000622284525,
+      "intercept_seconds": 77.2731638974973,
+      "maximum_absolute_residual_seconds": 0.08884663562275819,
+      "all_rows_nearest_match": true
+    },
+    "fdbk": {
+      "slope": 1.000000503074319,
+      "intercept_seconds": 77.2788221782501,
+      "maximum_absolute_residual_seconds": 0.09270648030178563,
+      "all_rows_nearest_match": true
+    }
+  },
+  "player_meanings_for_Lalo": {
+    "0": "observer",
+    "1": "actor"
+  },
+  "labels_source": "pyTdr/tdrGetTaskVars.py:get_task_vars; pyTdr/tdrLoadSessionData.py:get_rates_per_unit",
+  "time_coordinate": "bin left edges; -3.0 to 2.9 s, final edge +3.0 s",
+  "clock_caveat": "Separate clocks; row correspondence verified, no millisecond synchronization claim"
+}

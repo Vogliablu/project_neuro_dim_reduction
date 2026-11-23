@@ -1,0 +1,92 @@
+{
+  "repository": "https://github.com/jazlab/RC_SR_NV_SBY_MJ_2025",
+  "commit": "34ed82a7f34137da3d8e97347140a4f9ef4353d7",
+  "retrieved_date": "2026-11-23",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "e137dfcef930d4bc8eea9fc503c118f2cdcfa8b6437277a2754c4a25aed88b90",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e810a789c5b46199b06fdfe8be0104e56b10e09acbbe979b0d0ce8686b39666e",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/README.md"
+    },
+    {
+      "path": "behavior/trial_info_utils.py",
+      "sha256": "096a8a919e0cef9e62743d7221f890d92242196d35105389f5b9632bfd404a23",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/behavior/trial_info_utils.py"
+    },
+    {
+      "path": "dandiset_metadata.json",
+      "sha256": "abb7c69e40b0f9c1f7aaeaf6541c1380ef803c54d987455462de985654e8a705",
+      "url": "https://api.dandiarchive.org/api/dandisets/001435/versions/draft/"
+    },
+    {
+      "path": "data/master_list_L.csv",
+      "sha256": "227d5c548740d7dffc72c358010d7b834dbdc158dcdacbb0db40f7045c213dcb",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/data/master_list_L.csv"
+    },
+    {
+      "path": "data/master_list_O.csv",
+      "sha256": "9c5e85a134640e4da648518c0610ba80c15600120fbeeafff51bc6f713606114",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/data/master_list_O.csv"
+    },
+    {
+      "path": "data/social_O_L/20230223/results/moog_events/trial_info.csv",
+      "sha256": "812404d65f4445f7f90a94aac39b949f56f97aa6bb6731aac81d7c01c3d007be",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/data/social_O_L/20230223/results/moog_events/trial_info.csv"
+    },
+    {
+      "path": "data/subject_names.csv",
+      "sha256": "9da653f94b8cad554f81d98c51c8aa8b3e1c1d2616287a33d25a50c8c808132d",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/data/subject_names.csv"
+    },
+    {
+      "path": "pyTdr/tdrGetTaskVars.py",
+      "sha256": "f95d195b339b8df10453814089d682d4a9690ac7e0df9086ddab5d8296ec2114",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrGetTaskVars.py"
+    },
+    {
+      "path": "pyTdr/tdrLoadAccData.py",
+      "sha256": "d2d9e93f7182dd24e6d65c7f6840d2f890dd90a153c9812cd148e866ccb257f2",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrLoadAccData.py"
+    },
+    {
+      "path": "pyTdr/tdrLoadSessionData.py",
+      "sha256": "77a90e2115ef395adaf564bc26a56330830db47c3ad4a61f41073c777902bc55",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrLoadSessionData.py"
+    },
+    {
+      "path": "pyTdr/tdrUpdateBehavior.py",
+      "sha256": "b28d3c8cc0793bdc5f8d61060fbb630ad4de70c1b63fb9ef1e5f44081a6fb4b3",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrUpdateBehavior.py"
+    },
+    {
+      "path": "single_unit/create_master_list.py",
+      "sha256": "0f64b240fff66d0ccdd0413961d15986d2fa1ef184c0af931e6d1245e49fc344",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/single_unit/create_master_list.py"
+    },
+    {
+      "path": "spikes/spike_utils.py",
+      "sha256": "dd5c1e46dcb282ded372b3fc53e12ed1ff5740735067f054860a522ab54d4996",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/spikes/spike_utils.py"
+    },
+    {
+      "path": "utils/LoadSession.py",
+      "sha256": "df7f1be3697536414e991eb587c6d33f1b8c9c61f89f85b1a0b84d7bd2fe9675",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/utils/LoadSession.py"
+    },
+    {
+      "path": "utils/get_session_info.py",
+      "sha256": "8390c971d4d6928f7a037688410040102eb69228a09fca4fc023318d7bebaf04",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/utils/get_session_info.py"
+    },
+    {
+      "path": "utils/makeTrigInfo.py",
+      "sha256": "560980189c50048b7e3ad9356bed7cb69b64a025d224efeb1ef9601db1e7247b",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/utils/makeTrigInfo.py"
+    }
+  ]
+}

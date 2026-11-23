@@ -1,0 +1,8 @@
+array_column,nwb_spike_row,nwb_unit_id,annotation_unit_name_unverified,annotation_quality_unverified,actual_spike_count,annotation_n_spikes_unverified
+0,1,1,5,mua,140876,19871.0
+2,6,6,11,mua,33796,12364.0
+12,19,19,26,mua,106110,115917.0
+13,20,20,27,mua,40737,110417.0
+18,28,28,36,mua,40107,41333.0
+21,34,34,44,good,38929,75672.0
+27,44,44,55,good,11457,40733.0

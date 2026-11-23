@@ -1,5 +1,21 @@
 # PCA / demixed PCA / TDR: project roadmap
 
+## Current single-session implementation (2026-11-23)
+
+Use `scripts/06_preprocessing_pca.py` and
+`notebooks/02_preprocessing_pca.ipynb` for the audited Lalo 2023-02-23 PCA.
+The reusable modules are in `src/project_neuro/`. The implementation verifies
+the actual array axes through exact spike fingerprints, maps all 30 columns
+to NWB spike rows, and checks common event timing before fitting the primary
+7-column, 1,003-trial population. Choice and feedback use the same normalization
+and PCA basis. Missingness, alternative inclusion rules, and annotation
+limitations are recorded in `results/pca/Lalo_20230223/README.md`.
+
+The older steps and scripts below are historical planning/scaffolding.
+Do not use their assumed role codes or conversion settings for this session.
+Original cluster quality remains unverified; broader populations require
+their own event checks. dPCA and TDR remain deferred.
+
 ## Scientific aim
 
 Use the ACC neural recordings from Chen et al. (2026), DOI 10.1038/s41586-025-09885-0,

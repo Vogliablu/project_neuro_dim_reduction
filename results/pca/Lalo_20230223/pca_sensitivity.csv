@@ -1,0 +1,5 @@
+minimum_column_coverage,normalization,status,n_columns,n_trials,pc1_fraction,pc1_pc2_fraction,failed_trial_epochs
+0.98,center,complete,7,1003,0.4295331679594551,0.6810008095171358,
+0.98,zscore,complete,7,1003,0.1555023937773593,0.30166734621196656,
+0.95,zscore,blocked: exact shared event alignment fails,11,952,,,1.0
+0.9,zscore,complete,13,879,0.0880733626418146,0.17446384833213416,
