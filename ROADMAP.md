@@ -1,0 +1,263 @@
+# PCA / demixed PCA / TDR: project roadmap
+
+## Scientific aim
+
+Use the ACC neural recordings from Chen et al. (2026), DOI 10.1038/s41586-025-09885-0,
+to determine whether population dynamics and coding axes differ between actor and observer,
+and whether outcome representations converge onto a common switch-evidence (SE) dimension.
+
+**Important:** DANDI:001435 is ~804 GiB across 101 assets. Avoid downloading the entire archive.
+The group ZIP contains *code only*; it does not contain the NumPy/CSV neural data referred
+to by the existing Fisher-information scripts.
+
+## Phases / deliverables
+
+| Phase | Action | Pass criterion / output |
+|---|---|---|
+| 0 - Data | Inventory DANDI; obtain one selected single-session NWB file *or* existing team's trials.csv, feedback.npy. | Confirm true event labels, unit IDs, role/outcome encoding, and time axis; record raw provenance. |
+| 1 - QC | Separate by monkey and recording session; map trial events; check units, spike coverage, class counts, missingness, temporal drift. | QC table, trial counts; no mixing non-simultaneous neurons in a covariance matrix. |
+| 2 - PCA | Build firing-rate matrix, use common normalization and conditions; fit PCA to task-evoked condition means; project trajectories and scree plot. | PC trajectories for actor and observer × reward; explained variance and confidence estimates. |
+| 3 - dPCA | Marginalize across time, role and outcome, estimate demixed axes by reduced-rank regression; cross-validate on held-out trials. | Time, role, outcome, interaction components; marginalization reconstruction and shuffled-null controls. |
+| 4 - TDR | Regress standardized outcome-window activity on unrewarded/rewarded and left/right choice separately for actor and observer. Derive SE from distance to future behavioral switch. | Actor outcome, observer outcome and SE vectors; pairwise angles with split-half intervals and behavior linking. |
+| 5 - Replicate | Repeat across recording sessions and monkeys; balance conditions and compare across task epochs. | Session-level summary, uncertainty, exploratory vs confirmatory distinction, reproducible final plots. |
+
+## Crucial methodological decisions
+
+- **Population identity:** neuron columns must refer to simultaneously recorded units *within a single session/subject*. Do not pool 1,628 units into one instantaneous population.
+- **Outcome epoch for paper-matched TDR:** 600 ms *after* outcome. For the first PCA pass, use 0.0–0.6 seconds after outcome, and optionally [-0.6,1.0] for trajectories. The original paper estimated rates using sliding 100-ms windows shifted by 10 ms, then used 600-ms analysis windows. The group's current preprocessed arrays appear to use a different 10 Hz binning convention (`--start -2.95`, `--fps 10`); verify that alignment before using it.
+- **Condition counts:** role × outcome is a 2×2 design. Use balanced counts for descriptive PCA and dPCA; report if an outcome cell is too small. Actor/observer trial assignment is not identical to the identity of the person being recorded.
+- **TDR source:** Chen et al., Methods, equations (7)–(9): `Z = beta_outcome * I_unrewarded + beta_choice * I_left_right + intercept` (fit actor and observer separately). `Z = beta_SE * N_preswitch + beta_choice * I_left_right + intercept` for SE. `N_preswitch` is -1, -2 or -3 (capped), based on distance to the next behavioral switch.
+- **Angles:** `acos(dot(a,b)/(||a|| ||b||))`, measured between independently estimated coding vectors. Don't orthogonalize actor/observer/SE against each other: that would force the target angles to 90° by construction. Fit with held-out trials, check sign conventions, and report split-half confidence intervals.
+- **Interpretation:** PCA explains variance, not accumulated evidence; dPCA separates chosen task marginalizations, not causal mechanisms; TDR axes are correlational, not proof of a line attractor.
+- **Validation:** use trial-held-out evaluation, not a test set reused to choose units or hyperparameters. Compare session-by-session; consider class imbalance, spike history/nonstationarity, and finite-sample noise.
+
+
+## Steps on your own internet-connected machine
+
+### 1. Create the Python environment
+
+Open a terminal inside the `neural_population_project` directory.
+
+Install `uv` first if it is not already installed:
+https://docs.astral.sh/uv/getting-started/installation/
+
+Create a virtual environment using Python 3.11:
+
+```bash
+uv venv --python 3.11
+```
+
+This creates a `.venv` directory.
+
+### 2. Install dependencies
+
+Install the project requirements:
+
+```bash
+uv pip install -r requirements.txt
+```
+
+Install the additional packages for downloading and reading DANDI recordings:
+
+```bash
+uv pip install dandi pynwb
+```
+
+No manual activation of `.venv` is necessary when using `uv run`.
+
+### 3. Inspect the DANDI dataset
+
+Generate an inventory of available recording files:
+
+```bash
+uv run --no-project python scripts/01_dandi_inventory.py \
+  --output data/dandi_manifest.csv \
+  --limit-gib 5
+```
+
+This command:
+- Queries DANDI dataset 001435.
+- Lists available recording assets and file sizes.
+- Saves the inventory to `data/dandi_manifest.csv`.
+- Suggests a download command for the smallest asset under 5 GiB, if one exists.
+
+**Important:** This step does not download the neural recordings.
+
+Do not automatically download the smallest file. First verify that it contains suitable neural recordings, including spike times, unit identifiers, and relevant behavioral metadata.
+
+### 4. Download one recording session
+
+After selecting a suitable NWB asset from the inventory, download it using the DANDI CLI.
+
+The inventory script prints an example download command. Run the command with `uv run`:
+
+```bash
+uv run --no-project dandi download \
+  --output-dir data/raw \
+  "https://api.dandiarchive.org/api/assets/bf139096-32cf-4df9-9fe9-83664e3e0a6a/download/"
+```
+
+Replace `SELECTED_ASSET_DOWNLOAD_URL` with the actual URL printed by the inventory script. I first chose the lightest one to test the pipeline actually works.
+
+Do not download the entire DANDI dataset. Start with one suitable recording session.
+
+
+
+download another sample, because the first one had no sessions
+```bash
+ASSET_URL=$(uv run --no-project python -c '
+import pandas as pd
+df = pd.read_csv("data/dandi_manifest.csv")
+print(df.loc[
+    df["path"] == "sub-Lalo/sub-Lalo_ses-20230223.nwb",
+    "download_url"
+].iloc[0])
+')
+
+uv run --no-project dandi download \
+  --output-dir data/raw \
+  "$ASSET_URL"
+```
+
+### 5. Inspect the downloaded NWB file
+
+Once the recording is downloaded, inspect its structure:
+
+```bash
+uv run --no-project python scripts/02_inspect_nwb.py \
+  data/raw/sub-Lalo_ses-20230216_ecephys.nwb
+```
+
+```bash
+uv run --no-project python scripts/02_inspect_nwb.py \
+  data/raw/sub-Lalo_ses-20230223.nwb
+```
+
+
+Verify:
+- Recorded neurons and unit identifiers.
+- Spike timestamps.
+- Trial metadata.
+- Actor/observer roles.
+- Reward/no-reward conditions.
+- Left/right choices.
+- Event timestamps.
+- Session and subject identifiers.
+
+**Stop here before converting the data.**
+
+The actual NWB schema must be inspected before selecting event and condition column names.
+
+### 6. Convert NWB data into analysis arrays
+
+Only after confirming the NWB metadata, run:
+
+```bash
+uv run --no-project python scripts/02b_nwb_to_arrays.py \
+  --nwb path/to/downloaded_session.nwb \
+  --event-column VERIFIED_OUTCOME_TIME_FIELD \
+  --role-column VERIFIED_ROLE_FIELD \
+  --reward-column VERIFIED_OUTCOME_FIELD \
+  --choice-column VERIFIED_CHOICE_FIELD \
+  --subject M1 \
+  --session SESSION_ID \
+  --out data/converted
+```
+
+The capitalized values are placeholders. Replace them with the verified field names from the NWB file.
+
+This conversion script has not yet been validated end-to-end on the real dataset.
+
+### 7. Run the population analysis
+
+After verifying the converted arrays:
+
+```bash
+uv run --no-project python scripts/04_population_analysis.py \
+  --trials data/converted/trials.csv \
+  --feedback data/converted/feedback.npy \
+  --subject M1 \
+  --session SESSION_ID \
+  --out results/session_1
+```
+
+Replace `SESSION_ID` with the actual session identifier.
+
+This performs the available baseline population analyses, including PCA, exploratory demixing, and TDR when the required behavioral labels exist.
+
+Canonical dPCA and full cross-validated TDR analyses require further validation.
+
+### Alternative: use the group's preprocessed neural arrays
+
+If teammates already have `trials.csv` and `feedback.npy`, the DANDI download and NWB conversion steps can be skipped.
+
+First validate the arrays:
+
+```bash
+uv run --no-project python scripts/03_import_group_arrays.py \
+  --trials path/to/trials.csv \
+  --feedback path/to/feedback.npy
+```
+
+Then run the population analysis:
+
+```bash
+uv run --no-project python scripts/04_population_analysis.py \
+  --trials path/to/trials.csv \
+  --feedback path/to/feedback.npy \
+  --subject M1 \
+  --session SESSION_ID \
+  --out results/M1_SESSION_ID \
+  --time-start -2.95 \
+  --fps 10
+```
+
+**Important:** The values `--time-start -2.95` and `--fps 10` come from the group's existing Fisher-information scripts. Verify them against the actual preprocessing pipeline before interpreting results.
+
+### 8. Run the synthetic tests (optional)
+
+The starter project includes simulated neural data for testing the analysis code.
+
+Generate synthetic data:
+
+```bash
+uv run --no-project python scripts/05_make_synthetic_demo.py \
+  --out data/synthetic
+```
+
+Run the analysis:
+
+```bash
+uv run --no-project python scripts/04_population_analysis.py \
+  --trials data/synthetic/trials.csv \
+  --feedback data/synthetic/feedback.npy \
+  --subject M1 \
+  --session DEMO \
+  --out results/synthetic \
+  --synthetic
+```
+
+Run the mathematical unit tests:
+
+```bash
+uv run --no-project python -m pytest -q tests/test_math.py
+```
+
+These tests verify basic code functionality. They do not establish any empirical neuroscience findings.
+
+### Immediate next milestone
+
+For now, complete Steps 1–3 only.
+
+Inspect the terminal output of the DANDI inventory before selecting and downloading a recording.
+
+The immediate goal is to obtain one valid neural recording session and produce the first real PCA analysis.
+cripts/02b_nwb_to_arrays.py` with EXPLICIT confirmed field mappings (not guessed NWB columns).
+
+## References
+
+- Chen et al. (2026), Nature, DOI: 10.1038/s41586-025-09885-0, Fig. 3 & Fig. 4, Methods.
+- Mante et al. (2013), Nature, context-dependent computation, targeted dimensionality reduction.
+- Kobak et al. (2016), eLife, demixed principal component analysis.
+- DANDI, https://dandiarchive.org/dandiset/001435
+- Authors' code: https://github.com/jazlab/RC_SR_NV_SBY_MJ_2025 (`pyTdr/`)

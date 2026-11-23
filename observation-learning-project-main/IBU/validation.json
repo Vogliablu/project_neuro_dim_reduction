@@ -1,0 +1,60 @@
+{
+  "model": "IBU",
+  "unit_tests_passed": 7,
+  "original_model_comparison": "Full chronological input; saved repeat 1 fold 1 parameters for each subject/target role; predictions, posterior/prior, likelihood and analytic gradients compared.",
+  "original_comparisons": [
+    {
+      "subject": "Lalo",
+      "role": "Actor",
+      "n_chronological_rows": 39580,
+      "n_likelihood_targets": 19872,
+      "max_probability_difference": 1.6653345369377348e-16,
+      "max_posterior_logodds_difference": 0.0,
+      "nll_difference": 0.0,
+      "max_gradient_difference": 1.1368683772161603e-13
+    },
+    {
+      "subject": "Lalo",
+      "role": "Observer",
+      "n_chronological_rows": 39580,
+      "n_likelihood_targets": 19664,
+      "max_probability_difference": 1.1102230246251565e-16,
+      "max_posterior_logodds_difference": 0.0,
+      "nll_difference": 0.0,
+      "max_gradient_difference": 1.865174681370263e-13
+    },
+    {
+      "subject": "Offenbach",
+      "role": "Actor",
+      "n_chronological_rows": 39580,
+      "n_likelihood_targets": 19664,
+      "max_probability_difference": 1.1102230246251565e-16,
+      "max_posterior_logodds_difference": 0.0,
+      "nll_difference": 0.0,
+      "max_gradient_difference": 1.3677947663381929e-13
+    },
+    {
+      "subject": "Offenbach",
+      "role": "Observer",
+      "n_chronological_rows": 39580,
+      "n_likelihood_targets": 19872,
+      "max_probability_difference": 5.551115123125783e-17,
+      "max_posterior_logodds_difference": 0.0,
+      "nll_difference": 0.0,
+      "max_gradient_difference": 4.207745263329343e-14
+    }
+  ],
+  "experimental_data_included": false,
+  "full_experimental_fitting_rerun": false,
+  "python": "3.10.12",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.2",
+    "numba": "0.65.0"
+  },
+  "demo_passed": true,
+  "fitting_cli_smoke_passed": true,
+  "cli_smoke_rows": 70,
+  "cli_smoke_final_trials_retained": true
+}
