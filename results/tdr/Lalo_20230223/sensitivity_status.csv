@@ -1,0 +1,17 @@
+population,variant,status,n_trials
+13,primary,complete,879
+13,recorded_choice,complete,879
+13,raw_counts,complete,879
+13,balanced_cells,complete,879
+13,drift_adjusted,complete,879
+13,tokens_duration_adjusted,complete,879
+13,choice_omitted,complete,879
+13,congruent_only,complete,765
+7,primary,complete,879
+7,recorded_choice,complete,879
+7,raw_counts,complete,879
+7,balanced_cells,complete,879
+7,drift_adjusted,complete,879
+7,tokens_duration_adjusted,complete,879
+7,choice_omitted,complete,879
+7,congruent_only,complete,765

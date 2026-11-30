@@ -1,5 +1,20 @@
 # Single-session ACC PCA
 
+The separate TDR analysis is in [notebook 04](notebooks/04_tdr.ipynb), with
+[verified behavioral definitions](results/tdr/Lalo_20230223/BEHAVIOR_DEFINITIONS.md)
+and a [scientific summary](results/tdr/Lalo_20230223/SUMMARY.md), with full
+[methods/results](results/tdr/Lalo_20230223/REPORT.md). It uses independent
+OLS coefficient vectors, positive-diagonal QR within each regression, and
+sequence-isolated blocked validation on the same 879 trials. Acting-player
+versus recorded-animal choice and stored-versus-paper history definitions
+are explicitly distinguished. The three target axes are not jointly
+orthogonalized. No group Bayesian model is used.
+
+```bash
+.venv/bin/python scripts/10_tdr.py
+.venv/bin/python scripts/11_execute_tdr_notebook.py
+```
+
 The separate exploratory canonical dPCA workflow is documented in
 [notebook 03](notebooks/03_dpca.ipynb) and its
 [scientific summary](results/dpca/Lalo_20230223/SUMMARY.md), with full methods in
@@ -15,7 +30,7 @@ uses nested whole-trial validation, and preserves the blocked 95% subset.
 Canonical source references and their license are cached in
 `data/reference/dpca_canonical/`. Outputs and trial-level validation tables
 are in `results/dpca/Lalo_20230223/`. Only completed runs with matching
-provenance are valid. No TDR is run.
+provenance are valid. That workflow runs dPCA separately from TDR.
 
 The audited analysis uses DANDI 001435, Lalo, 2023-02-23. Begin with
 [notebook 02](notebooks/02_preprocessing_pca.ipynb). It imports reusable code

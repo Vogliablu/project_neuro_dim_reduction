@@ -1,0 +1,93 @@
+{
+  "n_sessions": 1,
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "h5py": "3.16.0",
+    "pytest": "9.2.0",
+    "nbclient": "0.11.0"
+  },
+  "code_sha256": {
+    "src/project_neuro/__init__.py": "83082cb31882fe70cccf53864cebc842616ae4efda65a59da4269461789495aa",
+    "src/project_neuro/dpca.py": "b8536bcb75aa349a66d40b056d7b5d0df38498fa5163ca91362d32047226bcf4",
+    "src/project_neuro/dpca_validation.py": "1204311e07afe343d57e5a12e5867344249b784812412b91d7fc857a0667f61f",
+    "src/project_neuro/dpca_workflow.py": "9e3dbe18a8d5cf90de816d14fc2c28a7fef471acc2a8fd7afb5d031b9541d35f",
+    "src/project_neuro/nwb_qc.py": "f26465757f93e092a03f996df2ab454101150b76499453003c19069311e0e74d",
+    "src/project_neuro/pca.py": "65a7aeefbe84c28e7d1a79399c4a779b499c05689f5c9a32261bcf57ce638a9f",
+    "src/project_neuro/pca_conditions.py": "a5effcf997e332c04b4c53a1825ed09b13b30930d6fe0fb7457993ae4a145a12",
+    "src/project_neuro/pca_workflow.py": "45d11bc3060227d241cf9a118f33e2103b9cfa98c1efc847bce7c824cf51407b",
+    "src/project_neuro/spike_validation.py": "1ee0a63c9286a2dbc8cf15cf9e8a5bc484dbb01cf95cb6bc279415e25ff2f638",
+    "src/project_neuro/tdr.py": "7967dbcdd4edcd65ca898c9e1726ac232692f6909fab67388b7de2c6a5cb42f1",
+    "src/project_neuro/tdr_behavior.py": "f23bbdada4870f296b07b8434a53ab63f992a43325bfcd474450dffe3c90d808",
+    "src/project_neuro/tdr_workflow.py": "bc268906be8c140f638b4f47b21ea946a5aa9538a74a4753590a0a6973a2a122"
+  },
+  "preprocessing": {
+    "input_sha256": "ae28883797d37284887ed637fcad84fa28cd71e43d8c4a37b8ca6f13bf33d7fc",
+    "n_trials": 879,
+    "n_sessions": 1,
+    "event_checks": 1758,
+    "source_commit": "34ed82a7f34137da3d8e97347140a4f9ef4353d7",
+    "response": "sum of six verified 100-ms counts, [0,0.6) seconds",
+    "normalization": "one pooled per-neuron training mean/SD of 600-ms counts, shared across all three fits; center-only raw-count sensitivity",
+    "population": "13 columns and matched seven columns on identical 879 original trial IDs",
+    "missing_data": "unchanged joint complete-case rule; no neural imputation; 95% candidate remains blocked"
+  },
+  "definitions": {
+    "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931446/",
+    "actor": "player=1 for recorded Lalo (agent index 1)",
+    "outcome_indicator": "1 - reward: 0 rewarded, 1 unrewarded",
+    "left_right": "-1 left, +1 right",
+    "recorded_choice": "NWB choice_a1 = source agent_choices[1]",
+    "author_code_choice": "source player_choice, equal to the currently acting player's choice; may differ from choice_a1 on observer/incongruent trials",
+    "switch_target": "n_pre_switch_actor[1]: next Lalo choice relative to preceding acting player's arena; not own-choice-to-own-choice switching",
+    "N_preswitch": "-min(observed future distance,3); unknown terminal distance stays censored",
+    "history": "Explicit contiguous congruent rewarded/same-arena 1NR/2NR chains. Stored labels retained separately; they are not identical to Figure 1f definitions.",
+    "stored_1R_incongruent_count": 58,
+    "switch_reconstruction": [
+      {
+        "field": "n_pre_switch_actor",
+        "agent_index": 0,
+        "observed_distances_matched": 1021,
+        "next_choice_flags_matched": 1021,
+        "censored_tail_rows": [
+          1021
+        ]
+      },
+      {
+        "field": "n_pre_switch_self",
+        "agent_index": 0,
+        "observed_distances_matched": 1018,
+        "next_choice_flags_matched": 1021,
+        "censored_tail_rows": [
+          1018,
+          1019,
+          1020,
+          1021
+        ]
+      },
+      {
+        "field": "n_pre_switch_actor",
+        "agent_index": 1,
+        "observed_distances_matched": 1021,
+        "next_choice_flags_matched": 1021,
+        "censored_tail_rows": [
+          1021
+        ]
+      },
+      {
+        "field": "n_pre_switch_self",
+        "agent_index": 1,
+        "observed_distances_matched": 1021,
+        "next_choice_flags_matched": 1021,
+        "censored_tail_rows": [
+          1021
+        ]
+      }
+    ],
+    "qr": "Separate QR per regression on [target coefficient, choice coefficient], positive R diagonal; intercept excluded. Never QR the three target dimensions together."
+  },
+  "note": "No group Bayesian model or dPCA components used. Original unit isolation annotations remain unverified."
+}

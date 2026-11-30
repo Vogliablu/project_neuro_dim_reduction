@@ -1,0 +1,11 @@
+{
+  "input_sha256": "ae28883797d37284887ed637fcad84fa28cd71e43d8c4a37b8ca6f13bf33d7fc",
+  "n_trials": 879,
+  "n_sessions": 1,
+  "event_checks": 1758,
+  "source_commit": "34ed82a7f34137da3d8e97347140a4f9ef4353d7",
+  "response": "sum of six verified 100-ms counts, [0,0.6) seconds",
+  "normalization": "one pooled per-neuron training mean/SD of 600-ms counts, shared across all three fits; center-only raw-count sensitivity",
+  "population": "13 columns and matched seven columns on identical 879 original trial IDs",
+  "missing_data": "unchanged joint complete-case rule; no neural imputation; 95% candidate remains blocked"
+}

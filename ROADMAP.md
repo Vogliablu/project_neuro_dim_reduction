@@ -1,5 +1,25 @@
 # PCA / demixed PCA / TDR: project roadmap
 
+## Sequence-validated exploratory TDR (2026-11-30)
+
+`notebooks/04_tdr.ipynb` and `scripts/10_tdr.py` run the independent TDR
+modules in `src/project_neuro/tdr*.py`. The 13- and seven-column populations
+share the original 879 trial IDs and feedback bins 30–35. Outcome and switch
+axes follow the published indicator signs and separate positive-diagonal
+QR decompositions. The acting-player choice used in author code is compared
+with the recorded animal's choice; conservative paper-defined congruent
+history chains are distinguished from the more permissive stored tags.
+
+Future-switch targets are reconstructed entirely inside each blocked
+behavioral train/test partition, including original trials without retained
+spikes. Cross-boundary target dependencies are censored. Results include
+signed angles, episode-cluster and random-half variability, fixed-population
+normalization/balance/choice/drift/token sensitivities, and held-out switch
+readouts compared with behavioral covariates. The 95% subset stays blocked.
+See `results/tdr/Lalo_20230223/REPORT.md` and `BEHAVIOR_DEFINITIONS.md`.
+This single-session exploratory geometry does not establish a line attractor,
+causal encoding, or generalization across animals/sessions.
+
 ## Exploratory canonical dPCA workflow (2026-11-30)
 
 `notebooks/03_dpca.ipynb` and `scripts/08_dpca.py` run the separate audited
@@ -15,7 +35,7 @@ The completed run, limitations, trial identities, held-out metrics, and source
 references are recorded in `results/dpca/Lalo_20230223/REPORT.md` and provenance.
 Interpret descriptive components separately from held-out reproducibility;
 no causal, confirmatory label-significance, or across-session inference follows
-from this one recording. TDR remains deferred.
+from this one recording. TDR is implemented separately as described above.
 
 ## Current single-session implementation (2026-11-30)
 
@@ -41,7 +61,7 @@ The older steps and scripts below are historical planning/scaffolding.
 Do not use their assumed role codes or conversion settings for this session.
 Original cluster quality remains unverified; broader populations require
 their own event checks. The separate dPCA workflow above supersedes the old
-deferral; TDR remains deferred.
+deferral; the separate TDR workflow is described above.
 
 ## Scientific aim
 

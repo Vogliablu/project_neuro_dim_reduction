@@ -1,0 +1,198 @@
+{
+  "repository": "https://github.com/jazlab/RC_SR_NV_SBY_MJ_2025",
+  "commit": "34ed82a7f34137da3d8e97347140a4f9ef4353d7",
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931446/",
+  "retrieved_date": "2026-11-30",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "e137dfcef930d4bc8eea9fc503c118f2cdcfa8b6437277a2754c4a25aed88b90",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/LICENSE"
+    },
+    {
+      "path": "behavior/trial_info_utils.py",
+      "sha256": "096a8a919e0cef9e62743d7221f890d92242196d35105389f5b9632bfd404a23",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/behavior/trial_info_utils.py"
+    },
+    {
+      "path": "pyTdr/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/__init__.py"
+    },
+    {
+      "path": "pyTdr/actor_observer_angles_labeled.py",
+      "sha256": "babf94e7e8b4413e1c3dd036b820225ecb1bb44a5f4f972413ff3426cb66fb78",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/actor_observer_angles_labeled.py"
+    },
+    {
+      "path": "pyTdr/actor_observer_angles_nr_only.py",
+      "sha256": "6535db7d58ce01a5757729c3f060e79d0e83b1c08e5aab2cb900b00daca1437f",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/actor_observer_angles_nr_only.py"
+    },
+    {
+      "path": "pyTdr/actor_observer_projections.py",
+      "sha256": "97cfa11e227d808b1de92963a20594e4320add7fc19d6cc16174cc6302983392",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/actor_observer_projections.py"
+    },
+    {
+      "path": "pyTdr/compute_angle.py",
+      "sha256": "9c22f930f263580a2c325b198c710ee07b5e8a8d956b9f4aeeef5e53c7db5421",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/compute_angle.py"
+    },
+    {
+      "path": "pyTdr/config/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/config/__init__.py"
+    },
+    {
+      "path": "pyTdr/config/config.json",
+      "sha256": "96cbb0b5d3521a1eaf5b09b5cb3751737a6e689c8d7f65460bfa94b46f314eab",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/config/config.json"
+    },
+    {
+      "path": "pyTdr/evdir_train_test.py",
+      "sha256": "2d001cd6891c9e8661e55706499bfecd25de025bf901829bdc8ac0a1c3aa814e",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/evdir_train_test.py"
+    },
+    {
+      "path": "pyTdr/evidence_switch_single_session_labeled.py",
+      "sha256": "31a24f2c7d2a7852a72ed8b9d519b774ce7b630ab166214fcf242095b642b2b7",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/evidence_switch_single_session_labeled.py"
+    },
+    {
+      "path": "pyTdr/plot_actor_observer_angles_labeled.py",
+      "sha256": "f06ee2c9c9927eeab54677ea69acb2ca5792c888734777693f6485fb200361fa",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/plot_actor_observer_angles_labeled.py"
+    },
+    {
+      "path": "pyTdr/plot_actor_observer_projection_labeled.py",
+      "sha256": "31a0a630c736a8fd2578b18810c81ecadd606023bbb3ee83de76655d2ea63f19",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/plot_actor_observer_projection_labeled.py"
+    },
+    {
+      "path": "pyTdr/plot_angle_over_time.py",
+      "sha256": "99632b9946f92b37a129dbab65610899e238e210f202e031aac9b3170d201c2d",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/plot_angle_over_time.py"
+    },
+    {
+      "path": "pyTdr/plot_slope_theta.py",
+      "sha256": "7142cdb91d3ed34f1122442b92f946509227987efd6e7b9174a145d4907fd6ef",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/plot_slope_theta.py"
+    },
+    {
+      "path": "pyTdr/plot_switch_dir_single_sessions_labeled.py",
+      "sha256": "55d7141a5aa6d2ab22645e0f008b0cd2b11180874491dff98e5ec25d2f67c072",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/plot_switch_dir_single_sessions_labeled.py"
+    },
+    {
+      "path": "pyTdr/plot_train_test_labeled.py",
+      "sha256": "5bfb160334af07f31d77765aaf8c2013a5a5b0982f4bcb30d948cb2444bc8a20",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/plot_train_test_labeled.py"
+    },
+    {
+      "path": "pyTdr/polar_plot_common.py",
+      "sha256": "53c1660bba11a107f7cd80e041758958a9c1c5264d7d93186211e0fa3f15b02b",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/polar_plot_common.py"
+    },
+    {
+      "path": "pyTdr/switch_outcome_angles_over_time.py",
+      "sha256": "39316b577e62f896dbb23b9c708f32e418e4cedf9290a74bbd7d295e015c73c5",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/switch_outcome_angles_over_time.py"
+    },
+    {
+      "path": "pyTdr/tdrAverageCondition.py",
+      "sha256": "bcde53a16b9bada1638fac20e479816d9854e489c846bddc69e5cf8d51ec9998",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrAverageCondition.py"
+    },
+    {
+      "path": "pyTdr/tdrGetTaskVars.py",
+      "sha256": "f95d195b339b8df10453814089d682d4a9690ac7e0df9086ddab5d8296ec2114",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrGetTaskVars.py"
+    },
+    {
+      "path": "pyTdr/tdrLoadAccData.py",
+      "sha256": "d2d9e93f7182dd24e6d65c7f6840d2f890dd90a153c9812cd148e866ccb257f2",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrLoadAccData.py"
+    },
+    {
+      "path": "pyTdr/tdrLoadSessionData.py",
+      "sha256": "77a90e2115ef395adaf564bc26a56330830db47c3ad4a61f41073c777902bc55",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrLoadSessionData.py"
+    },
+    {
+      "path": "pyTdr/tdrMeanAndStd.py",
+      "sha256": "d5caa8f75d0b9b63015974cf96e34dfd43c5d89cef919b892013609e2d338977",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrMeanAndStd.py"
+    },
+    {
+      "path": "pyTdr/tdrModifyTaskVar.py",
+      "sha256": "2190c61a65382a398f7e011e04820650172e9f5fa5d33d827cfeac08e2145738",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrModifyTaskVar.py"
+    },
+    {
+      "path": "pyTdr/tdrNormalize.py",
+      "sha256": "f4ec0360514e884da5259f988ea4034ebf9edf5f70a225d5d09dc5ba1913dfe7",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrNormalize.py"
+    },
+    {
+      "path": "pyTdr/tdrRegression.py",
+      "sha256": "dc7b3b9b27d7f4e2bdce760112723d79a771c5cc9ffb90d807a5d30bd9a7b4e2",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrRegression.py"
+    },
+    {
+      "path": "pyTdr/tdrSelectByCondition.py",
+      "sha256": "8fc4c8aa2afc42911ba46c15bbfe120b490909f1c4f7b519bdd310998e67c81a",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrSelectByCondition.py"
+    },
+    {
+      "path": "pyTdr/tdrTemporalSmoothing.py",
+      "sha256": "cbd5650edd751514f7241ea80318a6e06363ad027718953c4463de68c87163f9",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrTemporalSmoothing.py"
+    },
+    {
+      "path": "pyTdr/tdrUpdateBehavior.py",
+      "sha256": "b28d3c8cc0793bdc5f8d61060fbb630ad4de70c1b63fb9ef1e5f44081a6fb4b3",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrUpdateBehavior.py"
+    },
+    {
+      "path": "pyTdr/tdrUtils.py",
+      "sha256": "e8328221ce6e51691bad8c9aa4798165939980b82a517f4eae2908b3a0405bf3",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrUtils.py"
+    },
+    {
+      "path": "pyTdr/tdrVectorOrthogonalize.py",
+      "sha256": "5157d25f2fc30f59d4fb20cdd8e10dd12b662d6be45addca9a790308663836e2",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrVectorOrthogonalize.py"
+    },
+    {
+      "path": "pyTdr/tdrVectorTimeAverage.py",
+      "sha256": "44b33f8f72561a44f1a480904b9c73b87bfd6686e705f5416071b545a07517de",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/pyTdr/tdrVectorTimeAverage.py"
+    },
+    {
+      "path": "task/source_code_monkey/configs/social_reversal_learning/game_rules_social.py",
+      "sha256": "a089f8cbc813b5c040d35795284e492e7bb0aa9b8ddf7316857e68d23ab413c1",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/task/source_code_monkey/configs/social_reversal_learning/game_rules_social.py"
+    },
+    {
+      "path": "task/source_code_monkey/configs/social_reversal_learning/ski_social.py",
+      "sha256": "8ec980e1cd686452c6ebfd7a78fe429b609df68d8ba9c0e5d8e30861a99e9303",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/task/source_code_monkey/configs/social_reversal_learning/ski_social.py"
+    },
+    {
+      "path": "task/source_code_monkey/configs/social_reversal_learning/state_initializers_social.py",
+      "sha256": "d285d8705c7ac8e84e894a760d068292b92b91a3286bf69335010ef81323d5e8",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/task/source_code_monkey/configs/social_reversal_learning/state_initializers_social.py"
+    },
+    {
+      "path": "tree.json",
+      "sha256": "e597cb09651bb3bef9ed90092d4f30bd392aca72332be4242b6de4a2d5fcc33b",
+      "url": "https://api.github.com/repos/jazlab/RC_SR_NV_SBY_MJ_2025/git/trees/34ed82a7f34137da3d8e97347140a4f9ef4353d7?recursive=1"
+    },
+    {
+      "path": "utils/makeTrigInfo.py",
+      "sha256": "560980189c50048b7e3ad9356bed7cb69b64a025d224efeb1ef9601db1e7247b",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/utils/makeTrigInfo.py"
+    }
+  ]
+}
