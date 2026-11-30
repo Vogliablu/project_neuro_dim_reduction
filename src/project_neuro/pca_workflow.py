@@ -15,7 +15,8 @@ import numpy as np
 import pandas as pd
 
 from .nwb_qc import load_session, missingness, retention_table, select_complete, validate_candidate_shape
-from .pca import PopulationPCA, counts_to_hz
+from .pca import PopulationPCA, counts_to_hz, participation_ratio
+from .pca_conditions import run_condition_analysis
 from .spike_validation import (audit_other_columns, identify_columns, verify_behavior,
                                verify_reference_files, verify_simultaneous)
 
@@ -26,7 +27,9 @@ def write_json(path, obj):
 
 def save_figure(fig, out, name):
     fig.savefig(out / f"{name}.png", dpi=170, bbox_inches="tight")
-    fig.savefig(out / f"{name}.svg", bbox_inches="tight")
+    svg = out / f"{name}.svg"
+    fig.savefig(svg, bbox_inches="tight", metadata={"Date": None})
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 
@@ -225,32 +228,17 @@ def _run(nwb_path, reference_dir, out):
                                     **{f"PC{j + 1}": float(z[i, j]) for j in range(z.shape[1])}})
     pd.DataFrame(trajectory_rows).to_csv(out / "mean_trajectories.csv", index=False)
     plot_pca(fitted, trajectories, left, dt, out)
+    # Independently revalidate 13-column timing, audit the 95% failure, and
+    # project all conditions using one common transform per population.
+    condition_summary, alignment_investigation = run_condition_analysis(
+        arrays, trials, spikes, mapping, events, fitted, dt, first, left, reference_dir, out)
     # Scaling sensitivity keeps precisely the same trials and columns.
     center_fit = PopulationPCA.fit(observations, normalization="center")
     sensitivity = [{"minimum_column_coverage": .98, "normalization": "center", "status": "complete", "n_columns": len(fit_cols),
                     "n_trials": len(rows), "pc1_fraction": center_fit.model.explained_variance_ratio_[0],
-                    "pc1_pc2_fraction": center_fit.model.explained_variance_ratio_[:2].sum()}]
-    # Inclusion sensitivity: each variant gets its own common normalization/basis.
-    # Axes from different variants must not be compared as identical coordinates.
-    for threshold in [.98, .95, .90]:
-        rr, cc = select_complete(arrays, threshold)
-        candidate_events = events[events.trial_row.isin(rr)]
-        check = audit_other_columns(arrays, spikes, mapping, candidate_events, dt, columns=cc)
-        check.to_csv(out / f"event_validation_coverage_{int(threshold * 100)}.csv", index=False)
-        if not check.all_available_columns_share_exact_start.all():
-            failures = check.loc[~check.all_available_columns_share_exact_start]
-            sensitivity.append({"minimum_column_coverage": threshold, "normalization": "zscore",
-                                "status": "blocked: exact shared event alignment fails", "n_columns": len(cc),
-                                "n_trials": len(rr), "failed_trial_epochs": len(failures),
-                                "pc1_fraction": np.nan, "pc1_pc2_fraction": np.nan})
-            print(f"Sensitivity {threshold:.0%} blocked: {len(failures)} trial–epoch alignment failures. Primary PCA remains verified.", flush=True)
-            continue
-        xx = np.concatenate([counts_to_hz(x[rr][:, :, cc], dt).reshape(-1, len(cc)) for x in arrays.values()])
-        varying = xx.std(axis=0) > 1e-12
-        ff = PopulationPCA.fit(xx[:, varying])
-        sensitivity.append({"minimum_column_coverage": threshold, "normalization": "zscore", "status": "complete", "n_columns": int(varying.sum()),
-                            "n_trials": len(rr), "pc1_fraction": ff.model.explained_variance_ratio_[0],
-                            "pc1_pc2_fraction": ff.model.explained_variance_ratio_[:2].sum()})
+                    "pc1_pc2_fraction": center_fit.model.explained_variance_ratio_[:2].sum(),
+                    "participation_ratio": participation_ratio(center_fit.model.explained_variance_)}]
+    sensitivity += [{**record, "normalization": "zscore"} for record in condition_summary.to_dict("records")]
     pd.DataFrame(sensitivity).to_csv(out / "pca_sensitivity.csv", index=False)
     # Keep original labels, with counts before and after exclusion, for selection-bias QC.
     counts = trials.groupby(["player", "reward"], dropna=False).size().rename("all_trials").to_frame()
@@ -274,6 +262,9 @@ def _run(nwb_path, reference_dir, out):
                   "normalization": "one pooled mean and population SD (ddof=0) per neural feature across both epochs, all retained trial-bins",
                   "pca_fit": "full SVD of concatenated single-trial observations from both epochs; one common basis",
                   "n_observations": len(observations), "n_trials": len(rows), "n_neural_columns": len(fit_cols),
+                  "condition_analysis": "current-trial player/reward labels; all four conditions and both events share one fit per population; no balancing or condition-specific recentering",
+                  "condition_populations": ["7 columns / 1003 trials", "13 columns / 879 trials", "7 columns / 879 matched trials"],
+                  "participation_ratio_definition": "sum(eigenvalues)^2 / sum(eigenvalues^2), full single-trial covariance spectrum",
                   "randomness": "none: deterministic full SVD; no sampling, smoothing, or model selection by condition",
                   "inference": "descriptive full-session fit, no held-out or statistical condition-difference claims"}
     write_json(out / "provenance.json", provenance)
@@ -282,8 +273,12 @@ def _run(nwb_path, reference_dir, out):
               "nwb_spike_rows": mapping[fit_cols].tolist(), "n_event_checks": len(events),
               "all_column_event_conflicts": int((~other_audit.all_available_columns_share_exact_start).sum()),
               "pc1_fraction": float(fitted.model.explained_variance_ratio_[0]),
-              "pc1_pc2_fraction": float(fitted.model.explained_variance_ratio_[:2].sum())}
+              "pc1_pc2_fraction": float(fitted.model.explained_variance_ratio_[:2].sum()),
+              "participation_ratio": participation_ratio(fitted.model.explained_variance_),
+              "condition_populations_validated": condition_summary.loc[condition_summary.status == "complete", "analysis"].tolist(),
+              "coverage_95_status": alignment_investigation["status"]}
     write_report(out, schema, summary, retention, result, behavioral, chosen_mapping)
+    write_condition_report(out, condition_summary, alignment_investigation)
     write_json(out / "run_status.json", result)
     print(json.dumps(result, indent=2), flush=True)
     return result
@@ -304,7 +299,7 @@ def write_report(out, schema, missing, retention, result, behavioral, mapping):
               "For each of 30 columns: three distinct high-count trials per epoch were searched against every raw spike train over the entire recording, with unrestricted event offset and sub-bin phase. All six matches uniquely identified the same NWB spike row. All 30 mappings were distinct; see verified_column_mapping.csv and spike_fingerprints.csv.",
               f"Primary columns: {result['array_columns']}; NWB spike rows/IDs: {result['nwb_spike_rows']}. All {result['n_event_checks']} retained trial–epoch combinations have one nonempty exact window-start interval shared by every selected neural column. Thus this subset contains simultaneous activity.",
               "The same 1,003 trials are retained in both epochs. All shared behavioral-source columns (including trial number, player, reward, choices) and trial start times match row for row. Separate affine clock checks map each inferred neural trial to the identical behavioral row as its unique nearest match. Maximum residuals are recorded in behavior_alignment.json; clocks are not synchronized to millisecond precision.",
-              "Author source defines Lalo as agent 1: player=1 is actor and player=0 observer. Original labels are preserved. The initial plots compare only choice and fdbk; no role/outcome contrast is inferred.",
+              "Author source defines Lalo as agent 1: player=1 is actor and player=0 observer. Original labels are preserved. Extended condition plots use the current trial's role and reward labels for both alignments; see EXPLORATORY_PCA_VALIDATION.md.",
               "Author get_rates_per_unit uses numpy.histogram and returns counts without division; timepoints=timebins[:-1]. Raw-spike fingerprints independently reproduce the 100 ms counts. Convert to Hz by dividing by 0.1; zero counts remain zero and NaNs are never imputed. The window is [-3,+3) seconds, with plotted bin centers -2.95 to +2.95 seconds.", "",
               "## PCA specification and results", "",
               f"{result['n_neural_columns']} nonconstant sorted neural channels and {result['n_trials']} trials; 120,360 joint single-trial observations. A column is eligible if at least 98% of trial-bin entries are finite in each epoch. Retain only trials finite for every selected bin/channel in both epochs. No baseline subtraction, smoothing, or imputation.",
@@ -312,7 +307,7 @@ def write_report(out, schema, missing, retention, result, behavioral, mapping):
               f"PC1 explains {result['pc1_fraction']:.2%}; PC1+PC2 explain {result['pc1_pc2_fraction']:.2%} of standardized SINGLE-TRIAL variance. These percentages do not describe variance of the mean trajectories. See pca_sensitivity.csv for the 95%/90% inclusion audits and unscaled, centered-rate comparison. A sensitivity fit is blocked if any exact event-alignment check fails; its variance fractions remain empty. Completed sensitivity fits each use their own shared basis.", "",
               "## Limitations and interpretation", "",
               "- Sorted channels include possible multiunit activity. All 52 n_spikes annotations disagree with actual spike-train lengths. Cluster names, quality, and other per-row annotations are retained as unverified; no good-only filter or anatomical claim uses them. Verified identities here are NWB spike-train rows/IDs, not independently certified original cluster identities.",
-              f"- Checking all available columns gives {result['all_column_event_conflicts']} exact shared-event failures (feedback rows 686 and 897 in this run), outside the selected population. Their cause is unresolved; no timestamps or counts were repaired. The primary seven-column analysis passes exact checks on those trials too. Other columns must not inherit the primary subset's timing validation.",
+              f"- Checking all available columns gives {result['all_column_event_conflicts']} exact shared-event failures (feedback rows 686 and 897 in this run), outside the selected population. The 95% failure has been localized to opposite bin-boundary assignments; its upstream cause remains unverified. No timestamps or counts were repaired. The seven-column analysis passes exact checks on those trials too. The 13-column population receives its own complete timing validation.",
               "- Coverage selection may bias toward stable channels; it retains 7/30 exported channels and 1003/1022 behavioral trials. No claim that the other 22 NWB spike rows occur in these arrays. See original_label_retention.csv for selection by original player/reward codes.",
               "- Choice and feedback windows can overlap in physical recording time. Their concatenation weights both alignments equally for a descriptive fit; it does not create independent observations for a statistical test.",
               "- Grand-mean trajectories are exploratory. Separation, PC magnitude, or explained variance is not statistical evidence of a condition effect. No behavioral Bayesian model, dPCA, TDR, significance test, or cross-session pooling is used.",
@@ -327,3 +322,48 @@ def write_report(out, schema, missing, retention, result, behavioral, mapping):
     files = sorted(p.name for p in out.iterdir() if p.is_file())
     lines += [f"- `{name}`" for name in files if name != "README.md"]
     (out / "README.md").write_text("\n".join(lines) + "\n")
+
+
+def write_condition_report(out, summary, investigation):
+    counts = pd.read_csv(out / "condition_counts.csv")
+    valid = summary[summary.status == "complete"]
+    lines = ["# Exploratory PCA validation and condition comparison", "",
+             "## Retained populations and covariance dimensionality", "",
+             "All results below are from Lalo, 2023-02-23, with freshly verified array-to-spike-row mappings. No sessions or independent recordings are pooled. Each trial must contain all 60 bins for every chosen column in BOTH events. NaNs are never imputed.", "",
+             "| Analysis | Columns | Trials | Event checks | PC1 | PC1 + PC2 | Participation ratio | PR / columns |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for r in valid.itertuples():
+        lines.append(f"| {r.analysis} | {r.n_columns} | {r.n_trials} | {int(r.event_checks)} | {r.pc1_fraction:.2%} | {r.pc1_pc2_fraction:.2%} | {r.participation_ratio:.4f} | {r.participation_ratio_per_column:.4f} |")
+    lines += ["", "PR = (sum of all covariance eigenvalues)^2 / sum of squared eigenvalues. The spectrum and cumulative explained variance are in sensitivity_explained_variance.csv. PR measures full single-trial covariance including noise; it is not a noise-corrected dimension of task-related signal.",
+              "The spectra are comparatively flat and PR is close to feature count. These data do not support summarizing most single-trial activity with PC1-PC2. A smaller two-PC fraction with 13 columns is partly expected because its denominator includes more neural dimensions. Nearly equal eigenvalues also make individual PC directions sensitive to population/trial selection; equal PC names across fits do not identify a common neural axis.", "",
+              "## Four current-trial conditions", "",
+              "The checksum-pinned author get_rates_per_unit identifies Lalo (L) as agent 1. get_task_vars flips the player code for L, while get_condition_spike_times explicitly treats player == agent_idx as actor and reward == 1 as rewarded. Therefore player 1 = actor, player 0 = observer; reward 1 = rewarded, reward 0 = unrewarded. Source file/line evidence is saved in condition_label_verification.json. All 14 shared NWB behavioral columns and trial-start times are checked against the cached author CSV before assigning conditions.", "",
+              "| Analysis | Actor rewarded | Actor unrewarded | Observer rewarded | Observer unrewarded |",
+              "|---|---:|---:|---:|---:|"]
+    for r in valid.itertuples():
+        c = counts[counts.analysis == r.analysis].set_index("condition").n_trials
+        lines.append(f"| {r.analysis} | {c['actor_rewarded']} | {c['actor_unrewarded']} | {c['observer_rewarded']} | {c['observer_unrewarded']} |")
+    lines += ["", "Each population has one pooled neuron mean/SD (ddof=0) and ONE full-SVD PCA fitted to all retained single-trial vectors from both events, weighted by observed trial frequencies. The four conditions are used only to compute mean trajectories after fitting. There is no condition-specific fit, centering, normalization, or trial resampling. Cell sizes are unequal and are reported rather than silently balanced.",
+              "Use the SAME current-trial labels at choice and feedback: there is no label shift at block boundaries or after missing trials. Some author raster code labels choice with previous-trial outcomes; that is a different comparison and is not reproduced here. Outcome-conditioned activity before delivery is retrospective stratification, not evidence of a reward response before reward. The plot star marks the [0,0.1) s bin, not an instantaneous sample; bin centers range from -2.95 to +2.95 s. There is no smoothing, baseline subtraction, or temporal cropping.",
+              "Trajectory coordinates and all fitted normalizers/loadings are saved in condition_trajectories.csv and condition_pca_models.npz. condition_trial_membership.csv preserves array row, NWB trial ID, original trial number, player, and reward. sensitivity_population_identities.csv records feature positions and matched NWB spike rows. Within one population, both event panels use a shared coordinate range and identical basis. Between populations, PC axes/signs may differ.", "",
+              "## Selection control and interpretation", "",
+              "The 13-column population has 879 trials, all contained in the 7-column population's 1,003 trials. Six added columns and 124 excluded trials both change covariance. The extra seven-column/879-trial fit holds neural columns fixed while changing the trial set. Comparing it with the 13-column/879-trial fit holds trial identities fixed while adding columns. This is a descriptive control, not a statistical decomposition or cross-population axis alignment.",
+              "Condition means trace event-related paths and can separate in the first two PCs. These are full-session exploratory averages. Differences in paths or their descriptive RMS distances are not held-out prediction, a significance test, or evidence of role/outcome encoding independent of behavior, trial history, motion, imbalance, or drift. Per-trial/bin observations and overlapping choice/feedback windows are not independent statistical replicates.", "",
+              "## Investigation of the 95% candidate", ""]
+    if investigation["status"] == "blocked":
+        for f in investigation["failed_trial_epochs"]:
+            lines.append(f"The 11-column/952-trial candidate fails on {f['epoch']} row {f['trial_row']} (trial number {f['trial_number']}). Column {f['lower_column']} requires window start > {f['required_start_strictly_greater_than']:.10f} s, while column {f['upper_column']} requires start <= {f['required_start_less_than_or_equal_to']:.10f} s. Their exact intersection has width {f['intersection_width_seconds']:.3g} s.")
+        lines += ["", "For row 686, the contradiction is column 6 (NWB spike row 11), boundary 11, versus column 2 (spike row 6), boundary 17. Adjusted endpoints coincide at tick 265284414 on the verified numerical 30,000-Hz timestamp lattice. Reconstructing one tick below/above transfers one spike between adjacent bins in the respective column. Direct author-style relative-time histogram tests at the boundary and ±20 floating-point ULPs do not reproduce all columns jointly. This localizes the discrepancy to a bin boundary rather than a whole-trial mismatch. It does not establish whether original timestamp quantization or upstream preprocessing caused it.",
+                  "The 95% PCA remains blocked. No tolerance widening, count repair, zero filling, or post hoc trial deletion is used to rescue it. The 90% complete-case rule independently excludes row 686 because an additional selected column is missing there, explaining why a larger 13-column population can pass. See alignment_failure_95*.csv/json for inequalities, bin differences, and numerical tests."]
+    else:
+        lines.append("The 95% candidate now passes the fresh audit; its results are included in the summary.")
+    lines += ["", "## Readiness for subsequent dPCA", "",
+              "The gated 7- and 13-column populations have verified simultaneous activity, identified trials, four nonempty role/outcome cells, and reproducible condition means. They are technically ready for a separately validated EXPLORATORY dPCA pilot. The 95% candidate is excluded while its timing discrepancy remains unresolved.",
+              "They are not ready for confirmatory claims about demixed representations. Original cluster isolation/quality annotations remain unverified (all 52 stored n_spikes annotations disagree with actual spike-train lengths); sorted channels may include multiunit activity. Behavioral/neural clocks match trial identities but not millisecond precision. A future dPCA must define label timing and weighting, estimate scaling/regularization on training trials only, evaluate held-out trials, assess component stability and appropriate null comparisons, and consider session drift and behavioral confounds. PCA variance fractions or visual separation do not validate these steps. No dPCA, TDR, or behavioral Bayesian model has been run.", "",
+              "## Files and reproducibility", "",
+              "Notebook: notebooks/02_preprocessing_pca.ipynb; CLI: scripts/06_preprocessing_pca.py. The workflow reruns identity, completeness, and event-alignment gates. Tests run in the notebook's final cell. Cached author sources are unchanged; their manifest pins commit 34ed82a7f34137da3d8e97347140a4f9ef4353d7. provenance.json records input/code checksums, package versions, and preprocessing. See README.md and created_files.txt for the complete output inventory."]
+    (out / "EXPLORATORY_PCA_VALIDATION.md").write_text("\n".join(lines) + "\n")
+    main_report = out / "README.md"
+    text = main_report.read_text()
+    text = text.replace("## Output files", "## Extended sensitivity and condition analysis\n\nSee [EXPLORATORY_PCA_VALIDATION.md](EXPLORATORY_PCA_VALIDATION.md) for all populations, four-condition counts, participation ratios, the 95% failure investigation, and dPCA readiness.\n\n## Output files")
+    main_report.write_text(text)

@@ -1,0 +1,7 @@
+epoch,trial_row,shift_lattice_ticks,array_column,bin,stored_count,reconstructed_count
+fdbk,686,-1,6,10,8,7
+fdbk,686,-1,6,11,7,8
+fdbk,686,0,6,10,8,7
+fdbk,686,0,6,11,7,8
+fdbk,686,1,2,16,0,1
+fdbk,686,1,2,17,3,2

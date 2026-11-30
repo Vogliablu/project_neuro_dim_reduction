@@ -25,5 +25,12 @@
   "n_event_checks": 2006,
   "all_column_event_conflicts": 2,
   "pc1_fraction": 0.1555023937773593,
-  "pc1_pc2_fraction": 0.30166734621196656
+  "pc1_pc2_fraction": 0.30166734621196656,
+  "participation_ratio": 6.982401212355278,
+  "condition_populations_validated": [
+    "coverage_98",
+    "coverage_90",
+    "coverage_98_matched_trials"
+  ],
+  "coverage_95_status": "blocked"
 }

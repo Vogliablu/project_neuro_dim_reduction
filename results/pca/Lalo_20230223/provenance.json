@@ -22,12 +22,13 @@
   "code_sha256": {
     "src/project_neuro/__init__.py": "83082cb31882fe70cccf53864cebc842616ae4efda65a59da4269461789495aa",
     "src/project_neuro/nwb_qc.py": "f26465757f93e092a03f996df2ab454101150b76499453003c19069311e0e74d",
-    "src/project_neuro/pca.py": "3c00c1e1b06fb18c0175bc96d31e7b6c94a1318d00c411d7643dac23b298dce0",
-    "src/project_neuro/pca_workflow.py": "3a8cbd6e7a570331907345379d1b4581eedcd7761e784e0ee3eb9b86f667a10e",
+    "src/project_neuro/pca.py": "65a7aeefbe84c28e7d1a79399c4a779b499c05689f5c9a32261bcf57ce638a9f",
+    "src/project_neuro/pca_conditions.py": "a5effcf997e332c04b4c53a1825ed09b13b30930d6fe0fb7457993ae4a145a12",
+    "src/project_neuro/pca_workflow.py": "45d11bc3060227d241cf9a118f33e2103b9cfa98c1efc847bce7c824cf51407b",
     "src/project_neuro/spike_validation.py": "1ee0a63c9286a2dbc8cf15cf9e8a5bc484dbb01cf95cb6bc279415e25ff2f638",
     "scripts/06_preprocessing_pca.py": "c03614fe5efe2f2b4d04b90e96d18842287e0015e7208d97fa394045e89b80d5"
   },
-  "git_revision": "e63fbe5fc7a9c7d3efb0680b36455d2e39dddf5c",
+  "git_revision": "3b507d5d4945ca549e7707fbce6aa0b9c9e26768",
   "git_worktree_dirty": true,
   "array_axes": [
     "trial",
@@ -44,6 +45,13 @@
   "n_observations": 120360,
   "n_trials": 1003,
   "n_neural_columns": 7,
+  "condition_analysis": "current-trial player/reward labels; all four conditions and both events share one fit per population; no balancing or condition-specific recentering",
+  "condition_populations": [
+    "7 columns / 1003 trials",
+    "13 columns / 879 trials",
+    "7 columns / 879 matched trials"
+  ],
+  "participation_ratio_definition": "sum(eigenvalues)^2 / sum(eigenvalues^2), full single-trial covariance spectrum",
   "randomness": "none: deterministic full SVD; no sampling, smoothing, or model selection by condition",
   "inference": "descriptive full-session fit, no held-out or statistical condition-difference claims"
 }

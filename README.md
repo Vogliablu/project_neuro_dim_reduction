@@ -21,7 +21,15 @@ Outputs, the scientific audit, and limitations are in
 Only outputs with a matching `run_status.json` marked `complete` are valid.
 The environment snapshot is `results/pca/Lalo_20230223/environment.txt`.
 
-This workflow uses 7 verified neural columns and 1,003 matched trials. It
+The exploratory comparison uses 7 verified neural columns / 1,003 trials and
+13 columns / 879 trials, plus a seven-column control on the same 879 trials.
+It reports complete covariance spectra, participation ratios, and four
+current-trial actor/observer × rewarded/unrewarded mean trajectories. Each
+population uses one shared choice/feedback PCA basis for every condition.
+The 95% candidate's bin-boundary alignment failure remains blocked.
+See [the scientific validation report](results/pca/Lalo_20230223/EXPLORATORY_PCA_VALIDATION.md).
+
+The workflow
 preserves missing activity, checks exact spike-count fingerprints, and does
 not assume the 30 exported columns correspond to all 52 NWB spike rows.
 Cluster-quality annotations remain unverified because stored spike counts

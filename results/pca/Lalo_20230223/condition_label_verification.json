@@ -1,0 +1,67 @@
+{
+  "subject": "Lalo",
+  "session": "20230223",
+  "author_commit": "34ed82a7f34137da3d8e97347140a4f9ef4353d7",
+  "player_to_role": {
+    "0": "observer",
+    "1": "actor"
+  },
+  "reward_to_outcome": {
+    "0": "unrewarded",
+    "1": "rewarded"
+  },
+  "evidence": [
+    {
+      "file": "pyTdr/tdrLoadSessionData.py",
+      "lines": [
+        111
+      ],
+      "source_excerpt": "agent_id = 0 if subject_name == \"O\" else 1"
+    },
+    {
+      "file": "pyTdr/tdrGetTaskVars.py",
+      "lines": [
+        76
+      ],
+      "source_excerpt": "if subject_name == \"L\":"
+    },
+    {
+      "file": "pyTdr/tdrGetTaskVars.py",
+      "lines": [
+        78
+      ],
+      "source_excerpt": "task_var[\"actor\"] = -task_var[\"actor\"] + 1"
+    },
+    {
+      "file": "spikes/spike_utils.py",
+      "lines": [
+        106
+      ],
+      "source_excerpt": "actor_observer = \"actor\" if player == agent_idx else \"observer\""
+    },
+    {
+      "file": "spikes/spike_utils.py",
+      "lines": [
+        116,
+        138
+      ],
+      "source_excerpt": "if reward == 1:"
+    },
+    {
+      "file": "spikes/spike_utils.py",
+      "lines": [
+        117
+      ],
+      "source_excerpt": "condition = f\"rew_{actor_observer}\""
+    },
+    {
+      "file": "spikes/spike_utils.py",
+      "lines": [
+        123
+      ],
+      "source_excerpt": "condition = f\"no_rew_{actor_observer}\""
+    }
+  ],
+  "trial_label_reference": "current trial, unchanged between choice and fdbk; no shifting",
+  "interpretation": "Reward groups at choice are retrospective outcome groups, not evidence of a reward response before delivery"
+}

@@ -1,0 +1,5 @@
+analysis,minimum_column_coverage,status,n_columns,n_trials,n_observations,event_checks,pc1_fraction,pc1_pc2_fraction,participation_ratio,participation_ratio_per_column,trial_control,failed_trial_epochs
+coverage_98,0.98,complete,7,1003,120360.0,2006,0.1555023937773593,0.30166734621196656,6.982401212355278,0.9974858874793254,False,
+coverage_90,0.9,complete,13,879,105480.0,1758,0.0880733626418146,0.17446384833213416,12.902757281305155,0.9925197908696273,False,
+coverage_98_matched_trials,0.98,complete,7,879,105480.0,1758,0.15491328777175908,0.30115265694781923,6.983361101771486,0.9976230145387837,True,
+coverage_95,0.95,blocked: exact shared event alignment fails,11,952,,1904,,,,,False,1.0

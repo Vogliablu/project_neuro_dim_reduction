@@ -30,9 +30,9 @@ def main():
     nbformat.write(notebook, path)
     out = root / "results/pca/Lalo_20230223"
     created = [path, Path(__file__), root / "scripts/06_preprocessing_pca.py",
-               root / "tests/conftest.py", root / "tests/test_preprocessing_pca.py"]
+               root / "tests/conftest.py", root / "tests/test_preprocessing_pca.py", root / "tests/test_pca_conditions.py"]
     created += [root / "src/project_neuro" / name for name in
-                ["nwb_qc.py", "pca.py", "pca_workflow.py", "spike_validation.py"]]
+                ["nwb_qc.py", "pca.py", "pca_workflow.py", "spike_validation.py", "pca_conditions.py"]]
     created += [p for p in (root / "data/reference/chen_2026").rglob("*") if p.is_file()]
     inventory = out / "created_files.txt"
     created += [p for p in out.iterdir() if p.is_file()] + [inventory, out / "output_checksums.json"]

@@ -1,6 +1,6 @@
 # PCA / demixed PCA / TDR: project roadmap
 
-## Current single-session implementation (2026-11-23)
+## Current single-session implementation (2026-11-30)
 
 Use `scripts/06_preprocessing_pca.py` and
 `notebooks/02_preprocessing_pca.ipynb` for the audited Lalo 2023-02-23 PCA.
@@ -10,6 +10,15 @@ to NWB spike rows, and checks common event timing before fitting the primary
 7-column, 1,003-trial population. Choice and feedback use the same normalization
 and PCA basis. Missingness, alternative inclusion rules, and annotation
 limitations are recorded in `results/pca/Lalo_20230223/README.md`.
+
+The exploratory validation now independently gates the 13-column/879-trial
+population, adds a 7-column/879-trial selection control, complete spectra and
+participation ratios, and four current-trial role/outcome mean trajectories.
+Each population has one basis shared across all conditions and both epochs.
+The 95% candidate remains blocked by contradictory bin-boundary assignments
+on feedback trial 687. See `EXPLORATORY_PCA_VALIDATION.md` in the output directory.
+Validated populations support an exploratory dPCA pilot with a separately
+designed validation procedure; statistical condition claims remain unestablished.
 
 The older steps and scripts below are historical planning/scaffolding.
 Do not use their assumed role codes or conversion settings for this session.

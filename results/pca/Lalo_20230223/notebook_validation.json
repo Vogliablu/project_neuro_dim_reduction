@@ -6,6 +6,12 @@
   "retained_neural_columns": 7,
   "retained_trials": 1003,
   "event_checks_passed": 2006,
+  "condition_populations": [
+    "coverage_98",
+    "coverage_90",
+    "coverage_98_matched_trials"
+  ],
+  "coverage_95_status": "blocked",
   "pytest_exit_code": 0,
-  "pytest_output": ".............                                                            [100%]\n13 passed in 1.52s\n"
+  "pytest_output": "....................                                                     [100%]\n20 passed in 3.25s\n"
 }

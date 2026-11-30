@@ -9,6 +9,19 @@ import numpy as np
 from sklearn.decomposition import PCA
 
 
+def participation_ratio(eigenvalues):
+    """Effective covariance dimension: (sum(lambda))**2 / sum(lambda**2).
+
+    This is descriptive dimensionality of the fitted covariance, not a count
+    of task variables or a bias-corrected estimate of latent signal dimension.
+    """
+    values = np.asarray(eigenvalues, dtype=float)
+    if values.ndim != 1 or not len(values) or not np.isfinite(values).all() or (values < 0).any() or values.sum() <= 0:
+        raise ValueError("Expected a finite nonnegative spectrum with positive total variance")
+    weights = values / values.sum()
+    return float(1 / np.sum(weights ** 2))
+
+
 def counts_to_hz(counts, bin_width_seconds):
     """Convert verified counts; preserve NaNs and reject invalid finite values."""
     x = np.asarray(counts, dtype=float)

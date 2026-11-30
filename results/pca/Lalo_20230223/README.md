@@ -24,7 +24,7 @@ Each array has 409,800 NaNs (22.2766%). The masks match exactly. Missingness is 
 For each of 30 columns: three distinct high-count trials per epoch were searched against every raw spike train over the entire recording, with unrestricted event offset and sub-bin phase. All six matches uniquely identified the same NWB spike row. All 30 mappings were distinct; see verified_column_mapping.csv and spike_fingerprints.csv.
 Primary columns: [0, 2, 12, 13, 18, 21, 27]; NWB spike rows/IDs: [1, 6, 19, 20, 28, 34, 44]. All 2006 retained trial–epoch combinations have one nonempty exact window-start interval shared by every selected neural column. Thus this subset contains simultaneous activity.
 The same 1,003 trials are retained in both epochs. All shared behavioral-source columns (including trial number, player, reward, choices) and trial start times match row for row. Separate affine clock checks map each inferred neural trial to the identical behavioral row as its unique nearest match. Maximum residuals are recorded in behavior_alignment.json; clocks are not synchronized to millisecond precision.
-Author source defines Lalo as agent 1: player=1 is actor and player=0 observer. Original labels are preserved. The initial plots compare only choice and fdbk; no role/outcome contrast is inferred.
+Author source defines Lalo as agent 1: player=1 is actor and player=0 observer. Original labels are preserved. Extended condition plots use the current trial's role and reward labels for both alignments; see EXPLORATORY_PCA_VALIDATION.md.
 Author get_rates_per_unit uses numpy.histogram and returns counts without division; timepoints=timebins[:-1]. Raw-spike fingerprints independently reproduce the 100 ms counts. Convert to Hz by dividing by 0.1; zero counts remain zero and NaNs are never imputed. The window is [-3,+3) seconds, with plotted bin centers -2.95 to +2.95 seconds.
 
 ## PCA specification and results
@@ -36,7 +36,7 @@ PC1 explains 15.55%; PC1+PC2 explain 30.17% of standardized SINGLE-TRIAL varianc
 ## Limitations and interpretation
 
 - Sorted channels include possible multiunit activity. All 52 n_spikes annotations disagree with actual spike-train lengths. Cluster names, quality, and other per-row annotations are retained as unverified; no good-only filter or anatomical claim uses them. Verified identities here are NWB spike-train rows/IDs, not independently certified original cluster identities.
-- Checking all available columns gives 2 exact shared-event failures (feedback rows 686 and 897 in this run), outside the selected population. Their cause is unresolved; no timestamps or counts were repaired. The primary seven-column analysis passes exact checks on those trials too. Other columns must not inherit the primary subset's timing validation.
+- Checking all available columns gives 2 exact shared-event failures (feedback rows 686 and 897 in this run), outside the selected population. The 95% failure has been localized to opposite bin-boundary assignments; its upstream cause remains unverified. No timestamps or counts were repaired. The seven-column analysis passes exact checks on those trials too. The 13-column population receives its own complete timing validation.
 - Coverage selection may bias toward stable channels; it retains 7/30 exported channels and 1003/1022 behavioral trials. No claim that the other 22 NWB spike rows occur in these arrays. See original_label_retention.csv for selection by original player/reward codes.
 - Choice and feedback windows can overlap in physical recording time. Their concatenation weights both alignments equally for a descriptive fit; it does not create independent observations for a statistical test.
 - Grand-mean trajectories are exploratory. Separation, PC magnitude, or explained variance is not statistical evidence of a condition effect. No behavioral Bayesian model, dPCA, TDR, significance test, or cross-session pooling is used.
@@ -55,15 +55,38 @@ From the repository root:
 References are cached in data/reference/chen_2026 with SHA256 checksums and pinned author commit 34ed82a7f34137da3d8e97347140a4f9ef4353d7. No author model code is imported or run.
 Source: https://github.com/jazlab/RC_SR_NV_SBY_MJ_2025/tree/34ed82a7f34137da3d8e97347140a4f9ef4353d7 ; dataset: https://dandiarchive.org/dandiset/001435 ; paper: https://doi.org/10.1038/s41586-025-09885-0
 
+## Extended sensitivity and condition analysis
+
+See [EXPLORATORY_PCA_VALIDATION.md](EXPLORATORY_PCA_VALIDATION.md) for all populations, four-condition counts, participation ratios, the 95% failure investigation, and dPCA readiness.
+
 ## Output files
 
 Exact created-file inventory: `created_files.txt`. Output checksums: `output_checksums.json`.
 
+- `EXPLORATORY_PCA_VALIDATION.md`
 - `README.md`
+- `alignment_failure_95.json`
+- `alignment_failure_95_bounds.csv`
+- `alignment_failure_95_float_tests.csv`
+- `alignment_failure_95_reconstruction.csv`
 - `all_columns_event_audit.csv`
 - `behavior_alignment.json`
+- `behavior_alignment_coverage_90.json`
 - `behavior_clock_residuals.csv`
+- `behavior_clock_residuals_coverage_90.csv`
 - `column_qc.csv`
+- `condition_counts.csv`
+- `condition_curve_distances.csv`
+- `condition_label_verification.json`
+- `condition_pca_models.npz`
+- `condition_trajectories.csv`
+- `condition_trajectories_coverage_90.png`
+- `condition_trajectories_coverage_90.svg`
+- `condition_trajectories_coverage_98.png`
+- `condition_trajectories_coverage_98.svg`
+- `condition_trajectories_coverage_98_matched_trials.png`
+- `condition_trajectories_coverage_98_matched_trials.svg`
+- `condition_trial_membership.csv`
 - `created_files.txt`
 - `environment.txt`
 - `event_validation_coverage_90.csv`
@@ -84,6 +107,8 @@ Exact created-file inventory: `created_files.txt`. Output checksums: `output_che
 - `pca_explained_variance.png`
 - `pca_explained_variance.svg`
 - `pca_model.npz`
+- `pca_selection_sensitivity.png`
+- `pca_selection_sensitivity.svg`
 - `pca_sensitivity.csv`
 - `pca_trial_scores.npz`
 - `provenance.json`
@@ -94,10 +119,15 @@ Exact created-file inventory: `created_files.txt`. Output checksums: `output_che
 - `qc_missingness.png`
 - `qc_missingness.svg`
 - `retained_event_validation.csv`
+- `retained_event_validation_coverage_90.csv`
 - `retained_rates_hz.npz`
 - `retained_trials.csv`
 - `retained_units.csv`
 - `run_status.json`
+- `selection_comparison.json`
+- `sensitivity_explained_variance.csv`
+- `sensitivity_population_identities.csv`
+- `sensitivity_summary.csv`
 - `spike_fingerprints.csv`
 - `time_bin_qc.csv`
 - `trial_qc.csv`
