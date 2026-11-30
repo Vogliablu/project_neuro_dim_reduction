@@ -1,5 +1,22 @@
 # PCA / demixed PCA / TDR: project roadmap
 
+## Exploratory canonical dPCA workflow (2026-11-30)
+
+`notebooks/03_dpca.ipynb` and `scripts/08_dpca.py` run the separate audited
+dPCA workflow in `src/project_neuro/dpca*.py`. It reuses verified preprocessing,
+with 13 neural columns and a seven-column control on the same 879 trial IDs.
+Feedback bins 30–35 cover 0–600 ms; choice is a separate retrospective-outcome
+comparison. The seven factorial marginalizations use canonical regularized
+reduced-rank regression, nested training-only tuning, whole-trial outer folds,
+balanced-count sensitivity, trial-order/nuisance QC, block bootstrap intervals,
+and restricted trial-label negative controls. The 95% subset remains blocked.
+
+The completed run, limitations, trial identities, held-out metrics, and source
+references are recorded in `results/dpca/Lalo_20230223/REPORT.md` and provenance.
+Interpret descriptive components separately from held-out reproducibility;
+no causal, confirmatory label-significance, or across-session inference follows
+from this one recording. TDR remains deferred.
+
 ## Current single-session implementation (2026-11-30)
 
 Use `scripts/06_preprocessing_pca.py` and
@@ -23,7 +40,8 @@ designed validation procedure; statistical condition claims remain unestablished
 The older steps and scripts below are historical planning/scaffolding.
 Do not use their assumed role codes or conversion settings for this session.
 Original cluster quality remains unverified; broader populations require
-their own event checks. dPCA and TDR remain deferred.
+their own event checks. The separate dPCA workflow above supersedes the old
+deferral; TDR remains deferred.
 
 ## Scientific aim
 

@@ -1,5 +1,22 @@
 # Single-session ACC PCA
 
+The separate exploratory canonical dPCA workflow is documented in
+[notebook 03](notebooks/03_dpca.ipynb) and its
+[scientific summary](results/dpca/Lalo_20230223/SUMMARY.md), with full methods in
+[the report](results/dpca/Lalo_20230223/REPORT.md). It revalidates the
+13-column/879-trial population and its matched-trial seven-column control,
+uses nested whole-trial validation, and preserves the blocked 95% subset.
+
+```bash
+.venv/bin/python scripts/08_dpca.py
+.venv/bin/python scripts/09_execute_dpca_notebook.py
+```
+
+Canonical source references and their license are cached in
+`data/reference/dpca_canonical/`. Outputs and trial-level validation tables
+are in `results/dpca/Lalo_20230223/`. Only completed runs with matching
+provenance are valid. No TDR is run.
+
 The audited analysis uses DANDI 001435, Lalo, 2023-02-23. Begin with
 [notebook 02](notebooks/02_preprocessing_pca.ipynb). It imports reusable code
 from `src/project_neuro/`, verifies neural identities and simultaneous event

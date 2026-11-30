@@ -1,0 +1,5 @@
+analysis,family,observed_template_r2,n_shuffles,reference_tail_fraction,mean_fraction_labels_changed,inference
+feedback_13,outcome,0.36919021857302214,100,0.009900990099009901,0.10118316268486918,"conditional negative-control reference, not a confirmatory p-value"
+feedback_13,role,0.42113393433814095,100,0.009900990099009901,0.31954493742889645,"conditional negative-control reference, not a confirmatory p-value"
+feedback_7,outcome,0.28499552762112235,100,0.019801980198019802,0.10118316268486918,"conditional negative-control reference, not a confirmatory p-value"
+feedback_7,role,0.34411759587811097,100,0.009900990099009901,0.31954493742889645,"conditional negative-control reference, not a confirmatory p-value"

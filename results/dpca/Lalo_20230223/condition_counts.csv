@@ -1,0 +1,5 @@
+role,outcome,player,reward,n_trials
+actor,rewarded,1,1,297
+actor,unrewarded,1,0,157
+observer,rewarded,0,1,296
+observer,unrewarded,0,0,129

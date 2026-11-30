@@ -1,0 +1,23 @@
+{
+  "notebook": "notebooks/03_dpca.ipynb",
+  "execution": "all cells reached; fresh audited workflow complete",
+  "result": {
+    "status": "complete",
+    "n_sessions": 1,
+    "n_trials": 879,
+    "analyses": [
+      "feedback_13",
+      "feedback_7",
+      "choice_13",
+      "choice_7"
+    ],
+    "event_checks": 1758,
+    "n_bootstrap": 100,
+    "n_shuffles_per_population_factor": 100,
+    "coverage_95_status": "blocked",
+    "formal_condition_significance_claim": false
+  },
+  "pytest_exit_code": 0,
+  "pytest_output": ".............................                                            [100%]\n29 passed in 2.76s\n",
+  "python": "/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/.venv/bin/python"
+}

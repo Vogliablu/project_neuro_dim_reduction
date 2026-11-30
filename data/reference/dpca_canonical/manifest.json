@@ -1,0 +1,47 @@
+{
+  "repository": "https://github.com/machenslab/dPCA",
+  "commit": "1def5b15854638811a25257dc0b68074ab5a1be0",
+  "retrieved_date": "2026-11-30",
+  "files": [
+    {
+      "path": "python/dPCA/dPCA.py",
+      "sha256": "3e6dd1072ba9c5e66d3200164343adaf4cf766817e1e403bf797e2e97cb15b03",
+      "url": "https://raw.githubusercontent.com/machenslab/dPCA/1def5b15854638811a25257dc0b68074ab5a1be0/python/dPCA/dPCA.py"
+    },
+    {
+      "path": "python/dPCA/utils.py",
+      "sha256": "2fc7e3418448467755639579f39355d322aaeb9a72c97147ea15874d155dd273",
+      "url": "https://raw.githubusercontent.com/machenslab/dPCA/1def5b15854638811a25257dc0b68074ab5a1be0/python/dPCA/utils.py"
+    },
+    {
+      "path": "python/README.rst",
+      "sha256": "80330cee1124ea7da665c1394707cad18f07edf733ea46ba801a1aefa7e6809f",
+      "url": "https://raw.githubusercontent.com/machenslab/dPCA/1def5b15854638811a25257dc0b68074ab5a1be0/python/README.rst"
+    },
+    {
+      "path": "matlab/dpca.m",
+      "sha256": "09df9845aba83cc3d639bea67f10b764a5df4da0292377ba31c16625caccb2c9",
+      "url": "https://raw.githubusercontent.com/machenslab/dPCA/1def5b15854638811a25257dc0b68074ab5a1be0/matlab/dpca.m"
+    },
+    {
+      "path": "matlab/dpca_marginalize.m",
+      "sha256": "ae98aa80d819aab008ba23d77162293603fad151c96c453ea28999a6f667de09",
+      "url": "https://raw.githubusercontent.com/machenslab/dPCA/1def5b15854638811a25257dc0b68074ab5a1be0/matlab/dpca_marginalize.m"
+    },
+    {
+      "path": "matlab/dpca_explainedVariance.m",
+      "sha256": "66d26ca7fb4ca3653e81efd6b204b6b187ff2c5ca170a5b98ada5df764dbc3bc",
+      "url": "https://raw.githubusercontent.com/machenslab/dPCA/1def5b15854638811a25257dc0b68074ab5a1be0/matlab/dpca_explainedVariance.m"
+    },
+    {
+      "path": "README.md",
+      "sha256": "7c7ccbee1cc7d897f84feecf327dfb70a51e4e11bf196205f8204cd65e7214f0",
+      "url": "https://raw.githubusercontent.com/machenslab/dPCA/1def5b15854638811a25257dc0b68074ab5a1be0/README.md"
+    },
+    {
+      "path": "License.md",
+      "sha256": "43b207bc8d32b8495ccc412af58915391adc8e172174ddac331190bc6e8a75ab",
+      "url": "https://raw.githubusercontent.com/machenslab/dPCA/1def5b15854638811a25257dc0b68074ab5a1be0/License.md"
+    }
+  ]
+}

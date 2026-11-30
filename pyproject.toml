@@ -1,7 +1,7 @@
 [project]
 name = "project-neuro"
 version = "0.1.0"
-description = "Audited single-session neural population PCA for DANDI 001435"
+description = "Audited single-session neural population PCA and canonical dPCA for DANDI 001435"
 readme = "README.md"
 authors = [
     { name = "Alberto Paolo Lolli", email = "bebopaolo@gmail.com" }
