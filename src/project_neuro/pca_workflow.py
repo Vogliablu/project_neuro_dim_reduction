@@ -116,12 +116,19 @@ def plot_alignment(events, clocks, out):
     save_figure(fig, out, "qc_event_alignment")
 
 
-def run_workflow(nwb_path, reference_dir, output_dir):
+def run_workflow(nwb_path, reference_dir, output_dir, *, session_spec=None, project_root=None):
     """Run schema/QC first, gate real PCA on identity, simultaneity, and alignment.
 
     Restricted to the audited Lalo asset. A new session needs a fresh provenance
     audit rather than silently inheriting this file's interpretation.
     """
+    if session_spec is not None:
+        from .session_analysis import prepare_session, run_session_pca
+        if Path(nwb_path).resolve() != session_spec.nwb_path.resolve():
+            raise ValueError("Session specification/file path mismatch")
+        root = Path(project_root) if project_root is not None else Path(nwb_path).resolve().parents[2]
+        prepared = prepare_session(root, session_spec, Path(output_dir) / "audit")
+        return run_session_pca(prepared, output_dir)
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     # Remove only this runner's completion marker before a new validation attempt.

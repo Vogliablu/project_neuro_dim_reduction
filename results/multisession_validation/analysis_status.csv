@@ -1,0 +1,11 @@
+session,stage,status,reason
+Lalo_20230223,audit,complete,
+Lalo_20230223,pca,retained_existing,completed artifacts preserved
+Lalo_20230223,dpca,retained_existing,completed artifacts preserved
+Lalo_20230223,tdr,complete,see regression/fold status files
+Lalo_20230228,audit,blocked,"Simultaneity unverified: fdbk, trial row 175, 0 starts"
+Offenbach_20230109,audit,blocked,"Simultaneity unverified: fdbk, trial row 243, 0 starts"
+Offenbach_20221220,audit,complete,
+Offenbach_20221220,pca,complete,
+Offenbach_20221220,dpca,complete,
+Offenbach_20221220,tdr,complete,see regression/fold status files

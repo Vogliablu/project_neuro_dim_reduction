@@ -1,0 +1,4 @@
+path,asset_id,size_bytes,size_GiB,download_url
+sub-Lalo/sub-Lalo_ses-20230228.nwb,99cf406e-0fae-4a04-950e-1e706305557b,59196016,0.055,https://api.dandiarchive.org/api/assets/99cf406e-0fae-4a04-950e-1e706305557b/download/
+sub-Offenbach/sub-Offenbach_ses-20230109.nwb,70d015e7-3124-4799-90eb-0d0450d0bfb5,60787960,0.057,https://api.dandiarchive.org/api/assets/70d015e7-3124-4799-90eb-0d0450d0bfb5/download/
+sub-Offenbach/sub-Offenbach_ses-20221220.nwb,a3c0abac-0cf2-47e2-9781-50b79d60f503,70705384,0.066,https://api.dandiarchive.org/api/assets/a3c0abac-0cf2-47e2-9781-50b79d60f503/download/

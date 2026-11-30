@@ -1,0 +1,16 @@
+{
+  "notebook": "notebooks/05_multisession_validation.ipynb",
+  "execution": "all analysis cells reached",
+  "result": {
+    "status": "complete",
+    "n_candidate_sessions": 4,
+    "n_audit_valid": 2,
+    "n_tdr_sessions": 2,
+    "n_recorded_animals": 2,
+    "prior_artifacts_unchanged": true,
+    "population_significance_claim": false
+  },
+  "pytest_exit_code": 0,
+  "pytest_output": "................................................                         [100%]\n48 passed in 3.35s\n",
+  "python": "/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/.venv/bin/python"
+}

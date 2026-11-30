@@ -29,13 +29,16 @@ CONDITIONS = (
 )
 
 
-def verify_condition_labels(trials, reference_dir):
+def verify_condition_labels(trials, reference_dir, subject="Lalo", session="20230223"):
     """Require the inspected, checksum-pinned source interpretation for Lalo.
 
     Explicitly use CURRENT-trial player and outcome for both alignments. Some
     author raster plots shift choice labels to previous-trial outcomes; that
     convention is intentionally not copied for this current-trial comparison.
     """
+    if subject not in ("Lalo", "Offenbach"):
+        raise ValueError("Unverified subject identity")
+    recorded_agent = 1 if subject == "Lalo" else 0
     root = Path(reference_dir)
     manifest = verify_reference_files(root)
     if manifest["commit"] != "34ed82a7f34137da3d8e97347140a4f9ef4353d7":
@@ -58,8 +61,9 @@ def verify_condition_labels(trials, reference_dir):
         vals = trials[name].to_numpy(float)
         if not np.isfinite(vals).all() or not np.isin(vals, [0, 1]).all():
             raise ValueError(f"Unknown or missing {name} labels: stop condition analysis")
-    return {"subject": "Lalo", "session": "20230223", "author_commit": manifest["commit"],
-            "player_to_role": {"0": "observer", "1": "actor"},
+    return {"subject": subject, "session": session, "author_commit": manifest["commit"],
+            "recorded_agent": recorded_agent,
+            "player_to_role": {str(i): "actor" if i == recorded_agent else "observer" for i in (0, 1)},
             "reward_to_outcome": {"0": "unrewarded", "1": "rewarded"}, "evidence": evidence,
             "trial_label_reference": "current trial, unchanged between choice and fdbk; no shifting",
             "interpretation": "Reward groups at choice are retrospective outcome groups, not evidence of a reward response before delivery"}

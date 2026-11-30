@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "session": "Lalo_20230223",
+  "n_base_trials": 879,
+  "n_fitted_populations": 2,
+  "n_failed_resampling_fits": 0,
+  "n_attempted_bootstraps": 200,
+  "censored_base_switch_targets": 0,
+  "inference": "conditional within-session uncertainty; pilot descriptive comparison"
+}

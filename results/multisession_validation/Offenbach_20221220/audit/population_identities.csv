@@ -1,0 +1,17 @@
+session,population,feature_index,array_column,nwb_spike_row,nwb_unit_id
+Offenbach_20221220,coverage90,0,3,3,3
+Offenbach_20221220,coverage90,1,4,6,6
+Offenbach_20221220,coverage90,2,7,9,9
+Offenbach_20221220,coverage90,3,9,13,13
+Offenbach_20221220,coverage90,4,10,14,14
+Offenbach_20221220,coverage90,5,13,25,25
+Offenbach_20221220,coverage90,6,14,33,33
+Offenbach_20221220,coverage90,7,15,34,34
+Offenbach_20221220,coverage90,8,24,45,45
+Offenbach_20221220,coverage90,9,25,47,47
+Offenbach_20221220,coverage90,10,26,48,48
+Offenbach_20221220,coverage98_matched,0,7,9,9
+Offenbach_20221220,coverage98_matched,1,9,13,13
+Offenbach_20221220,coverage98_matched,2,15,34,34
+Offenbach_20221220,coverage98_matched,3,24,45,45
+Offenbach_20221220,coverage98_matched,4,26,48,48

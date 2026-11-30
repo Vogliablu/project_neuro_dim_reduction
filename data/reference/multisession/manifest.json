@@ -1,0 +1,37 @@
+{
+  "commit": "34ed82a7f34137da3d8e97347140a4f9ef4353d7",
+  "files": [
+    {
+      "path": "data/social_O_L/20230228/results/moog_events/trial_info.csv",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/data/social_O_L/20230228/results/moog_events/trial_info.csv",
+      "sha256": "158ba7f9f2fcb3e0c2cd4769b34df00474e91513ebabcfe06bd5414f7c766694"
+    },
+    {
+      "path": "data/social_O_L/20230109/results/moog_events/trial_info.csv",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/data/social_O_L/20230109/results/moog_events/trial_info.csv",
+      "sha256": "7f4ab449b5884d2d6f940db66ff420ba1678256ffabb4d8e29170643804417e9"
+    },
+    {
+      "path": "data/social_O_L/20221220/results/moog_events/trial_info.csv",
+      "url": "https://raw.githubusercontent.com/jazlab/RC_SR_NV_SBY_MJ_2025/34ed82a7f34137da3d8e97347140a4f9ef4353d7/data/social_O_L/20221220/results/moog_events/trial_info.csv",
+      "sha256": "ee0cde71ac6b48071c4663914368bb1ffa33f1896f9c7cd4e5aa5fc2ec66a668"
+    }
+  ],
+  "assets": [
+    {
+      "path": "data/raw/sub-Lalo_ses-20230228.nwb",
+      "sha256": "3ccd8aee2ec1c2c9314543cf8cea4bc201902f127940eb52fd3fac69c32de485",
+      "asset_id": "99cf406e-0fae-4a04-950e-1e706305557b"
+    },
+    {
+      "path": "data/raw/sub-Offenbach_ses-20230109.nwb",
+      "sha256": "21feac5bd85295b7d6b3eba302b68a27705430299d822ed5b8427780f9e15e49",
+      "asset_id": "70d015e7-3124-4799-90eb-0d0450d0bfb5"
+    },
+    {
+      "path": "data/raw/sub-Offenbach_ses-20221220.nwb",
+      "sha256": "09608a48a652a95d3c9e7425f7fc3278c220f0270a964072b94ecc836d439a9a",
+      "asset_id": "a3c0abac-0cf2-47e2-9781-50b79d60f503"
+    }
+  ]
+}

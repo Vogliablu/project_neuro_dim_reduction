@@ -1,5 +1,30 @@
 # PCA / demixed PCA / TDR: project roadmap
 
+## Independent-recording pilot validation (2026-11-30)
+
+`notebooks/05_multisession_validation.ipynb` completes the paired Lalo angular
+contrast and independently audits three prespecified small processed NWBs.
+Only Offenbach 2022-12-20 passes the full audit (11 columns/814 trials, with
+a five-column matched-trial control). Lalo 2023-02-28 and Offenbach 2023-01-09
+fail exact feedback count/event constraints and remain excluded. There are
+two valid sessions total, not four successful replications.
+
+The same episode draw supplies both angles of each contrast, with captured
+tokens/duration adjustment on identical draws. Lalo's adjusted contrast spans
+zero. Offenbach's primary geometry retains a positive contrast, but its
+five-column control is uncertain and its neural SE readout is weak. Adding
+neural SE does not improve the behavioral baseline consistently. These are
+descriptive pilot results, without a population-level significance claim.
+
+Reusable `SessionSpec`/`PreparedSession` audits revalidate subject/agent choice,
+original behavioral history, spike fingerprints and event timing per file.
+PCA/dPCA/TDR accept explicit session specifications and retain independent
+populations. Cross-validation reconstructs target dependencies within each
+partition. Coverage, failed sessions/folds and original identities are saved
+in `results/multisession_validation/`; see its `REPORT.md`. All completed
+single-session notebooks/results are retained and hash-protected. No new
+dimensionality-reduction method is introduced.
+
 ## Sequence-validated exploratory TDR (2026-11-30)
 
 `notebooks/04_tdr.ipynb` and `scripts/10_tdr.py` run the independent TDR

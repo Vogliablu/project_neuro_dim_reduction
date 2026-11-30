@@ -1,4 +1,32 @@
-# Single-session ACC PCA
+# ACC population analyses
+
+The independent-recording pilot is in
+[notebook 05](notebooks/05_multisession_validation.ipynb), with its
+[scientific report](results/multisession_validation/REPORT.md),
+[session estimates](results/multisession_validation/session_results.csv), and
+[comparison figure](results/multisession_validation/session_comparison.png).
+Three additional processed NWBs were prespecified and downloaded with DANDI
+checksum verification. Offenbach 2022-12-20 passes the independent audit;
+Lalo 2023-02-28 and Offenbach 2023-01-09 remain excluded for exact count/event
+alignment failures. Only two sessions total contribute TDR estimates.
+Primary geometry is descriptive, sensitive to normalization and covariates,
+and provides no consistent incremental held-out switch prediction.
+
+```bash
+.venv/bin/python scripts/12_download_pilot_sessions.py
+.venv/bin/python scripts/14_execute_multisession_notebook.py
+```
+
+`SessionSpec(subject, date, nwb_path, behavior_path)` and the independently gated
+`PreparedSession` in `src/project_neuro/session_analysis.py` parameterize the
+existing preprocessing, PCA and canonical dPCA methods. The legacy PCA/dPCA/TDR
+runners accept an explicit `session_spec=` for a new audit/output directory;
+their default calls retain the original Lalo design. New TDR processing is in
+`multisession.py`, and paired episode-cluster contrasts in `tdr_statistics.py`.
+PCA uses a shared basis across epochs; the pilot dPCA adapter validates feedback
+with nested regularization. This pilot does not rerun all legacy dPCA shuffle
+and bootstrap figures. Existing notebooks and results are preserved byte for
+byte, and the original 95%-coverage subset stays blocked.
 
 The separate TDR analysis is in [notebook 04](notebooks/04_tdr.ipynb), with
 [verified behavioral definitions](results/tdr/Lalo_20230223/BEHAVIOR_DEFINITIONS.md)

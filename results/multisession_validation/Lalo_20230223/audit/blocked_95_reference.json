@@ -1,0 +1,21 @@
+{
+  "status": "blocked",
+  "failed_trial_epochs": [
+    {
+      "epoch": "fdbk",
+      "trial_row": 686,
+      "trial_number": 687,
+      "lower_column": 6,
+      "upper_column": 2,
+      "required_start_strictly_greater_than": 8842.8138,
+      "required_start_less_than_or_equal_to": 8842.8138,
+      "intersection_width_seconds": 0.0,
+      "lower_adjusted_lattice_tick": 265284414,
+      "upper_adjusted_lattice_tick": 265284414
+    }
+  ],
+  "tested_lattice_hz": 30000,
+  "maximum_spike_lattice_residual_ticks": 2.9802322387695312e-08,
+  "interpretation": "Opposite boundary assignments at the same adjusted timestamp; no nonempty common start interval. Counts are individually reproducible but not jointly reproducible under the audited bin convention.",
+  "cause_limit": "Quantization or an earlier preprocessing difference is possible; the original conversion metadata do not establish the cause. No tolerance change, count correction, or trial exclusion used to rescue the 95% fit."
+}

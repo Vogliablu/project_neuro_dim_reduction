@@ -1,0 +1,6 @@
+{
+  "status": "blocked",
+  "session": "Offenbach_20230109",
+  "stage": "simultaneous_event_alignment",
+  "reason": "ValueError: Simultaneity unverified: fdbk, trial row 243, 0 starts"
+}

@@ -1,0 +1,21 @@
+{
+  "candidates": [
+    "Lalo_20230223",
+    "Lalo_20230228",
+    "Offenbach_20230109",
+    "Offenbach_20221220"
+  ],
+  "selection": "three smallest plain processed NWBs on distinct additional dates; no neural-effect screening",
+  "coverage_rule": "90% columns, joint complete trial/time cases both epochs; nested 98% columns on same rows if >=3",
+  "response": "sum feedback [0,.6) counts; bins 30\u201335 centers .05\u2013.55s; common training normalization",
+  "contrast": "signed angle(observer outcome,SE) minus signed angle(actor outcome,SE), same episode draw and fitted model",
+  "bootstrap": {
+    "replicates": 200,
+    "seed": 2026,
+    "cluster": "three consecutive original switch episodes; intact population trial vectors"
+  },
+  "CV": "5 chronological trial blocks, purge 5 original rows; full sequence targets recomputed within each train/test mask; no relaxation of regression cell-count criteria",
+  "prediction": "fixed C=1 train-only logistic SE, behavior and behavior+SE; identical OOF trials for AUC difference",
+  "inference": "pilot session-level descriptive distributions; no population-level test; no neuron concatenation or Bayesian model",
+  "95_percent": "never analyzed; original Lalo block unchanged"
+}

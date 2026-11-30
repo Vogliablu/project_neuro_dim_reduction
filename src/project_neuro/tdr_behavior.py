@@ -62,8 +62,10 @@ def strict_histories(reward, choice0, choice1, allowed=None):
     return labels, anchor
 
 
-def verify_behavior_definitions(trials, source_behavior):
+def verify_behavior_definitions(trials, source_behavior, recorded_agent=1, subject="Lalo"):
     """Validate original identities, both switch definitions, and history caveat."""
+    if (subject, recorded_agent) not in (("Lalo", 1), ("Offenbach", 0)):
+        raise ValueError("Subject/agent mapping must be independently verified")
     b = source_behavior.copy()
     if len(b) != len(trials) or not np.array_equal(b.trial_num.to_numpy(), np.arange(1, len(b) + 1)):
         raise ValueError("Need the full, consecutive, original behavioral sequence")
@@ -93,19 +95,22 @@ def verify_behavior_definitions(trials, source_behavior):
     selected = history != "other"
     if not np.array_equal(history[selected], b.history.to_numpy()[selected]):
         raise ValueError("Paper-chain reconstruction disagrees with stored tags on selected rows")
-    future = future_switch_targets(pair[:, 1], actor)
+    future = future_switch_targets(pair[:, recorded_agent], actor)
     table = pd.DataFrame({"array_trial_row": np.arange(len(b)), "trial_num": b.trial_num, "nwb_trial_id": trials.id,
-                          "player": b.player, "reward": b.reward, "I_unrewarded": 1 - b.reward,
-                          "choice_recorded": pair[:, 1], "choice_actor": actor, "congruent": pair[:, 0] == pair[:, 1],
+                          "player": (b.player == recorded_agent).astype(int), "source_player": b.player,
+                          "reward": b.reward, "I_unrewarded": 1 - b.reward,
+                          "choice_recorded": pair[:, recorded_agent], "choice_actor": actor, "congruent": pair[:, 0] == pair[:, 1],
                           "stored_history": b.history, "paper_history": history, "history_anchor": anchor,
                           "captured_tokens": b.touched_polls, "trial_duration": b.trial_duration,
                           "position_in_block": b.pos_in_block, "previous_reward": np.r_[np.nan, b.reward.to_numpy()[:-1]]})
     for col in future:
         table[col] = future[col]
-    definition = {"paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931446/", "actor": "player=1 for recorded Lalo (agent index 1)",
+    definition = {"paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931446/",
+                  "subject": subject, "recorded_agent": recorded_agent,
+                  "actor": f"source player={recorded_agent} for recorded {subject}; analysis player=1 always denotes recorded-animal actor",
                   "outcome_indicator": "1 - reward: 0 rewarded, 1 unrewarded", "left_right": "-1 left, +1 right",
-                  "recorded_choice": "NWB choice_a1 = source agent_choices[1]", "author_code_choice": "source player_choice, equal to the currently acting player's choice; may differ from choice_a1 on observer/incongruent trials",
-                  "switch_target": "n_pre_switch_actor[1]: next Lalo choice relative to preceding acting player's arena; not own-choice-to-own-choice switching",
+                  "recorded_choice": f"NWB choice_a{recorded_agent} = source agent_choices[{recorded_agent}]", "author_code_choice": "source player_choice, equal to the currently acting player's choice; may differ from recorded choice on observer/incongruent trials",
+                  "switch_target": f"n_pre_switch_actor[{recorded_agent}]: next {subject} choice relative to preceding acting player's arena; not own-choice-to-own-choice switching",
                   "N_preswitch": "-min(observed future distance,3); unknown terminal distance stays censored",
                   "history": "Explicit contiguous congruent rewarded/same-arena 1NR/2NR chains. Stored labels retained separately; they are not identical to Figure 1f definitions.",
                   "stored_1R_incongruent_count": int(((b.history == "1R") & (pair[:, 0] != pair[:, 1])).sum()),

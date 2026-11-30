@@ -259,8 +259,13 @@ def summarize_cv(marginal_rows, metrics):
     return pd.DataFrame(records)
 
 
-def run_dpca(root, output_dir=None, n_boot=100, n_shuffles=100):
+def run_dpca(root, output_dir=None, n_boot=100, n_shuffles=100, *, session_spec=None):
     root = Path(root)
+    if session_spec is not None:
+        from .session_analysis import prepare_session, run_session_dpca
+        destination = Path(output_dir) if output_dir else root / "results/multisession_validation" / session_spec.key / "dpca"
+        prepared = prepare_session(root, session_spec, destination / "audit")
+        return run_session_dpca(prepared, destination)
     out = Path(output_dir) if output_dir else root / "results/dpca/Lalo_20230223"
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "run_status.json", {"status": "validating", "n_sessions": 1})

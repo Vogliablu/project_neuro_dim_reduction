@@ -253,7 +253,16 @@ def blocked_validation(z, full_behavior, rows, population, out):
     return predictions, projections, metrics, angles, ledger, dependencies, fit_counts
 
 
-def run_tdr(root, n_bootstrap=200, n_half=100):
+def run_tdr(root, n_bootstrap=200, n_half=100, *, session_spec=None, output_dir=None):
+    if session_spec is not None:
+        from .session_analysis import prepare_session
+        from .multisession import run_session_tdr
+        root = Path(root)
+        destination = Path(output_dir) if output_dir else root / "results/multisession_validation" / session_spec.key / "tdr"
+        prepared = prepare_session(root, session_spec, destination / "audit")
+        return run_session_tdr(prepared, destination, n_bootstrap)
+    if output_dir is not None:
+        raise ValueError("Use an explicit SessionSpec for a non-legacy output directory")
     root = Path(root); out = root / "results/tdr/Lalo_20230223"; out.mkdir(parents=True, exist_ok=True)
     write_json(out / "run_status.json", {"status": "validating", "n_sessions": 1})
     write_json(out / "statistical_design.json", {"n_bootstrap": n_bootstrap, "n_random_halves": n_half, "seed": 2026,

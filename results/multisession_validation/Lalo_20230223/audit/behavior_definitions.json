@@ -1,0 +1,56 @@
+{
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931446/",
+  "subject": "Lalo",
+  "recorded_agent": 1,
+  "actor": "source player=1 for recorded Lalo; analysis player=1 always denotes recorded-animal actor",
+  "outcome_indicator": "1 - reward: 0 rewarded, 1 unrewarded",
+  "left_right": "-1 left, +1 right",
+  "recorded_choice": "NWB choice_a1 = source agent_choices[1]",
+  "author_code_choice": "source player_choice, equal to the currently acting player's choice; may differ from recorded choice on observer/incongruent trials",
+  "switch_target": "n_pre_switch_actor[1]: next Lalo choice relative to preceding acting player's arena; not own-choice-to-own-choice switching",
+  "N_preswitch": "-min(observed future distance,3); unknown terminal distance stays censored",
+  "history": "Explicit contiguous congruent rewarded/same-arena 1NR/2NR chains. Stored labels retained separately; they are not identical to Figure 1f definitions.",
+  "stored_1R_incongruent_count": 58,
+  "switch_reconstruction": [
+    {
+      "field": "n_pre_switch_actor",
+      "agent_index": 0,
+      "observed_distances_matched": 1021,
+      "next_choice_flags_matched": 1021,
+      "censored_tail_rows": [
+        1021
+      ]
+    },
+    {
+      "field": "n_pre_switch_self",
+      "agent_index": 0,
+      "observed_distances_matched": 1018,
+      "next_choice_flags_matched": 1021,
+      "censored_tail_rows": [
+        1018,
+        1019,
+        1020,
+        1021
+      ]
+    },
+    {
+      "field": "n_pre_switch_actor",
+      "agent_index": 1,
+      "observed_distances_matched": 1021,
+      "next_choice_flags_matched": 1021,
+      "censored_tail_rows": [
+        1021
+      ]
+    },
+    {
+      "field": "n_pre_switch_self",
+      "agent_index": 1,
+      "observed_distances_matched": 1021,
+      "next_choice_flags_matched": 1021,
+      "censored_tail_rows": [
+        1021
+      ]
+    }
+  ],
+  "qr": "Separate QR per regression on [target coefficient, choice coefficient], positive R diagonal; intercept excluded. Never QR the three target dimensions together."
+}

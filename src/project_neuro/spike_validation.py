@@ -36,12 +36,19 @@ def feasible_starts(spikes, counts, dt, low=-np.inf, high=np.inf):
     return list(zip(lo, hi))
 
 
-def identify_columns(arrays, spikes, dt, n_fingerprints=3):
-    """Require unique matches in >=3 different trials per column per epoch."""
+def identify_columns(arrays, spikes, dt, n_fingerprints=3, columns=None):
+    """Require unique matches in >=3 different trials per column per epoch.
+
+    Optional selected columns retain their original indices. Unexamined columns
+    are explicitly -1 in the returned full-width mapping, never guessed.
+    """
     records = []
     ncols = next(iter(arrays.values())).shape[2]
-    mapping = []
-    for col in range(ncols):
+    mapping = np.full(ncols, -1, dtype=int)
+    selected_columns = np.arange(ncols) if columns is None else np.asarray(columns, int)
+    if len(np.unique(selected_columns)) != len(selected_columns) or np.any((selected_columns < 0) | (selected_columns >= ncols)):
+        raise ValueError("Invalid fingerprint column identities")
+    for col in selected_columns:
         identities = []
         for epoch, x in arrays.items():
             rows = np.flatnonzero(np.isfinite(x[:, :, col]).all(axis=1))
@@ -61,8 +68,8 @@ def identify_columns(arrays, spikes, dt, n_fingerprints=3):
                                 "total_spikes": int(x[row, :, col].sum()), "n_matches": len(hits)})
         if len(set(identities)) != 1:
             raise ValueError(f"Inconsistent spike-row mapping for column {col}")
-        mapping.append(identities[0])
-    if len(set(mapping)) != len(mapping):
+        mapping[col] = identities[0]
+    if len(set(mapping[selected_columns])) != len(selected_columns):
         raise ValueError("Multiple columns map to one spike train")
     return np.asarray(mapping), pd.DataFrame(records)
 
@@ -72,6 +79,8 @@ def verify_simultaneous(arrays, spikes, mapping, rows, columns, dt, first_bin):
     records = []
     if not len(rows) or not len(columns):
         raise ValueError("Empty population")
+    if np.any(np.asarray(mapping)[columns] < 0):
+        raise ValueError("Unverified spike mapping for a selected column")
     for epoch, x in arrays.items():
         for row in rows:
             if not np.isfinite(x[row][:, columns]).all():
@@ -116,14 +125,18 @@ def verify_reference_files(reference_dir):
     return manifest
 
 
-def verify_behavior(trials, reference_dir, events, first_bin):
+def verify_behavior(trials, reference_dir, events, first_bin, *, behavior_path=None,
+                    recorded_agent=1, subject="Lalo"):
     """Validate original labels and row order independently of matching array sizes.
 
     The behavioral and electrophysiology clocks are distinct. Affine clock fits
     below validate row correspondence, not millisecond event synchronization.
     """
     root = Path(reference_dir)
-    b = pd.read_csv(root / "data/social_O_L/20230223/results/moog_events/trial_info.csv")
+    b = pd.read_csv(behavior_path if behavior_path is not None else
+                    root / "data/social_O_L/20230223/results/moog_events/trial_info.csv")
+    if (subject, recorded_agent) not in (("Lalo", 1), ("Offenbach", 0)):
+        raise ValueError("Unverified subject/agent identity")
     if len(b) != len(trials) or not b.trial_num.is_unique:
         raise ValueError("Behavioral source does not identify trials uniquely")
     checked = []
@@ -136,7 +149,7 @@ def verify_behavior(trials, reference_dir, events, first_bin):
             checked.append(col)
     if len(checked) < 10 or not np.allclose(trials.start_time, b.trial_start_time, atol=1e-6, rtol=0):
         raise ValueError("Behavioral row mapping insufficient")
-    rt = np.array([ast.literal_eval(v)[1] for v in b.reaction_time])
+    rt = np.array([ast.literal_eval(v)[recorded_agent] for v in b.reaction_time])
     bt = (b.trial_start_time - b.trial_start_time.iloc[0]).to_numpy()
     clock, clock_rows = {}, []
     for epoch, delay in [("choice", rt), ("fdbk", b.reward_time.to_numpy())]:
@@ -155,7 +168,7 @@ def verify_behavior(trials, reference_dir, events, first_bin):
         clock_rows.extend({"epoch": epoch, "trial_row": int(r), "clock_residual_seconds": float(v)} for r, v in zip(rows, residual))
     # Author tdrGetTaskVars/get_rates_per_unit explicitly define L as agent 1.
     return {"matched_columns": checked, "clock_fits": clock,
-            "player_meanings_for_Lalo": {"0": "observer", "1": "actor"},
+            f"player_meanings_for_{subject}": {str(i): "actor" if i == recorded_agent else "observer" for i in (0, 1)},
             "labels_source": "pyTdr/tdrGetTaskVars.py:get_task_vars; pyTdr/tdrLoadSessionData.py:get_rates_per_unit",
             "time_coordinate": "bin left edges; -3.0 to 2.9 s, final edge +3.0 s",
             "clock_caveat": "Separate clocks; row correspondence verified, no millisecond synchronization claim"}, pd.DataFrame(clock_rows)
