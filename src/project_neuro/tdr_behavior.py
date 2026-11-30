@@ -121,6 +121,9 @@ def verify_behavior_definitions(trials, source_behavior, recorded_agent=1, subje
 
 def phase_behavior(table, allowed):
     """Reconstruct targets using only this phase's behavioral sequence."""
+    allowed = np.asarray(allowed, bool)
+    if "behavior_available" in table:
+        allowed = allowed & table.behavior_available.to_numpy(bool)
     target = future_switch_targets(table.choice_recorded, table.choice_actor, allowed)
     h, anchor = strict_histories(table.reward, table.choice_recorded,
                                  np.where(table.congruent, table.choice_recorded, -table.choice_recorded), allowed)
@@ -128,6 +131,9 @@ def phase_behavior(table, allowed):
     for col in target:
         result[col] = target[col]
     result["paper_history"], result["history_anchor"] = h, anchor
+    if "behavior_available" in table:
+        previous_known = allowed & np.r_[False, allowed[:-1]]
+        result["previous_reward"] = result.previous_reward.where(previous_known, np.nan)
     return result
 
 

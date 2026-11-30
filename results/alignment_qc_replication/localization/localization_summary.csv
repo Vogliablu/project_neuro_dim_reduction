@@ -1,0 +1,5 @@
+session,n_candidate_trials,n_failed_trials,n_retained_trials,fraction_failed,eligible_for_trial_qc,reason,excluded_original_rows
+Lalo_20230223,879,0,879,0.0,True,all candidate trials pass; existing results retained,
+Lalo_20230228,982,3,979,0.003054989816700611,True,isolated failed rows; all remaining exact starts and original behavioral row correspondence verified,175;306;846
+Offenbach_20230109,812,3,809,0.003694581280788177,True,isolated failed rows; all remaining exact starts and original behavioral row correspondence verified,243;358;415
+Offenbach_20221220,814,0,814,0.0,True,all candidate trials pass; existing results retained,

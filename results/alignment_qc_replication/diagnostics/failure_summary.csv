@@ -1,0 +1,7 @@
+trial_row,epoch,n_columns,individual_infeasible_columns,conflicting_pairs,lower_limiting_columns,upper_limiting_columns,binary64_intersection_width_seconds,rational_intersection_width_seconds,maximum_binary64_bound_roundoff_seconds,shared_start_verified,session,nwb_trial_id,trial_num
+175,fdbk,20,,8:10,10,8,0.0,-1.8189894035458566e-13,1.8189894035458566e-13,False,Lalo_20230228,175,176
+306,fdbk,20,,3:37,37,3,0.0,-9.094947017729283e-14,1.8189894035458566e-13,False,Lalo_20230228,306,307
+846,fdbk,20,,32:38,32,38,0.0,3.637978807091713e-13,7.275957614183426e-13,False,Lalo_20230228,846,847
+243,fdbk,12,42,,42,42,-4.547473508864641e-13,-9.094947017729283e-14,1.8189894035458566e-13,False,Offenbach_20230109,243,244
+358,fdbk,12,,1:16,1,16,0.0,2.7284841053187846e-13,1.8189894035458566e-13,False,Offenbach_20230109,358,359
+415,fdbk,12,,14:16,14,16,-9.094947017729282e-13,-5.456968210637569e-13,3.637978807091713e-13,False,Offenbach_20230109,415,416

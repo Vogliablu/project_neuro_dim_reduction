@@ -1,0 +1,5 @@
+{
+  "geometry": "full-cohort point fits retained; unknown endpoints excluded by inherited bootstrap; subset percentiles separated from unestimated full-cohort CI",
+  "prediction": "all observed next-switch OOF point scores retained; full-cohort CIs withheld when bootstrap excludes any of those observations",
+  "raw_draws": "bootstrap_angles.csv, bootstrap_contrasts.csv and prediction_bootstrap_draws.csv are descriptive episode-eligible subset draws"
+}

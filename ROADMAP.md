@@ -1,5 +1,28 @@
 # PCA / demixed PCA / TDR: project roadmap
 
+## Exact alignment QC and conditional replication (2026-11-30)
+
+`notebooks/06_alignment_qc_and_replication.ipynb` diagnoses the six blocked
+feedback observations by column, bin boundary, rational/binary64 arithmetic,
+neighboring trials and pinned author code. A quality-only policy, recorded
+before recovered fits, removes the union of failed neural rows from both
+epochs and every neural method while keeping original unit/behavioral IDs.
+No count, event time or accepted alignment interval is modified.
+
+Lalo 2023-02-28 recovers 20 columns/979 trials (15-column matched control);
+Offenbach 2023-01-09 recovers 12 columns/809 trials. All remaining candidate
+events and original behavioral-clock correspondences pass independently.
+Known behavior is preserved across neural-only gaps, with an explicit
+behavioral-barrier censoring sensitivity on the identical neural cohort.
+The original 95% block remains unchanged.
+
+The four-session comparison spans two monkeys. New Lalo geometry reverses
+the primary contrast's point direction, its interval spans zero, and neural
+SE prediction remains weak. Results are conditional and descriptive, with
+covariate adjustment, neuron selection and negative held-out findings retained.
+See `results/alignment_qc_replication/QC_REPORT.md`, `REPORT.md` and the new
+session table/figures. Earlier notebooks 02–05 and results are hash-protected.
+
 ## Independent-recording pilot validation (2026-11-30)
 
 `notebooks/05_multisession_validation.ipynb` completes the paired Lalo angular

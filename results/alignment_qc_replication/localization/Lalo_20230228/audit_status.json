@@ -1,0 +1,6 @@
+{
+  "status": "blocked",
+  "session": "Lalo_20230228",
+  "stage": "simultaneous_event_alignment",
+  "reason": "ValueError: Simultaneity unverified: fdbk, trial row 175, 0 starts"
+}

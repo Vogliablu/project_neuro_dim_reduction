@@ -1,0 +1,3 @@
+population,n_columns,n_trials,status
+coverage90,13,879,candidate
+coverage98_matched,7,879,candidate

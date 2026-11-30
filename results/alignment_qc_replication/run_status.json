@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "n_distinct_recording_sessions": 4,
+  "n_animals": 2,
+  "n_recovered_sessions": 2,
+  "n_excluded_neural_trials": 6,
+  "prior_artifacts_unchanged": true,
+  "population_level_inference": false
+}

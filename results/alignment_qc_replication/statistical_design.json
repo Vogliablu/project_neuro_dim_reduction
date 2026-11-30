@@ -1,0 +1,16 @@
+{
+  "policy_sha256": "3ce74c9bcad7443d81abe215e61dbf5ed0ac3065cdc06c5026a6865e7ccdb7af",
+  "selection": "unchanged 90% coverage and complete cases, union of exact failed rows dropped from both epochs/all analyses",
+  "localization_gate": "<=1% failures, original identities and every remaining exact alignment/behavioral clock independently verified",
+  "behavior": "full original verified sequence; neural absence does not imply behavioral absence",
+  "sensitivity": "same neural rows/units, additionally censor behavior at QC excluded original rows",
+  "methods": "existing shared-epoch PCA, feedback canonical dPCA with nested regularization, published-form TDR",
+  "TDR": "same 0\u2013600ms feedback counts, training-only normalization, separate signed QR, 5 chronological folds with 5-row purge",
+  "bootstrap": {
+    "replicates": 200,
+    "seed": 2026,
+    "unit": "three represented switch-episode clusters, paired angles on identical draws"
+  },
+  "earlier_results": "include existing Lalo20230223 and Offenbach20221220 estimates without rerunning or overwriting neural results",
+  "inference": "four distinct dates if recovered, two monkeys; conditional within-session intervals only"
+}

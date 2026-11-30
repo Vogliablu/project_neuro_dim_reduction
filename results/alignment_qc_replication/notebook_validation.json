@@ -1,0 +1,16 @@
+{
+  "notebook": "notebooks/06_alignment_qc_and_replication.ipynb",
+  "execution": "all analysis cells reached",
+  "result": {
+    "status": "complete",
+    "n_distinct_recording_sessions": 4,
+    "n_animals": 2,
+    "n_recovered_sessions": 2,
+    "n_excluded_neural_trials": 6,
+    "prior_artifacts_unchanged": true,
+    "population_level_inference": false
+  },
+  "pytest_exit_code": 0,
+  "pytest_output": "............................................................             [100%]\n60 passed in 7.87s\n",
+  "python": "/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/.venv/bin/python"
+}

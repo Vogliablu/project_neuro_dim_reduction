@@ -125,7 +125,7 @@ def diagnose_failed_alignment(arrays, spikes, mapping, rows, columns, dt, first,
     return failures
 
 
-def prepare_session(root, spec, output_dir):
+def prepare_session(root, spec, output_dir, *, neural_exclusions=None):
     """Validate a new simultaneous population; never repair failed alignment."""
     root, out = Path(root), Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -174,6 +174,16 @@ def prepare_session(root, spec, output_dir):
                             ("inclusion_criteria", retention_table(arrays))]:
             frame.to_csv(out / f"{name}.csv", index=False)
         rows, primary = select_complete(arrays, .90)
+        candidate_rows = rows.copy()
+        excluded = np.asarray([] if neural_exclusions is None else neural_exclusions)
+        if excluded.ndim != 1 or excluded.dtype.kind == "b" or not np.array_equal(excluded, excluded.astype(int)):
+            raise ValueError("Exclusions must be original integer trial rows")
+        excluded = excluded.astype(int)
+        if len(np.unique(excluded)) != len(excluded) or not np.isin(excluded, candidate_rows).all():
+            raise ValueError("Exclusions must be unique candidate trial identities")
+        if len(excluded) > .01 * len(candidate_rows):
+            raise ValueError("More than 1% failed candidate rows: trial-QC recovery blocked")
+        rows = np.setdiff1d(candidate_rows, excluded)
         _, sensitivity = select_complete(arrays, .98)
         if len(primary) < 3 or not len(rows):
             raise ValueError("90% coverage rule does not yield a population of >=3 columns")
@@ -184,6 +194,8 @@ def prepare_session(root, spec, output_dir):
         behavior["session"] = spec.key
         behavior["order"] = behavior.array_trial_row / 1000
         behavior["order_squared"] = behavior.order ** 2
+        if len(excluded):
+            behavior["neural_qc_excluded"] = behavior.array_trial_row.isin(excluded)
         dump(out / "behavior_definitions.json", definitions)
         behavior.to_csv(out / "full_behavioral_targets.csv", index=False)
         behavior.iloc[rows].to_csv(out / "retained_trials.csv", index=False)
@@ -207,6 +219,19 @@ def prepare_session(root, spec, output_dir):
                        "nwb_spike_row": int(mapping[c]), "nwb_unit_id": int(units.id.iloc[mapping[c]])}
                       for name, columns in populations.items() for j, c in enumerate(columns)]
         pd.DataFrame(identities).to_csv(out / "population_identities.csv", index=False)
+        if len(excluded):
+            stage = "excluded_trial_verification"
+            reasons = {}
+            for row in excluded:
+                try:
+                    verify_simultaneous(arrays, spikes, mapping, [row], primary, dt, first)
+                except ValueError as exc:
+                    reasons[int(row)] = str(exc)
+                else:
+                    raise ValueError(f"Cannot exclude passing neural trial {row}")
+            exclusion_table = behavior.iloc[excluded].copy()
+            exclusion_table["neural_qc_reason"] = exclusion_table.array_trial_row.map(reasons)
+            exclusion_table.to_csv(out / "neural_exclusions.csv", index=False)
         stage = "simultaneous_event_alignment"
         try:
             events = verify_simultaneous(arrays, spikes, mapping, rows, primary, dt, first)
@@ -241,6 +266,7 @@ def prepare_session(root, spec, output_dir):
         dump(out / "preprocessing.json", {"session": spec.key, "subject": spec.subject, "recorded_agent": spec.agent,
              "nwb_sha256": digest, "n_behavior_trials": len(trials), "n_complete_trials": len(rows), "n_raw_units": len(units),
              "n_event_checks": len(events), "source_behavior_sha256": hashlib.sha256(spec.behavior_path.read_bytes()).hexdigest(),
+             "n_candidate_complete_trials": len(candidate_rows), "excluded_neural_trial_rows": excluded.tolist(),
              "missingness_rule": "90% column coverage in both epochs, joint complete trials over all bins; 98% subset uses identical rows",
              "axes_evidence": "Original source reaction times and reward times; unique exact trial/bin count fingerprints identify columns and shared absolute starts",
              "unit_quality_caveat": "Mapped sorted spike rows; isolated single-unit quality not independently certified",

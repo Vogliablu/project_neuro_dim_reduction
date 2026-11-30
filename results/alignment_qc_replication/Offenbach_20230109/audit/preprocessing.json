@@ -1,0 +1,21 @@
+{
+  "session": "Offenbach_20230109",
+  "subject": "Offenbach",
+  "recorded_agent": 0,
+  "nwb_sha256": "21feac5bd85295b7d6b3eba302b68a27705430299d822ed5b8427780f9e15e49",
+  "n_behavior_trials": 955,
+  "n_complete_trials": 809,
+  "n_raw_units": 56,
+  "n_event_checks": 1618,
+  "source_behavior_sha256": "7f4ab449b5884d2d6f940db66ff420ba1678256ffabb4d8e29170643804417e9",
+  "n_candidate_complete_trials": 812,
+  "excluded_neural_trial_rows": [
+    243,
+    358,
+    415
+  ],
+  "missingness_rule": "90% column coverage in both epochs, joint complete trials over all bins; 98% subset uses identical rows",
+  "axes_evidence": "Original source reaction times and reward times; unique exact trial/bin count fingerprints identify columns and shared absolute starts",
+  "unit_quality_caveat": "Mapped sorted spike rows; isolated single-unit quality not independently certified",
+  "coverage95": "not analyzed; original Lalo 20230223 block preserved"
+}

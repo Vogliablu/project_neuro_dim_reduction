@@ -1,5 +1,21 @@
 # ACC population analyses
 
+[Notebook 06](notebooks/06_alignment_qc_and_replication.ipynb) investigates the
+six exact alignment failures and validates trial-level QC recovery in a new
+output directory. It excludes three original neural rows per affected session,
+then independently verifies all remaining events and reuses PCA, dPCA and TDR.
+The comparison now contains four recording dates from two monkeys. The newly
+recovered Lalo session has a negative primary angular contrast and weak
+held-out SE prediction; covariate and behavioral-barrier sensitivities remain
+reported. See the [QC report](results/alignment_qc_replication/QC_REPORT.md),
+[scientific report](results/alignment_qc_replication/REPORT.md), and
+[session table](results/alignment_qc_replication/session_results.csv).
+Earlier strict-QC reports and all completed neural results remain unchanged.
+
+```bash
+.venv/bin/python scripts/16_execute_alignment_notebook.py
+```
+
 The independent-recording pilot is in
 [notebook 05](notebooks/05_multisession_validation.ipynb), with its
 [scientific report](results/multisession_validation/REPORT.md),

@@ -1,0 +1,3 @@
+population,n_columns,n_trials,status
+coverage90,12,812,candidate
+coverage98_matched,0,812,excluded: fewer than three 98%-coverage columns
