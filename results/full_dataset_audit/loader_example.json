@@ -1,0 +1,60 @@
+{
+  "session": "sub-Lalo_ses-20230120",
+  "nwb_read_mode": "verified_cache",
+  "n_trials": 486,
+  "n_units": 17,
+  "good_unit_ids": [
+    1,
+    3,
+    8,
+    19,
+    22,
+    24,
+    38,
+    47,
+    65,
+    67,
+    69
+  ],
+  "mua_unit_ids": [
+    20,
+    50,
+    53,
+    54,
+    57,
+    66
+  ],
+  "event_time_status": "HDF5 formula and NWB trial bounds checked; stimulus timestamps not independently verified",
+  "first_two_trials": [
+    {
+      "trial_id": 0,
+      "trial_num": 1,
+      "recorded_animal_is_actor": false,
+      "reward": 0.0,
+      "shape": [
+        800,
+        17
+      ],
+      "first_navigation_center_s": 0.05,
+      "first_feedback_center_s": -5.0443219787586715,
+      "last_feedback_center_s": 2.9456780212413296,
+      "feedback_time_s": 68.80319999999847,
+      "valid_bins": 800
+    },
+    {
+      "trial_id": 1,
+      "trial_num": 2,
+      "recorded_animal_is_actor": true,
+      "reward": 1.0,
+      "shape": [
+        463,
+        17
+      ],
+      "first_navigation_center_s": 0.05,
+      "first_feedback_center_s": -1.6798538089762587,
+      "last_feedback_center_s": 2.940146191023741,
+      "feedback_time_s": 77.82129999999961,
+      "valid_bins": 463
+    }
+  ]
+}

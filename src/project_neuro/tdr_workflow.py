@@ -413,8 +413,214 @@ def prediction_intervals(predictions, behavior, replicates):
     return pd.DataFrame(records)
 
 
-def plot_geometry(model, population, out):
+def plot_geometry(model, population, out, *, presentation=False, presentation_version=1):
+    """Plot the unchanged Gram embedding; opt in to separate 16:9 exports."""
     display = gram_embedding(model.axes)
+    if presentation:
+        if presentation_version not in (1, 2):
+            raise ValueError("Presentation version must be 1 or 2")
+        refined = presentation_version == 2
+        from matplotlib.patches import Arc, FancyArrowPatch
+        from mpl_toolkits.mplot3d import proj3d
+
+        class Arrow3D(FancyArrowPatch):
+            """Filled arrowheads with endpoints in the original display coordinates."""
+
+            def __init__(self, endpoint, **kwargs):
+                super().__init__((0, 0), (0, 0), **kwargs)
+                self.endpoint = endpoint
+
+            def draw(self, renderer):
+                x, y, _ = proj3d.proj_transform(
+                    *np.column_stack((np.zeros(3), self.endpoint)), self.axes.get_proj())
+                self.set_positions((x[0], y[0]), (x[1], y[1]))
+                super().draw(renderer)
+
+            def do_3d_projection(self):
+                _, _, z = proj3d.proj_transform(
+                    *np.column_stack((np.zeros(3), self.endpoint)), self.axes.get_proj())
+                return np.min(z)
+
+        colors = ("#C83F49", "#2467B2", "#16856B")
+        ink, muted = "#182B3A", "#62717C"
+        # All styling is local: other plots retain their original rcParams.
+        with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 13,
+                             "svg.fonttype": "none", "savefig.facecolor": "white"}):
+            fig = plt.figure(figsize=(16, 9), facecolor="white")
+            ax = fig.add_axes((.025, .13, .63, .69), projection="3d",
+                              computed_zorder=False)
+            ax.set_proj_type("ortho")
+            # Equal data ranges AND equal box dimensions preserve Euclidean scale.
+            points = np.column_stack((np.zeros(3), display))
+            midpoint = (points.max(axis=1) + points.min(axis=1)) / 2
+            radius = np.ptp(points, axis=1).max() * .64
+            ax.set(xlim=midpoint[0] + np.array([-radius, radius]),
+                   ylim=midpoint[1] + np.array([-radius, radius]),
+                   zlim=midpoint[2] + np.array([-radius, radius]))
+            ax.set_box_aspect((1, 1, 1), zoom=1.5)
+            ax.set_axis_off()
+
+            if refined:
+                ax.set_axis_on()
+                ax.set(xlim=(-.85, .85), ylim=(-.85, .85), zlim=(-1.3, .4),
+                       xticks=(-.5, 0, .5), yticks=(-.5, 0, .5), zticks=(-1, -.5, 0))
+                ax.set_box_aspect((1, 1, 1), zoom=1.10)
+                ax.tick_params(colors=muted, labelsize=9, pad=1)
+                ax.grid(True)
+                for j, coordinate in enumerate((ax.xaxis, ax.yaxis, ax.zaxis)):
+                    coordinate.set_label_text(f"$x_{j + 1}$", fontsize=15, color="#54616B")
+                    coordinate.labelpad = 9
+                    coordinate.set_rotate_label(False)
+                    coordinate.line.set(color="#89959E", linewidth=.9)
+                    coordinate.pane.set_facecolor((.93, .95, .97, .36))
+                    coordinate.pane.set_edgecolor((.72, .77, .81, .5))
+                    coordinate._axinfo["grid"].update(color=(.72, .77, .81, .46), linewidth=.65)
+
+            if refined:
+                # Compared 720 conventional views (15–60° elevation, 5° steps).
+                # Prefer small RMS angular distortion, with projected lengths
+                # >= 0.8 for vectors and >= 0.5 for each coordinate unit axis.
+                # For the archived 13-D population this gives apparent angles
+                # 79.7°, 29.4°, 50.4°, without changing a single endpoint.
+                ax.view_init(elev=20, azim=25, roll=0)
+            else:
+                # Compare 900 camera directions. Maximize the nearest tip-to-shaft
+                # distance in the image, penalizing foreshortening. The vectors and
+                # their signs are never rotated, spread apart, or orthogonalized.
+                best = None
+                for elev in range(-70, 71, 10):
+                    for azim in range(-180, 180, 6):
+                        ax.view_init(elev=elev, azim=azim)
+                        x, y, _ = proj3d.proj_transform(*points, ax.get_proj())
+                        projected = np.column_stack((x[1:] - x[0], y[1:] - y[0]))
+                        lengths = np.linalg.norm(projected, axis=1)
+                        separation = []
+                        for i in range(3):
+                            for j in range(3):
+                                if i != j:
+                                    t = np.clip(projected[i] @ projected[j] / lengths[j]**2, 0, 1)
+                                    separation.append(np.linalg.norm(projected[i] - t * projected[j]))
+                        score = min(separation) * lengths.min()
+                        if best is None or score > best[0]:
+                            best = (score, elev, azim, projected)
+                _, elev, azim, projected = best
+                # Roll only the camera so the mean vector points up on the slide.
+                direction = projected.mean(axis=0)
+                roll = np.degrees(np.arctan2(direction[1], direction[0])) - 90
+                ax.view_init(elev=elev, azim=azim, roll=roll)
+
+            # A quiet coordinate tripod gives depth cues without a grid obscuring
+            # the arrows. These are embedding coordinates, not scientific axes.
+            for j in range(3):
+                if refined:
+                    # Origin-centered display coordinates supplement the box
+                    # axes and reference planes, using the same unit scale.
+                    limits = ((-.65, .65), (-.8, .8), (-1.12, .26))[j]
+                    ends = np.outer(np.eye(3)[j], limits)
+                    ax.plot(*ends, color="#89959E", lw=1.0, alpha=.85, zorder=1)
+                else:
+                    end = np.eye(3)[j] * .28
+                    ax.plot(*np.column_stack((np.zeros(3), end)), color="#BEC8CE",
+                            lw=1.1, zorder=1)
+                    ax.text(*(end * 1.17), f"$x_{j + 1}$", color=muted, fontsize=10,
+                            ha="center", va="center", zorder=2)
+            for i, color in enumerate(colors):
+                ax.add_artist(Arrow3D(display[:, i], arrowstyle="-|>",
+                                     mutation_scale=18 if refined else 30,
+                                     linewidth=2.6 if refined else 4,
+                                     color=color, shrinkA=0, shrinkB=0, zorder=4))
+            ax.scatter(0, 0, 0, s=20 if refined else 35, color=ink, depthshade=False, zorder=5)
+
+            # Label the projected endpoints in points, independent of depth.
+            x, y, _ = proj3d.proj_transform(*points, ax.get_proj())
+            labels = ("Actor outcome", "Observer outcome", "Switch evidence")
+            for i, (label, color) in enumerate(zip(labels, colors)):
+                dx = x[i + 1] - x[0]
+                offset = 12 if dx > .008 else -12 if dx < -.008 else 0
+                text_offset = (offset, 17)
+                alignment = "left" if offset > 0 else "right" if offset < 0 else "center"
+                vertical = "bottom"
+                if refined:
+                    text_offset = ((12, -2), (-10, 14), (-4, -18))[i]
+                    alignment = ("left", "right", "center")[i]
+                    vertical = ("center", "bottom", "top")[i]
+                ax.annotate(label, (x[i + 1], y[i + 1]), xycoords="data",
+                            xytext=text_offset, textcoords="offset points",
+                            ha=alignment, va=vertical, fontsize=14 if refined else 17,
+                            fontweight="normal" if refined else "bold", color=color,
+                            bbox=dict(facecolor="white", edgecolor="none", pad=2), zorder=6)
+            ax.annotate("Shared origin", (x[0], y[0]), xytext=(-12, 13) if refined else (-18, -18),
+                        textcoords="offset points", ha="right",
+                        va="bottom" if refined else "top",
+                        fontsize=11, color=muted)
+
+            fig.text(.055, .92, "TDR axis geometry", fontsize=30, weight="bold", color=ink)
+            subtitle = (f"3D isometric embedding of three vectors from {population}-dimensional neural population space"
+                        if refined else f"{population} neural columns  /  signed full-session unit vectors")
+            fig.text(.055, .868, subtitle,
+                     fontsize=16, color=muted)
+            fig.add_artist(plt.Line2D([.675, .675], [.16, .81], transform=fig.transFigure,
+                                      color="#E0E6EA", lw=1))
+            fig.text(.715, .775, "PAIRWISE ANGLES", fontsize=12, weight="bold", color=muted)
+            angles = model.angles()
+            pairs = ((0, 1), (0, 2), (1, 2))
+            pair_labels = ("Actor / Observer", "Actor / Switch evidence", "Observer / Switch evidence")
+            for row, ((i, j), label) in enumerate(zip(pairs, pair_labels)):
+                ypos = .714 - row * .105
+                fig.text(.715, ypos, label, fontsize=14, color=ink)
+                fig.text(.935, ypos - .041, f"{angles[f'{AXES[i]}__{AXES[j]}']:.1f}°",
+                         fontsize=23, weight="bold", color=ink, ha="right")
+                fig.add_artist(plt.Line2D([.715, .935], [ypos - .055, ypos - .055],
+                                          transform=fig.transFigure, color="#E8EDF0", lw=.8))
+
+            # Isometric coordinates in the actual actor / SE plane: the arc is
+            # the true angle, independent of the 3D camera's projected angles.
+            inset = fig.add_axes((.715, .16, .24, .27))
+            inset.set_aspect("equal")
+            inset.set_axis_off()
+            theta = np.radians(angles[f"{AXES[0]}__{AXES[2]}"])
+            a = display[:, 0] / np.linalg.norm(display[:, 0])
+            s = display[:, 2] / np.linalg.norm(display[:, 2])
+            perpendicular = s - np.dot(a, s) * a
+            if np.linalg.norm(perpendicular) > 1e-12:
+                perpendicular /= np.linalg.norm(perpendicular)
+            # Actor defines the horizontal direction; SE is decomposed in this
+            # orthonormal plane solely for the inset, never for TDR analysis.
+            plane = np.array([[1., 0.], [np.dot(s, a), np.dot(s, perpendicular)]])
+            for endpoint, color in zip(plane, (colors[0], colors[2])):
+                inset.add_patch(FancyArrowPatch((0, 0), endpoint, arrowstyle="-|>",
+                                                mutation_scale=19, linewidth=2.7,
+                                                color=color, shrinkA=0, shrinkB=0))
+            inset.add_patch(Arc((0, 0), .92, .92, theta1=0, theta2=np.degrees(theta),
+                                color=ink, lw=1.4))
+            inset.text(.56 * np.cos(theta / 2), .56 * np.sin(theta / 2),
+                       f"{np.degrees(theta):.1f}°", color=ink, fontsize=13, va="center")
+            inset.text(1.04, 0, "Actor", color=colors[0], fontsize=12, va="center")
+            inset.text(plane[1, 0] + .03, plane[1, 1] + .06, "Switch evidence",
+                       color=colors[2], fontsize=12, va="bottom")
+            inset.set(xlim=(-.08, 1.50), ylim=(-.10, .78))
+            fig.text(.715, .425, "TRUE ANGLE IN THE ACTOR–SWITCH PLANE",
+                     fontsize=10, weight="bold", color=muted)
+            if refined:
+                fig.text(.055, .09, "Orthographic projection · Equal axis scale · Signed full-session unit vectors",
+                         fontsize=12, color=muted)
+                fig.text(.055, .055, "Display-coordinate axes x₁, x₂, x₃ are arbitrary. The Gram-matrix embedding preserves the measured neural-space angles;",
+                         fontsize=11, color=muted)
+                fig.text(.055, .027, "the apparent angles in this 2D projection need not match. The inset shows the exact actor–switch angle in their shared plane.",
+                         fontsize=11, color=muted)
+            else:
+                fig.text(.055, .075, "Orthographic view · Equal axis scale · Gram-matrix embedding",
+                         fontsize=12, color=muted)
+                fig.text(.055, .039, "Angles are measured in neural space; apparent angles in the 3D view depend on the camera.",
+                         fontsize=11, color=muted)
+
+            # Preserve the exact 16:9 canvas and leave all legacy files intact.
+            suffix = "_v2" if refined else ""
+            stem = Path(out) / f"geometry_{population}_presentation{suffix}"
+            fig.savefig(stem.with_suffix(".png"), dpi=240, bbox_inches=None)
+            fig.savefig(stem.with_suffix(".svg"), bbox_inches=None, metadata={"Date": None})
+            plt.close(fig)
+        return
     fig = plt.figure(figsize=(8, 7))
     ax = fig.add_subplot(111, projection="3d")
     for i, (axis, color) in enumerate(zip(AXES, ("tab:red", "tab:blue", "tab:green"))):
