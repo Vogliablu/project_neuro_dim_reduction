@@ -230,8 +230,9 @@ def test_saved_retained_counts_reproduce_local_spike_windows_and_bad_rows_remain
                                           e.window_start_low_seconds, e.window_start_high_seconds)) == 1
 
 
-def test_all_prior_results_are_unchanged_and_table_separates_sessions_and_animals():
-    assert protected_hashes(ROOT) == json.loads((OUT / "prior_artifact_hashes.json").read_text())
+def test_all_prior_results_are_unchanged_and_table_separates_sessions_and_animals(prior_presentation_hashes):
+    expected = json.loads((OUT / "prior_artifact_hashes.json").read_text())
+    assert protected_hashes(ROOT) == {**prior_presentation_hashes, **expected}
     state = json.loads((OUT / "run_status.json").read_text())
     assert state["n_distinct_recording_sessions"] == 4 and state["n_animals"] == 2
     assert state["n_excluded_neural_trials"] == 6

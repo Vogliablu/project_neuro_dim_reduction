@@ -1,0 +1,3 @@
+population,variant,replicate,reason
+selected,primary,80,Invalid scaling or constant neural feature
+selected,tokens_duration_adjusted,80,Invalid scaling or constant neural feature

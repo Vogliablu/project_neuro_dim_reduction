@@ -1,0 +1,6 @@
+fold,n_train,n_test,status,actor_outcome__observer_outcome,actor_outcome__switch_evidence,observer_outcome__switch_evidence,delta_degrees
+0,681.0,172.0,complete,129.92788361266906,56.61316900080002,110.43908808879418,53.82591908799416
+1,676.0,172.0,complete,121.41737960322469,64.10836681347729,120.53614543582707,56.42777862234978
+2,676.0,172.0,complete,122.3161027695201,55.41127125958065,112.62142482652615,57.2101535669455
+3,,,Invalid scaling or constant neural feature,,,,
+4,,,Invalid scaling or constant neural feature,,,,

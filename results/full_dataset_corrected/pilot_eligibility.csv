@@ -1,0 +1,25 @@
+session,subject,date,population,method,n_trials,n_units,actor_reward,actor_no_reward,observer_reward,observer_no_reward,status,reason
+sub-Lalo_ses-20230120,Lalo,20230120,good,pca,452,11,156,77,145,74,eligible,
+sub-Lalo_ses-20230120,Lalo,20230120,good,dpca,485,11,173,77,161,74,eligible,
+sub-Lalo_ses-20230120,Lalo,20230120,good,tdr,485,11,173,77,161,74,eligible,
+sub-Lalo_ses-20230120,Lalo,20230120,good_mua,pca,452,17,156,77,145,74,eligible,
+sub-Lalo_ses-20230120,Lalo,20230120,good_mua,dpca,485,17,173,77,161,74,eligible,
+sub-Lalo_ses-20230120,Lalo,20230120,good_mua,tdr,485,17,173,77,161,74,eligible,
+sub-Offenbach_ses-20230120,Offenbach,20230120,good,pca,452,3,145,74,156,77,eligible,
+sub-Offenbach_ses-20230120,Offenbach,20230120,good,dpca,485,3,161,74,173,77,excluded,"Constant training unit IDs [42] in outer fold 0, inner fold 0"
+sub-Offenbach_ses-20230120,Offenbach,20230120,good,tdr,485,3,161,74,173,77,eligible,
+sub-Offenbach_ses-20230120,Offenbach,20230120,good_mua,pca,452,14,145,74,156,77,eligible,
+sub-Offenbach_ses-20230120,Offenbach,20230120,good_mua,dpca,485,14,161,74,173,77,excluded,"Constant training unit IDs [42] in outer fold 0, inner fold 0"
+sub-Offenbach_ses-20230120,Offenbach,20230120,good_mua,tdr,485,14,161,74,173,77,eligible,
+sub-Lalo_ses-20230228,Lalo,20230228,good,pca,1074,18,354,177,347,196,excluded,"Constant training unit IDs [47, 49] in outer fold 0"
+sub-Lalo_ses-20230228,Lalo,20230228,good,dpca,1141,18,387,177,381,196,excluded,"Constant training unit IDs [34, 47, 49] in full tuning fold 0"
+sub-Lalo_ses-20230228,Lalo,20230228,good,tdr,1141,18,387,177,381,196,eligible,
+sub-Lalo_ses-20230228,Lalo,20230228,good_mua,pca,1074,46,354,177,347,196,excluded,"Constant training unit IDs [47, 49] in outer fold 0"
+sub-Lalo_ses-20230228,Lalo,20230228,good_mua,dpca,1141,46,387,177,381,196,excluded,"Constant training unit IDs [34, 47, 49] in full tuning fold 0"
+sub-Lalo_ses-20230228,Lalo,20230228,good_mua,tdr,1141,46,387,177,381,196,eligible,
+sub-Offenbach_ses-20230317,Offenbach,20230317,good,pca,775,5,247,127,254,147,excluded,"Constant training unit IDs [17, 18] in outer fold 4"
+sub-Offenbach_ses-20230317,Offenbach,20230317,good,dpca,837,5,276,127,287,147,excluded,"Constant training unit IDs [17, 18] in full tuning fold 2"
+sub-Offenbach_ses-20230317,Offenbach,20230317,good,tdr,837,5,276,127,287,147,eligible,
+sub-Offenbach_ses-20230317,Offenbach,20230317,good_mua,pca,775,21,247,127,254,147,excluded,"Constant training unit IDs [17, 18, 70] in outer fold 4"
+sub-Offenbach_ses-20230317,Offenbach,20230317,good_mua,dpca,837,21,276,127,287,147,excluded,"Constant training unit IDs [17, 18, 70] in full tuning fold 2"
+sub-Offenbach_ses-20230317,Offenbach,20230317,good_mua,tdr,837,21,276,127,287,147,eligible,

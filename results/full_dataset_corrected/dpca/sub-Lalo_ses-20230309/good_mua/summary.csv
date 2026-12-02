@@ -1,0 +1,2 @@
+session,subject,date,population,method,n_trials,n_units,actor_reward,actor_no_reward,observer_reward,observer_no_reward,regularizer,template_r2,balanced_r2,balanced_issue,fold_min,fold_max,role,outcome,time,role_outcome,role_time,outcome_time,role_outcome_time
+sub-Lalo_ses-20230309,Lalo,20230309,good_mua,dpca,1128,40,389,189,379,171,0.01,0.1107042341877984,0.10130236002672721,,0.0603273158765103,0.2255664400179841,0.10283184094740985,0.19485650503423652,0.254039423855155,0.08265460841966431,0.1157593475593769,0.14612612881438147,0.10373214536977614

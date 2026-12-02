@@ -1,0 +1,2 @@
+session,subject,date,population,method,n_trials,n_units,actor_reward,actor_no_reward,observer_reward,observer_no_reward,actor_outcome__observer_outcome,actor_outcome__switch_evidence,observer_outcome__switch_evidence,delta_degrees,forecast_folds,forecast_n
+sub-Offenbach_ses-20230221,Offenbach,20230221,good,tdr,974,7,332,160,319,163,93.80655369422858,41.89704147920091,81.64623883633071,39.7491973571298,0,0

@@ -1,0 +1,8 @@
+unit_id,quality,original_cluster_id,unit_name
+2,mua,2.0,2
+5,good,5.0,5
+23,mua,28.0,28
+25,mua,30.0,30
+30,mua,35.0,35
+40,good,54.0,54
+44,good,67.0,67

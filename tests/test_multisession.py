@@ -105,10 +105,11 @@ def test_saved_lalo_paired_bootstrap_matches_archive_and_adjusted_fraction():
     np.testing.assert_allclose(joined.degrees_x, joined.degrees_y, atol=1e-9, rtol=0)
 
 
-def test_saved_session_models_keep_neurons_and_trials_separate_and_legacy_unchanged():
+def test_saved_session_models_keep_neurons_and_trials_separate_and_legacy_unchanged(prior_presentation_hashes):
     status = json.loads((OUT / "run_status.json").read_text())
     assert status["prior_artifacts_unchanged"]
-    assert json.loads((OUT / "prior_artifact_hashes.json").read_text()) == frozen_artifact_hashes(ROOT)
+    expected = json.loads((OUT / "prior_artifact_hashes.json").read_text())
+    assert frozen_artifact_hashes(ROOT) == {**prior_presentation_hashes, **expected}
     results = pd.read_csv(OUT / "session_results.csv")
     assert set(results.session) == {"Lalo_20230223", "Offenbach_20221220"}
     for session, d in results.groupby("session"):

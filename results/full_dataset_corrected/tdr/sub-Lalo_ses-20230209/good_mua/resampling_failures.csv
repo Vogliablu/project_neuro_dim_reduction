@@ -1,0 +1,15 @@
+population,variant,replicate,reason
+selected,primary,11,Invalid scaling or constant neural feature
+selected,tokens_duration_adjusted,11,Invalid scaling or constant neural feature
+selected,primary,71,Invalid scaling or constant neural feature
+selected,tokens_duration_adjusted,71,Invalid scaling or constant neural feature
+selected,primary,80,Invalid scaling or constant neural feature
+selected,tokens_duration_adjusted,80,Invalid scaling or constant neural feature
+selected,primary,104,Invalid scaling or constant neural feature
+selected,tokens_duration_adjusted,104,Invalid scaling or constant neural feature
+selected,primary,120,Invalid scaling or constant neural feature
+selected,tokens_duration_adjusted,120,Invalid scaling or constant neural feature
+selected,primary,155,Invalid scaling or constant neural feature
+selected,tokens_duration_adjusted,155,Invalid scaling or constant neural feature
+selected,primary,187,Invalid scaling or constant neural feature
+selected,tokens_duration_adjusted,187,Invalid scaling or constant neural feature

@@ -1,0 +1,6 @@
+fold,n_train,n_test,reason
+0,0,213,no certified prior training or test window
+1,208,213,Invalid scaling or constant neural feature
+2,421,213,Invalid scaling or constant neural feature
+3,634,213,Invalid scaling or constant neural feature
+4,847,212,Invalid scaling or constant neural feature

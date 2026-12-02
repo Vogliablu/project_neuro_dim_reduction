@@ -1,0 +1,2 @@
+session,subject,date,population,method,n_trials,n_units,actor_reward,actor_no_reward,observer_reward,observer_no_reward,pc1,pc2,participation_ratio,pc1_low,pc1_high,pr_low,pr_high,valid_draws
+sub-Lalo_ses-20230317,Lalo,20230317,good,pca,775,11,254,147,247,127,0.13513253266940586,0.10220813054031738,10.637958252641358,0.13006895962167642,0.14048119304688222,10.56081151237448,10.688515358953063,200

@@ -1,0 +1,2 @@
+session,subject,date,population,method,n_trials,n_units,actor_reward,actor_no_reward,observer_reward,observer_no_reward,regularizer,template_r2,balanced_r2,balanced_issue,fold_min,fold_max,role,outcome,time,role_outcome,role_time,outcome_time,role_outcome_time
+sub-Offenbach_ses-20230303,Offenbach,20230303,good,dpca,1377,5,474,221,489,193,0.1,0.2011827885808254,0.18068631144117708,,-0.34518774613339565,0.5129716617552423,0.132889853849133,0.16528433854235924,0.23223305962910504,0.10023822297564403,0.20533085480352017,0.09547944831799794,0.06854422188224056

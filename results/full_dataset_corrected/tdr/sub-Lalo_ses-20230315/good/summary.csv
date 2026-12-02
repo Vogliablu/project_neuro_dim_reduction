@@ -1,0 +1,2 @@
+session,subject,date,population,method,n_trials,n_units,actor_reward,actor_no_reward,observer_reward,observer_no_reward,actor_outcome__observer_outcome,actor_outcome__switch_evidence,observer_outcome__switch_evidence,delta_degrees,forecast_folds,forecast_n
+sub-Lalo_ses-20230315,Lalo,20230315,good,tdr,1085,19,370,194,346,175,85.3908442932506,44.620772305574235,58.70604387365158,14.085271568077346,0,0

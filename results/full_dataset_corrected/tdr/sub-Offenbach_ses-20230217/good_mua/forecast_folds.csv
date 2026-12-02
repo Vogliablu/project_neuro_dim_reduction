@@ -1,0 +1,6 @@
+fold,n_train,n_test,reason,last_train_row,first_test_row
+0,0,158,no certified prior training or test window,,
+1,153,157,"switch_evidence: insufficient cell counts (> 10 required): {(-3.0, -1.0): 48, (-3.0, 1.0): 50, (-2.0, -1.0): 6, (-2.0, 1.0): 10, (-1.0, -1.0): 15, (-1.0, 1.0): 13}",,
+2,310,157,complete,309.0,315.0
+3,467,157,complete,466.0,472.0
+4,624,157,complete,623.0,629.0

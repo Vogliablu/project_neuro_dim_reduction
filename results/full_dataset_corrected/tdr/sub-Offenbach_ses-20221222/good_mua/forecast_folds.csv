@@ -1,0 +1,6 @@
+fold,n_train,n_test,reason,last_train_row,first_test_row
+0,0,221,no certified prior training or test window,,
+1,216,221,complete,215.0,221.0
+2,437,220,complete,436.0,442.0
+3,657,220,complete,656.0,662.0
+4,877,220,complete,876.0,882.0

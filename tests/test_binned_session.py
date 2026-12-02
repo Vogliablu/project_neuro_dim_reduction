@@ -233,3 +233,29 @@ def test_epoch_sized_nwb_times_are_diagnosed_without_shifting_data(session_files
     assert row["event_bound_failures_after_candidate_epoch_subtraction"] == 0
     with pytest.raises(ValidationError, match="outside its NWB trial interval"), open_binned_session(binned, nwb):
         pytest.fail("The diagnostic must not silently authorize a clock conversion")
+
+
+def test_provider_conditional_formula_verifies_stored_feedback(session_files):
+    from project_neuro.binned_session import CORRECTED_FEEDBACK_FORMULA
+    binned, nwb, _ = session_files
+    with h5py.File(binned, 'r+') as h:
+        h.attrs.update(feedback_formula=CORRECTED_FEEDBACK_FORMULA,
+                       feedback_correction_residual_threshold_s=1., feedback_corrected_trial_count=1)
+        h['trials/nav_off_ttl_residual'][0] = 1.625
+        h['trials/navigation_stop_time'][0] = 4.28125
+    with open_binned_session(binned, nwb) as session:
+        assert session.trial(1).feedback_time_s == 4.25
+        assert session.metadata.timing['feedback_corrected_trials'] == 1
+    with h5py.File(binned, 'r+') as h:
+        h.attrs['feedback_corrected_trial_count'] = 0
+    with pytest.raises(ValidationError, match="trial count"), open_binned_session(binned, nwb):
+        pass
+
+
+def test_provider_clock_preserves_diagnostic_conflicts(session_files):
+    binned, nwb, _ = session_files
+    with h5py.File(nwb, 'r+') as h:
+        h['intervals/trials/start_time'][:] += 1e9
+    with open_binned_session(binned, nwb, provider_synchronized=True) as session:
+        assert session._match.checks['nwb_event_bound_failure_trials'] == 2
+        assert session.trial(0).navigation_start_s == 1.

@@ -1,0 +1,3 @@
+population,variant,actor_outcome__observer_outcome,actor_outcome__switch_evidence,observer_outcome__switch_evidence,delta_degrees,delta_ci_low,delta_ci_high,fraction_gt_zero,n_valid,n_attempted,n_base_trials,n_bootstrap_eligible_trials,interval_scope
+selected,primary,173.35260452703056,24.14188204453229,151.75292566583602,127.61104362130372,-36.98070663219723,142.0966978552128,0.87,200,200,850,850,conditional within-session episode-cluster bootstrap
+selected,tokens_duration_adjusted,142.15388486957102,21.812238857923266,162.49952956867648,140.68729071075322,-9.758090095573412,143.36842945689776,0.965,200,200,850,850,conditional within-session episode-cluster bootstrap

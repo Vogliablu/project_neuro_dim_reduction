@@ -14,12 +14,19 @@ import pandas as pd
 AGENT = {"Lalo": 1, "Offenbach": 0}
 CLOCK_ATOL_S = 1e-9
 FEEDBACK_FORMULA = "navigation_stop_time - display_lag_s + nav_off_ttl_residual"
+CORRECTED_FEEDBACK_FORMULA = (FEEDBACK_FORMULA +
+    "; for nav_off_ttl_residual > 1.0 s use navigation_stop_time - display_lag_s")
 WINDOW_BOUNDS = "[left, right), full windows only, first left edge at navigation_start_time"
 TRIAL_FIELDS = ("id", "trial_num", "actor_agent", "n_bins", "n_recorded_bins",
                 "navigation_start_time", "navigation_stop_time", "fdbk_time",
                 "analysis_stop_time", "nav_off_ttl_residual")
 UNIT_FIELDS = ("unit_id", "quality", "original_cluster_id", "unit_name")
 EVENT_TIME_STATUS = "HDF5 formula and NWB trial bounds checked; stimulus timestamps not independently verified"
+PROVIDER_CLOCK_PROVENANCE = (
+    "Provider confirms updated HDF5 navigation_start_time and fdbk_time are synchronized "
+    "to the Open Ephys spike clock; source timestamps used unchanged. "
+    "This is provider provenance, not an independent TTL test."
+)
 
 
 class ValidationError(ValueError):
@@ -156,8 +163,16 @@ def read_binned_metadata(handle, identity):
     require(np.isfinite(np.r_[start, stop, feedback, end, residual, lag, post]).all()
             and post > 0 and lag >= 0 and np.all((start < stop) & (start < feedback) & (feedback < end)),
             "Missing or misordered HDF5 event times")
-    require(decode(attrs["feedback_formula"]) == FEEDBACK_FORMULA, "Unsupported feedback timestamp provenance")
-    feedback_error = np.abs(feedback - (stop - lag + residual))
+    formula = decode(attrs["feedback_formula"])
+    require(formula in (FEEDBACK_FORMULA, CORRECTED_FEEDBACK_FORMULA), "Unsupported feedback timestamp provenance")
+    corrected = np.zeros(len(stop), dtype=bool)
+    if formula == CORRECTED_FEEDBACK_FORMULA:
+        require(attrs.get("feedback_correction_residual_threshold_s") == 1.0,
+                "Invalid declared feedback correction threshold")
+        corrected = residual > 1.0
+        require(attrs.get("feedback_corrected_trial_count") == corrected.sum(),
+                "Declared corrected feedback trial count disagrees with residuals")
+    feedback_error = np.abs(feedback - (stop - lag + np.where(corrected, 0., residual)))
     endpoint_gap = end - (start + left[lengths - 1] + width)
     require(np.max(feedback_error) <= CLOCK_ATOL_S and np.allclose(end, feedback + post, atol=CLOCK_ATOL_S, rtol=0),
             "Feedback or analysis end disagrees with the declared formula")
@@ -173,7 +188,8 @@ def read_binned_metadata(handle, identity):
                 "Invalid recording bounds")
     return BinnedMetadata(identity, trials, units, offsets, left, center, width, step,
                           decode(attrs["timestamps_reference_time"]), decode(attrs["source_units_nwb"]),
-                          recording, {"feedback_formula_max_error_s": float(feedback_error.max()),
+                          recording, {"feedback_corrected_trials": int(corrected.sum()),
+                                      "feedback_formula_max_error_s": float(feedback_error.max()),
                                       "endpoint_gap_min_s": float(endpoint_gap.min()),
                                       "endpoint_gap_max_s": float(endpoint_gap.max()),
                                       "nav_off_ttl_residual_max_abs_s": float(np.max(np.abs(residual))),
@@ -313,8 +329,10 @@ class BinnedSession:
 
     event_time_status = EVENT_TIME_STATUS
 
-    def __init__(self, handle, metadata, match):
+    def __init__(self, handle, metadata, match, *, provider_synchronized=False):
         self._handle, self.metadata, self._match = handle, metadata, match
+        if provider_synchronized:
+            self.event_time_status = PROVIDER_CLOCK_PROVENANCE
 
     @property
     def behavior(self):
@@ -357,13 +375,19 @@ class BinnedSession:
 
 
 @contextmanager
-def open_binned_session(binned_path, nwb_path):
-    """Open one paired session; do not load flattened activity or spikes eagerly."""
+def open_binned_session(binned_path, nwb_path, *, provider_synchronized=False):
+    """Open a paired session, retaining the historical strict gate by default.
+
+    Explicit provider provenance permits NWB-bound conflicts, which remain in
+    ``session._match`` for reporting. Identity/structure/coverage checks remain
+    mandatory; this option never adjusts any source timestamp.
+    """
     identity = file_identity(binned_path, binned=True)
     require(file_identity(nwb_path, binned=False) == identity, "HDF5/NWB filename identities differ")
     with h5py.File(binned_path, "r") as handle, h5py.File(nwb_path, "r") as nwb:
         metadata = read_binned_metadata(handle, identity)
         require(Path(metadata.source_nwb).name == Path(nwb_path).name, "HDF5 declared source NWB filename differs")
         matched = match_behavior(metadata, nwb)
-        require(matched.checks["nwb_event_bounds_match"], "Navigation or feedback falls outside its NWB trial interval")
-        yield BinnedSession(handle, metadata, matched)
+        if not provider_synchronized:
+            require(matched.checks["nwb_event_bounds_match"], "Navigation or feedback falls outside its NWB trial interval")
+        yield BinnedSession(handle, metadata, matched, provider_synchronized=provider_synchronized)

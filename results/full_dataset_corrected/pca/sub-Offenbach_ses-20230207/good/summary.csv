@@ -1,0 +1,2 @@
+session,subject,date,population,method,n_trials,n_units,actor_reward,actor_no_reward,observer_reward,observer_no_reward,pc1,pc2,participation_ratio,pc1_low,pc1_high,pr_low,pr_high,valid_draws
+sub-Offenbach_ses-20230207,Offenbach,20230207,good,pca,1007,13,309,213,287,198,0.0853072014173665,0.08428109851066806,12.941040390198467,0.08500370685356695,0.08904446202722593,12.906521576287778,12.949417509085682,177

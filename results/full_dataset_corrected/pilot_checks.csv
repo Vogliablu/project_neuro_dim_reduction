@@ -1,0 +1,13 @@
+session,method,passed,local_exclusions,fitted_populations
+sub-Lalo_ses-20230120,pca,True,,2
+sub-Lalo_ses-20230120,dpca,True,,2
+sub-Lalo_ses-20230120,tdr,True,,2
+sub-Offenbach_ses-20230120,pca,True,,2
+sub-Offenbach_ses-20230120,dpca,True,"good: Constant training unit IDs [42] in outer fold 0, inner fold 0; good_mua: Constant training unit IDs [42] in outer fold 0, inner fold 0",0
+sub-Offenbach_ses-20230120,tdr,True,,2
+sub-Lalo_ses-20230228,pca,True,"good: Constant training unit IDs [47, 49] in outer fold 0; good_mua: Constant training unit IDs [47, 49] in outer fold 0",0
+sub-Lalo_ses-20230228,dpca,True,"good: Constant training unit IDs [34, 47, 49] in full tuning fold 0; good_mua: Constant training unit IDs [34, 47, 49] in full tuning fold 0",0
+sub-Lalo_ses-20230228,tdr,True,,2
+sub-Offenbach_ses-20230317,pca,True,"good: Constant training unit IDs [17, 18] in outer fold 4; good_mua: Constant training unit IDs [17, 18, 70] in outer fold 4",0
+sub-Offenbach_ses-20230317,dpca,True,"good: Constant training unit IDs [17, 18] in full tuning fold 2; good_mua: Constant training unit IDs [17, 18, 70] in full tuning fold 2",0
+sub-Offenbach_ses-20230317,tdr,True,,2
