@@ -1,0 +1,3 @@
+subject,population,units,paired_recordings,median_paired_change,matched_endpoint_median_difference,available_early,available_late,available_endpoint_median_difference,dense_available_endpoint_median_difference
+Lalo,good_mua,degrees,18,3.977273263011133,2.469601164507944,19,18,2.731733196192547,2.731733196192497
+Offenbach,good_mua,degrees,23,-17.649922101170098,-9.682286679867921,24,23,-12.453513532950154,-12.453513532950147

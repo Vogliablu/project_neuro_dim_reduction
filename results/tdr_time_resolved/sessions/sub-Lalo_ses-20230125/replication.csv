@@ -1,0 +1,3 @@
+session,subject,population,n_units,n_trials,released_trials,common_rows_dropped,max_axis_error,max_angle_error
+sub-Lalo_ses-20230125,Lalo,good_mua,25,513,513,0,0.0,0.0
+sub-Lalo_ses-20230125,Lalo,good,9,513,513,0,0.0,0.0

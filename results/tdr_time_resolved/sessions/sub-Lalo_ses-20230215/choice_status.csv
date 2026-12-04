@@ -1,0 +1,2 @@
+session,subject,activity_validated,candidate_rows,candidate_columns,fingerprinted_columns,common_units,exact_conflicts,verified_rows,prechoice_trials,status,reason
+sub-Lalo_ses-20230215,Lalo,True,777,34,34,34,0,777,79,excluded,Insufficient previous omission × previous choice cells

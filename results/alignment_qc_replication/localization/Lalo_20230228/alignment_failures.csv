@@ -1,4 +1,0 @@
-epoch,trial_row,reason,n_unique_column_intervals,n_columns,n_individually_infeasible_columns,n_ambiguous_columns,interval_diagnostic_complete,intersection_lower,intersection_upper,contradiction_gap_seconds
-fdbk,175,"Simultaneity unverified: fdbk, trial row 175, 0 starts",18,20,0,2,False,2068.8967333333335,2068.8967333333335,
-fdbk,306,"Simultaneity unverified: fdbk, trial row 306, 0 starts",18,20,0,2,False,3226.9576333333334,3226.9576333333334,
-fdbk,846,"Simultaneity unverified: fdbk, trial row 846, 0 starts",19,20,0,1,False,8838.177766666666,8838.177766666666,

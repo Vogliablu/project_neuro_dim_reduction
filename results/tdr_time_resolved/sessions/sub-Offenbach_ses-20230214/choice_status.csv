@@ -1,0 +1,2 @@
+session,subject,activity_validated,candidate_rows,candidate_columns,status,reason
+sub-Offenbach_ses-20230214,Offenbach,False,1014,2,excluded,Fewer than three 90%-coverage columns or no complete trials

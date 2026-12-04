@@ -1,4 +1,0 @@
-array_trial_row,trial_num,nwb_trial_id,player,source_player,reward,I_unrewarded,choice_recorded,choice_actor,congruent,stored_history,paper_history,history_anchor,captured_tokens,trial_duration,position_in_block,previous_reward,future_distance,N_preswitch,switch_next,switch_endpoint,session,order,order_squared,neural_qc_excluded,neural_qc_reason
-175,176,175,1,1,0.0,1.0,1.0,1.0,True,1NR,1NR,174,12,8.18363904953003,15.0,1.0,1.0,-1.0,1.0,176,Lalo_20230228,0.175,0.030624999999999996,True,"Simultaneity unverified: fdbk, trial row 175, 0 starts"
-306,307,306,0,0,1.0,0.0,-1.0,-1.0,True,1R,1R,306,2,4.999719858169556,4.0,0.0,6.0,-3.0,0.0,312,Lalo_20230228,0.306,0.093636,True,"Simultaneity unverified: fdbk, trial row 306, 0 starts"
-846,847,846,1,1,1.0,0.0,1.0,1.0,True,1R,1R,846,7,6.08299708366394,3.0,1.0,7.0,-3.0,0.0,853,Lalo_20230228,0.846,0.7157159999999999,True,"Simultaneity unverified: fdbk, trial row 846, 0 starts"

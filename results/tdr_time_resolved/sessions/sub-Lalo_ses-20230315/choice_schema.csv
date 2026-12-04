@@ -1,0 +1,2 @@
+session,trials,bins,columns,width_ms,first_ms,relative_grid,units_region,recording_known,start_s,last_left_s,complete_all_columns
+sub-Lalo_ses-20230315,1086,60,58,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0

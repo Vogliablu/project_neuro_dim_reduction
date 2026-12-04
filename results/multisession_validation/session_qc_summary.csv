@@ -1,5 +1,0 @@
-session,subject,recorded_agent,audit_status,candidate_columns_90,candidate_complete_trials,actor_rewarded,actor_unrewarded,observer_rewarded,observer_unrewarded,included_trials
-Lalo_20230223,Lalo,1,complete,13,879,297,157,296,129,879
-Lalo_20230228,Lalo,1,blocked,20,982,333,152,323,174,0
-Offenbach_20230109,Offenbach,0,blocked,12,812,254,166,264,128,0
-Offenbach_20221220,Offenbach,0,complete,11,814,250,153,282,129,814

@@ -1,0 +1,2902 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="19" skipped="5" tests="104" time="3.173" timestamp="2026-12-03T21:50:31.528749+09:00" hostname="fedora"><testcase classname="tests.test_alignment_recovery" name="test_exact_common_start_never_rescues_zero_width_or_adds_a_tolerance" time="0.000" /><testcase classname="tests.test_alignment_recovery" name="test_quality_selection_is_union_by_original_id_and_has_no_condition_inputs" time="0.002" /><testcase classname="tests.test_alignment_recovery" name="test_passing_trial_cannot_be_excluded_even_when_requested" time="0.002"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230228/audit/population_identities.csv'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f671dd87e10&gt;
+tmp_path = PosixPath('/tmp/pytest-of-aplolli/pytest-14/test_passing_trial_cannot_be_e0')
+
+    def test_passing_trial_cannot_be_excluded_even_when_requested(monkeypatch, tmp_path):
+        import project_neuro.session_analysis as module
+        spec = next(s for s in module.session_specs(ROOT) if s.key == "Lalo_20230228")
+        prior = ROOT / "results/multisession_validation/Lalo_20230228/audit"
+&gt;       ids = pd.read_csv(prior / "population_identities.csv").query("population == 'coverage90'")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_alignment_recovery.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:1866: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:423: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2721: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2988: in _make_engine
+    self.handles = get_handle(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path_or_buf = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230228/audit/population_identities.csv')
+mode = 'rb', encoding = 'utf-8', compression = None, memory_map = False
+is_text = False, errors = 'strict', storage_options = None
+
+    def get_handle(
+        path_or_buf: FilePath | BaseBuffer,
+        mode: str,
+        *,
+        encoding: str | None = None,
+        compression: CompressionOptions | None = None,
+        memory_map: bool = False,
+        is_text: bool = True,
+        errors: str | None = None,
+        storage_options: StorageOptions | None = None,
+    ) -&gt; IOHandles[str] | IOHandles[bytes]:
+        """
+        Get file handle for given path/buffer and mode.
+    
+        Parameters
+        ----------
+        path_or_buf : str or file handle
+            File path or object.
+        mode : str
+            Mode to open path_or_buf with.
+        encoding : str or None
+            Encoding to use.
+        compression : str or dict, default 'infer'
+            For on-the-fly compression of the output data. If 'infer' and 'path_or_buf'
+            is path-like, then detect compression from the following extensions: '.gz',
+            '.bz2', '.zip', '.xz', '.zst', '.tar', '.tar.gz', '.tar.xz' or '.tar.bz2'
+            (otherwise no compression).
+            Set to ``None`` for no compression.
+            Can also be a dict with key ``'method'`` set
+            to one of {``'zip'``, ``'gzip'``, ``'bz2'``, ``'zstd'``, ``'xz'``, ``'tar'``}
+            and other key-value pairs are forwarded to
+            ``zipfile.ZipFile``, ``gzip.GzipFile``,
+            ``bz2.BZ2File``, ``zstandard.ZstdCompressor``, ``lzma.LZMAFile`` or
+            ``tarfile.TarFile``, respectively.
+            As an example, the following could be passed for faster compression and to
+            create a reproducible gzip archive:
+            ``compression={'method': 'gzip', 'compresslevel': 1, 'mtime': 1}``.
+    
+               May be a dict with key 'method' as compression mode
+               and other keys as compression options if compression
+               mode is 'zip'.
+    
+               Passing compression options as keys in dict is
+               supported for compression modes 'gzip', 'bz2', 'zstd' and 'zip'.
+    
+        memory_map : bool, default False
+            See parsers._parser_params for more information. Only used by read_csv.
+        is_text : bool, default True
+            Whether the type of the content passed to the file/buffer is string or
+            bytes. This is not the same as `"b" not in mode`. If a string content is
+            passed to a binary file/buffer, a wrapper is inserted.
+        errors : str, default 'strict'
+            Specifies how encoding and decoding errors are to be handled.
+            See the errors argument for :func:`open` for a full list
+            of options.
+        storage_options: StorageOptions = None
+            Passed to _get_filepath_or_buffer
+    
+        Returns the dataclass IOHandles
+        """
+        # Windows does not default to utf-8. Set to utf-8 for a consistent behavior
+        encoding = encoding or "utf-8"
+    
+        errors = errors or "strict"
+    
+        # read_csv does not know whether the buffer is opened in binary/text mode
+        if _is_binary_mode(path_or_buf, mode) and "b" not in mode:
+            mode += "b"
+    
+        # validate encoding and errors
+        codecs.lookup(encoding)
+        if isinstance(errors, str):
+            codecs.lookup_error(errors)
+    
+        # open URLs
+        ioargs = _get_filepath_or_buffer(
+            path_or_buf,
+            encoding=encoding,
+            compression=compression,
+            mode=mode,
+            storage_options=storage_options,
+        )
+    
+        handle = ioargs.filepath_or_buffer
+        handles: list[BaseBuffer] = []
+        completed = False
+    
+        try:
+            # memory mapping needs to be the first step
+            # only used for read_csv
+            handle, memory_map, handles = _maybe_memory_map(handle, memory_map)
+    
+            is_path = isinstance(handle, str)
+            compression_args = dict(ioargs.compression)
+            compression = compression_args.pop("method")
+    
+            # Only for write methods
+            if "r" not in mode and is_path:
+                check_parent_directory(str(handle))
+    
+            if compression:
+                if compression != "zstd":
+                    # compression libraries do not like an explicit text-mode
+                    ioargs.mode = ioargs.mode.replace("t", "")
+                elif compression == "zstd" and "b" not in ioargs.mode:
+                    # python-zstandard defaults to text mode, but we always expect
+                    # compression libraries to use binary mode.
+                    ioargs.mode += "b"
+    
+                # GZ Compression
+                if compression == "gzip":
+                    if isinstance(handle, str):
+                        handle = gzip.GzipFile(
+                            filename=handle,
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+                    else:
+                        handle = gzip.GzipFile(
+                            # No overload variant of "GzipFile" matches argument types
+                            # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                            fileobj=handle,  # type: ignore[call-overload]
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+    
+                # BZ Compression
+                elif compression == "bz2":
+                    import bz2
+    
+                    # Overload of "BZ2File" to handle pickle protocol 5
+                    # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                    handle = bz2.BZ2File(  # type: ignore[call-overload]
+                        handle,
+                        mode=ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # ZIP Compression
+                elif compression == "zip":
+                    # error: Argument 1 to "_BytesZipFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Union[Union[str, PathLike[str]],
+                    # ReadBuffer[bytes], WriteBuffer[bytes]]"
+                    handle = _BytesZipFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+                    if handle.buffer.mode == "r":
+                        handles.append(handle)
+                        zip_names = handle.buffer.namelist()
+                        if len(zip_names) == 1:
+                            # Read the entire zip entry into memory rather than
+                            # returning a streaming ZipExtFile via .open(). On
+                            # Python &lt;3.12, ZipExtFile has poor buffering that
+                            # causes O(n²) performance with pickle.load() and
+                            # other consumers that issue many small reads
+                            # (GH#59279). Can be reverted to .open() once the
+                            # minimum Python version is 3.12.
+                            handle = BytesIO(handle.buffer.read(zip_names.pop()))
+                        elif not zip_names:
+                            raise ValueError(f"Zero files found in ZIP file {path_or_buf}")
+                        else:
+                            raise ValueError(
+                                "Multiple files found in ZIP file. "
+                                f"Only one file per ZIP: {zip_names}"
+                            )
+    
+                # TAR Encoding
+                elif compression == "tar":
+                    compression_args.setdefault("mode", ioargs.mode)
+                    if isinstance(handle, str):
+                        handle = _BytesTarFile(name=handle, **compression_args)
+                    else:
+                        # error: Argument "fileobj" to "_BytesTarFile" has incompatible
+                        # type "BaseBuffer"; expected "Union[ReadBuffer[bytes],
+                        # WriteBuffer[bytes], None]"
+                        handle = _BytesTarFile(
+                            fileobj=handle,  # type: ignore[arg-type]
+                            **compression_args,
+                        )
+                    assert isinstance(handle, _BytesTarFile)
+                    if "r" in handle.buffer.mode:
+                        handles.append(handle)
+                        files = handle.buffer.getnames()
+                        if len(files) == 1:
+                            file = handle.buffer.extractfile(files[0])
+                            assert file is not None
+                            handle = file
+                        elif not files:
+                            raise ValueError(
+                                f"Zero files found in TAR archive {path_or_buf}"
+                            )
+                        else:
+                            raise ValueError(
+                                "Multiple files found in TAR archive. "
+                                f"Only one file per TAR archive: {files}"
+                            )
+    
+                # XZ Compression
+                elif compression == "xz":
+                    # error: Argument 1 to "LZMAFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Optional[Union[Union[str,
+                    # bytes, PathLike[str], PathLike[bytes]], IO[bytes]], None]"
+                    import lzma
+    
+                    handle = lzma.LZMAFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # Zstd Compression
+                elif compression == "zstd":
+                    zstd = import_optional_dependency("zstandard")
+                    if "r" in ioargs.mode:
+                        open_args = {"dctx": zstd.ZstdDecompressor(**compression_args)}
+                    else:
+                        open_args = {"cctx": zstd.ZstdCompressor(**compression_args)}
+                    handle = zstd.open(
+                        handle,
+                        mode=ioargs.mode,
+                        **open_args,
+                    )
+    
+                # Unrecognized Compression
+                else:
+                    msg = f"Unrecognized compression type: {compression}"
+                    raise ValueError(msg)
+    
+                assert not isinstance(handle, str)
+                handles.append(handle)
+    
+            elif isinstance(handle, str):
+                # Check whether the filename is to be opened in binary mode.
+                # Binary mode does not support 'encoding' and 'newline'.
+                if ioargs.encoding and "b" not in ioargs.mode:
+                    # Encoding
+                    handle = open(
+                        handle,
+                        ioargs.mode,
+                        encoding=ioargs.encoding,
+                        errors=errors,
+                        newline="",
+                    )
+                else:
+                    # Binary mode
+&gt;                   handle = open(handle, ioargs.mode)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230228/audit/population_identities.csv'
+
+.venv/lib/python3.11/site-packages/pandas/io/common.py:954: FileNotFoundError</failure></testcase><testcase classname="tests.test_alignment_recovery" name="test_neural_exclusion_preserves_known_behavior_and_does_not_join_neural_rows" time="0.004" /><testcase classname="tests.test_alignment_recovery" name="test_conservative_barriers_censor_future_and_history_without_inventing_zeros" time="0.066" /><testcase classname="tests.test_alignment_recovery" name="test_phase_reconstruction_intersects_behavioral_barriers_and_train_test_masks" time="0.010" /><testcase classname="tests.test_alignment_recovery" name="test_subset_resampling_is_not_mislabeled_as_full_cohort_confidence" time="0.003" /><testcase classname="tests.test_alignment_recovery" name="test_saved_diagnostics_identify_all_six_conflicts_and_neighbors" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/diagnostics/failure_summary.csv'">def test_saved_diagnostics_identify_all_six_conflicts_and_neighbors():
+&gt;       d = pd.read_csv(OUT / "diagnostics/failure_summary.csv", keep_default_na=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_alignment_recovery.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:1866: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:423: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2721: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2988: in _make_engine
+    self.handles = get_handle(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path_or_buf = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/diagnostics/failure_summary.csv')
+mode = 'rb', encoding = 'utf-8', compression = None, memory_map = False
+is_text = False, errors = 'strict', storage_options = None
+
+    def get_handle(
+        path_or_buf: FilePath | BaseBuffer,
+        mode: str,
+        *,
+        encoding: str | None = None,
+        compression: CompressionOptions | None = None,
+        memory_map: bool = False,
+        is_text: bool = True,
+        errors: str | None = None,
+        storage_options: StorageOptions | None = None,
+    ) -&gt; IOHandles[str] | IOHandles[bytes]:
+        """
+        Get file handle for given path/buffer and mode.
+    
+        Parameters
+        ----------
+        path_or_buf : str or file handle
+            File path or object.
+        mode : str
+            Mode to open path_or_buf with.
+        encoding : str or None
+            Encoding to use.
+        compression : str or dict, default 'infer'
+            For on-the-fly compression of the output data. If 'infer' and 'path_or_buf'
+            is path-like, then detect compression from the following extensions: '.gz',
+            '.bz2', '.zip', '.xz', '.zst', '.tar', '.tar.gz', '.tar.xz' or '.tar.bz2'
+            (otherwise no compression).
+            Set to ``None`` for no compression.
+            Can also be a dict with key ``'method'`` set
+            to one of {``'zip'``, ``'gzip'``, ``'bz2'``, ``'zstd'``, ``'xz'``, ``'tar'``}
+            and other key-value pairs are forwarded to
+            ``zipfile.ZipFile``, ``gzip.GzipFile``,
+            ``bz2.BZ2File``, ``zstandard.ZstdCompressor``, ``lzma.LZMAFile`` or
+            ``tarfile.TarFile``, respectively.
+            As an example, the following could be passed for faster compression and to
+            create a reproducible gzip archive:
+            ``compression={'method': 'gzip', 'compresslevel': 1, 'mtime': 1}``.
+    
+               May be a dict with key 'method' as compression mode
+               and other keys as compression options if compression
+               mode is 'zip'.
+    
+               Passing compression options as keys in dict is
+               supported for compression modes 'gzip', 'bz2', 'zstd' and 'zip'.
+    
+        memory_map : bool, default False
+            See parsers._parser_params for more information. Only used by read_csv.
+        is_text : bool, default True
+            Whether the type of the content passed to the file/buffer is string or
+            bytes. This is not the same as `"b" not in mode`. If a string content is
+            passed to a binary file/buffer, a wrapper is inserted.
+        errors : str, default 'strict'
+            Specifies how encoding and decoding errors are to be handled.
+            See the errors argument for :func:`open` for a full list
+            of options.
+        storage_options: StorageOptions = None
+            Passed to _get_filepath_or_buffer
+    
+        Returns the dataclass IOHandles
+        """
+        # Windows does not default to utf-8. Set to utf-8 for a consistent behavior
+        encoding = encoding or "utf-8"
+    
+        errors = errors or "strict"
+    
+        # read_csv does not know whether the buffer is opened in binary/text mode
+        if _is_binary_mode(path_or_buf, mode) and "b" not in mode:
+            mode += "b"
+    
+        # validate encoding and errors
+        codecs.lookup(encoding)
+        if isinstance(errors, str):
+            codecs.lookup_error(errors)
+    
+        # open URLs
+        ioargs = _get_filepath_or_buffer(
+            path_or_buf,
+            encoding=encoding,
+            compression=compression,
+            mode=mode,
+            storage_options=storage_options,
+        )
+    
+        handle = ioargs.filepath_or_buffer
+        handles: list[BaseBuffer] = []
+        completed = False
+    
+        try:
+            # memory mapping needs to be the first step
+            # only used for read_csv
+            handle, memory_map, handles = _maybe_memory_map(handle, memory_map)
+    
+            is_path = isinstance(handle, str)
+            compression_args = dict(ioargs.compression)
+            compression = compression_args.pop("method")
+    
+            # Only for write methods
+            if "r" not in mode and is_path:
+                check_parent_directory(str(handle))
+    
+            if compression:
+                if compression != "zstd":
+                    # compression libraries do not like an explicit text-mode
+                    ioargs.mode = ioargs.mode.replace("t", "")
+                elif compression == "zstd" and "b" not in ioargs.mode:
+                    # python-zstandard defaults to text mode, but we always expect
+                    # compression libraries to use binary mode.
+                    ioargs.mode += "b"
+    
+                # GZ Compression
+                if compression == "gzip":
+                    if isinstance(handle, str):
+                        handle = gzip.GzipFile(
+                            filename=handle,
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+                    else:
+                        handle = gzip.GzipFile(
+                            # No overload variant of "GzipFile" matches argument types
+                            # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                            fileobj=handle,  # type: ignore[call-overload]
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+    
+                # BZ Compression
+                elif compression == "bz2":
+                    import bz2
+    
+                    # Overload of "BZ2File" to handle pickle protocol 5
+                    # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                    handle = bz2.BZ2File(  # type: ignore[call-overload]
+                        handle,
+                        mode=ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # ZIP Compression
+                elif compression == "zip":
+                    # error: Argument 1 to "_BytesZipFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Union[Union[str, PathLike[str]],
+                    # ReadBuffer[bytes], WriteBuffer[bytes]]"
+                    handle = _BytesZipFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+                    if handle.buffer.mode == "r":
+                        handles.append(handle)
+                        zip_names = handle.buffer.namelist()
+                        if len(zip_names) == 1:
+                            # Read the entire zip entry into memory rather than
+                            # returning a streaming ZipExtFile via .open(). On
+                            # Python &lt;3.12, ZipExtFile has poor buffering that
+                            # causes O(n²) performance with pickle.load() and
+                            # other consumers that issue many small reads
+                            # (GH#59279). Can be reverted to .open() once the
+                            # minimum Python version is 3.12.
+                            handle = BytesIO(handle.buffer.read(zip_names.pop()))
+                        elif not zip_names:
+                            raise ValueError(f"Zero files found in ZIP file {path_or_buf}")
+                        else:
+                            raise ValueError(
+                                "Multiple files found in ZIP file. "
+                                f"Only one file per ZIP: {zip_names}"
+                            )
+    
+                # TAR Encoding
+                elif compression == "tar":
+                    compression_args.setdefault("mode", ioargs.mode)
+                    if isinstance(handle, str):
+                        handle = _BytesTarFile(name=handle, **compression_args)
+                    else:
+                        # error: Argument "fileobj" to "_BytesTarFile" has incompatible
+                        # type "BaseBuffer"; expected "Union[ReadBuffer[bytes],
+                        # WriteBuffer[bytes], None]"
+                        handle = _BytesTarFile(
+                            fileobj=handle,  # type: ignore[arg-type]
+                            **compression_args,
+                        )
+                    assert isinstance(handle, _BytesTarFile)
+                    if "r" in handle.buffer.mode:
+                        handles.append(handle)
+                        files = handle.buffer.getnames()
+                        if len(files) == 1:
+                            file = handle.buffer.extractfile(files[0])
+                            assert file is not None
+                            handle = file
+                        elif not files:
+                            raise ValueError(
+                                f"Zero files found in TAR archive {path_or_buf}"
+                            )
+                        else:
+                            raise ValueError(
+                                "Multiple files found in TAR archive. "
+                                f"Only one file per TAR archive: {files}"
+                            )
+    
+                # XZ Compression
+                elif compression == "xz":
+                    # error: Argument 1 to "LZMAFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Optional[Union[Union[str,
+                    # bytes, PathLike[str], PathLike[bytes]], IO[bytes]], None]"
+                    import lzma
+    
+                    handle = lzma.LZMAFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # Zstd Compression
+                elif compression == "zstd":
+                    zstd = import_optional_dependency("zstandard")
+                    if "r" in ioargs.mode:
+                        open_args = {"dctx": zstd.ZstdDecompressor(**compression_args)}
+                    else:
+                        open_args = {"cctx": zstd.ZstdCompressor(**compression_args)}
+                    handle = zstd.open(
+                        handle,
+                        mode=ioargs.mode,
+                        **open_args,
+                    )
+    
+                # Unrecognized Compression
+                else:
+                    msg = f"Unrecognized compression type: {compression}"
+                    raise ValueError(msg)
+    
+                assert not isinstance(handle, str)
+                handles.append(handle)
+    
+            elif isinstance(handle, str):
+                # Check whether the filename is to be opened in binary mode.
+                # Binary mode does not support 'encoding' and 'newline'.
+                if ioargs.encoding and "b" not in ioargs.mode:
+                    # Encoding
+                    handle = open(
+                        handle,
+                        ioargs.mode,
+                        encoding=ioargs.encoding,
+                        errors=errors,
+                        newline="",
+                    )
+                else:
+                    # Binary mode
+&gt;                   handle = open(handle, ioargs.mode)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/diagnostics/failure_summary.csv'
+
+.venv/lib/python3.11/site-packages/pandas/io/common.py:954: FileNotFoundError</failure></testcase><testcase classname="tests.test_alignment_recovery" name="test_saved_recovery_neural_cohorts_and_all_method_ids_match_exactly" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/Lalo_20230228/audit/retained_trials.csv'">def test_saved_recovery_neural_cohorts_and_all_method_ids_match_exactly():
+        specs = {"Lalo_20230228": (20, 979, [175, 306, 846]), "Offenbach_20230109": (12, 809, [243, 358, 415])}
+        for key, (n_columns, n_trials, dropped) in specs.items():
+            audit = OUT / key / "audit"
+&gt;           rows = pd.read_csv(audit / "retained_trials.csv").array_trial_row.to_numpy()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_alignment_recovery.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:1866: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:423: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2721: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2988: in _make_engine
+    self.handles = get_handle(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path_or_buf = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/Lalo_20230228/audit/retained_trials.csv')
+mode = 'rb', encoding = 'utf-8', compression = None, memory_map = False
+is_text = False, errors = 'strict', storage_options = None
+
+    def get_handle(
+        path_or_buf: FilePath | BaseBuffer,
+        mode: str,
+        *,
+        encoding: str | None = None,
+        compression: CompressionOptions | None = None,
+        memory_map: bool = False,
+        is_text: bool = True,
+        errors: str | None = None,
+        storage_options: StorageOptions | None = None,
+    ) -&gt; IOHandles[str] | IOHandles[bytes]:
+        """
+        Get file handle for given path/buffer and mode.
+    
+        Parameters
+        ----------
+        path_or_buf : str or file handle
+            File path or object.
+        mode : str
+            Mode to open path_or_buf with.
+        encoding : str or None
+            Encoding to use.
+        compression : str or dict, default 'infer'
+            For on-the-fly compression of the output data. If 'infer' and 'path_or_buf'
+            is path-like, then detect compression from the following extensions: '.gz',
+            '.bz2', '.zip', '.xz', '.zst', '.tar', '.tar.gz', '.tar.xz' or '.tar.bz2'
+            (otherwise no compression).
+            Set to ``None`` for no compression.
+            Can also be a dict with key ``'method'`` set
+            to one of {``'zip'``, ``'gzip'``, ``'bz2'``, ``'zstd'``, ``'xz'``, ``'tar'``}
+            and other key-value pairs are forwarded to
+            ``zipfile.ZipFile``, ``gzip.GzipFile``,
+            ``bz2.BZ2File``, ``zstandard.ZstdCompressor``, ``lzma.LZMAFile`` or
+            ``tarfile.TarFile``, respectively.
+            As an example, the following could be passed for faster compression and to
+            create a reproducible gzip archive:
+            ``compression={'method': 'gzip', 'compresslevel': 1, 'mtime': 1}``.
+    
+               May be a dict with key 'method' as compression mode
+               and other keys as compression options if compression
+               mode is 'zip'.
+    
+               Passing compression options as keys in dict is
+               supported for compression modes 'gzip', 'bz2', 'zstd' and 'zip'.
+    
+        memory_map : bool, default False
+            See parsers._parser_params for more information. Only used by read_csv.
+        is_text : bool, default True
+            Whether the type of the content passed to the file/buffer is string or
+            bytes. This is not the same as `"b" not in mode`. If a string content is
+            passed to a binary file/buffer, a wrapper is inserted.
+        errors : str, default 'strict'
+            Specifies how encoding and decoding errors are to be handled.
+            See the errors argument for :func:`open` for a full list
+            of options.
+        storage_options: StorageOptions = None
+            Passed to _get_filepath_or_buffer
+    
+        Returns the dataclass IOHandles
+        """
+        # Windows does not default to utf-8. Set to utf-8 for a consistent behavior
+        encoding = encoding or "utf-8"
+    
+        errors = errors or "strict"
+    
+        # read_csv does not know whether the buffer is opened in binary/text mode
+        if _is_binary_mode(path_or_buf, mode) and "b" not in mode:
+            mode += "b"
+    
+        # validate encoding and errors
+        codecs.lookup(encoding)
+        if isinstance(errors, str):
+            codecs.lookup_error(errors)
+    
+        # open URLs
+        ioargs = _get_filepath_or_buffer(
+            path_or_buf,
+            encoding=encoding,
+            compression=compression,
+            mode=mode,
+            storage_options=storage_options,
+        )
+    
+        handle = ioargs.filepath_or_buffer
+        handles: list[BaseBuffer] = []
+        completed = False
+    
+        try:
+            # memory mapping needs to be the first step
+            # only used for read_csv
+            handle, memory_map, handles = _maybe_memory_map(handle, memory_map)
+    
+            is_path = isinstance(handle, str)
+            compression_args = dict(ioargs.compression)
+            compression = compression_args.pop("method")
+    
+            # Only for write methods
+            if "r" not in mode and is_path:
+                check_parent_directory(str(handle))
+    
+            if compression:
+                if compression != "zstd":
+                    # compression libraries do not like an explicit text-mode
+                    ioargs.mode = ioargs.mode.replace("t", "")
+                elif compression == "zstd" and "b" not in ioargs.mode:
+                    # python-zstandard defaults to text mode, but we always expect
+                    # compression libraries to use binary mode.
+                    ioargs.mode += "b"
+    
+                # GZ Compression
+                if compression == "gzip":
+                    if isinstance(handle, str):
+                        handle = gzip.GzipFile(
+                            filename=handle,
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+                    else:
+                        handle = gzip.GzipFile(
+                            # No overload variant of "GzipFile" matches argument types
+                            # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                            fileobj=handle,  # type: ignore[call-overload]
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+    
+                # BZ Compression
+                elif compression == "bz2":
+                    import bz2
+    
+                    # Overload of "BZ2File" to handle pickle protocol 5
+                    # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                    handle = bz2.BZ2File(  # type: ignore[call-overload]
+                        handle,
+                        mode=ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # ZIP Compression
+                elif compression == "zip":
+                    # error: Argument 1 to "_BytesZipFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Union[Union[str, PathLike[str]],
+                    # ReadBuffer[bytes], WriteBuffer[bytes]]"
+                    handle = _BytesZipFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+                    if handle.buffer.mode == "r":
+                        handles.append(handle)
+                        zip_names = handle.buffer.namelist()
+                        if len(zip_names) == 1:
+                            # Read the entire zip entry into memory rather than
+                            # returning a streaming ZipExtFile via .open(). On
+                            # Python &lt;3.12, ZipExtFile has poor buffering that
+                            # causes O(n²) performance with pickle.load() and
+                            # other consumers that issue many small reads
+                            # (GH#59279). Can be reverted to .open() once the
+                            # minimum Python version is 3.12.
+                            handle = BytesIO(handle.buffer.read(zip_names.pop()))
+                        elif not zip_names:
+                            raise ValueError(f"Zero files found in ZIP file {path_or_buf}")
+                        else:
+                            raise ValueError(
+                                "Multiple files found in ZIP file. "
+                                f"Only one file per ZIP: {zip_names}"
+                            )
+    
+                # TAR Encoding
+                elif compression == "tar":
+                    compression_args.setdefault("mode", ioargs.mode)
+                    if isinstance(handle, str):
+                        handle = _BytesTarFile(name=handle, **compression_args)
+                    else:
+                        # error: Argument "fileobj" to "_BytesTarFile" has incompatible
+                        # type "BaseBuffer"; expected "Union[ReadBuffer[bytes],
+                        # WriteBuffer[bytes], None]"
+                        handle = _BytesTarFile(
+                            fileobj=handle,  # type: ignore[arg-type]
+                            **compression_args,
+                        )
+                    assert isinstance(handle, _BytesTarFile)
+                    if "r" in handle.buffer.mode:
+                        handles.append(handle)
+                        files = handle.buffer.getnames()
+                        if len(files) == 1:
+                            file = handle.buffer.extractfile(files[0])
+                            assert file is not None
+                            handle = file
+                        elif not files:
+                            raise ValueError(
+                                f"Zero files found in TAR archive {path_or_buf}"
+                            )
+                        else:
+                            raise ValueError(
+                                "Multiple files found in TAR archive. "
+                                f"Only one file per TAR archive: {files}"
+                            )
+    
+                # XZ Compression
+                elif compression == "xz":
+                    # error: Argument 1 to "LZMAFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Optional[Union[Union[str,
+                    # bytes, PathLike[str], PathLike[bytes]], IO[bytes]], None]"
+                    import lzma
+    
+                    handle = lzma.LZMAFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # Zstd Compression
+                elif compression == "zstd":
+                    zstd = import_optional_dependency("zstandard")
+                    if "r" in ioargs.mode:
+                        open_args = {"dctx": zstd.ZstdDecompressor(**compression_args)}
+                    else:
+                        open_args = {"cctx": zstd.ZstdCompressor(**compression_args)}
+                    handle = zstd.open(
+                        handle,
+                        mode=ioargs.mode,
+                        **open_args,
+                    )
+    
+                # Unrecognized Compression
+                else:
+                    msg = f"Unrecognized compression type: {compression}"
+                    raise ValueError(msg)
+    
+                assert not isinstance(handle, str)
+                handles.append(handle)
+    
+            elif isinstance(handle, str):
+                # Check whether the filename is to be opened in binary mode.
+                # Binary mode does not support 'encoding' and 'newline'.
+                if ioargs.encoding and "b" not in ioargs.mode:
+                    # Encoding
+                    handle = open(
+                        handle,
+                        ioargs.mode,
+                        encoding=ioargs.encoding,
+                        errors=errors,
+                        newline="",
+                    )
+                else:
+                    # Binary mode
+&gt;                   handle = open(handle, ioargs.mode)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/Lalo_20230228/audit/retained_trials.csv'
+
+.venv/lib/python3.11/site-packages/pandas/io/common.py:954: FileNotFoundError</failure></testcase><testcase classname="tests.test_alignment_recovery" name="test_saved_every_retained_cv_dependency_honors_barriers_and_original_folds" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/Lalo_20230228/audit/neural_exclusions.csv'">def test_saved_every_retained_cv_dependency_honors_barriers_and_original_folds():
+        for key in ("Lalo_20230228", "Offenbach_20230109"):
+            audit = OUT / key / "audit"
+&gt;           excluded = pd.read_csv(audit / "neural_exclusions.csv").array_trial_row.to_numpy()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_alignment_recovery.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:1866: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:423: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2721: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2988: in _make_engine
+    self.handles = get_handle(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path_or_buf = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/Lalo_20230228/audit/neural_exclusions.csv')
+mode = 'rb', encoding = 'utf-8', compression = None, memory_map = False
+is_text = False, errors = 'strict', storage_options = None
+
+    def get_handle(
+        path_or_buf: FilePath | BaseBuffer,
+        mode: str,
+        *,
+        encoding: str | None = None,
+        compression: CompressionOptions | None = None,
+        memory_map: bool = False,
+        is_text: bool = True,
+        errors: str | None = None,
+        storage_options: StorageOptions | None = None,
+    ) -&gt; IOHandles[str] | IOHandles[bytes]:
+        """
+        Get file handle for given path/buffer and mode.
+    
+        Parameters
+        ----------
+        path_or_buf : str or file handle
+            File path or object.
+        mode : str
+            Mode to open path_or_buf with.
+        encoding : str or None
+            Encoding to use.
+        compression : str or dict, default 'infer'
+            For on-the-fly compression of the output data. If 'infer' and 'path_or_buf'
+            is path-like, then detect compression from the following extensions: '.gz',
+            '.bz2', '.zip', '.xz', '.zst', '.tar', '.tar.gz', '.tar.xz' or '.tar.bz2'
+            (otherwise no compression).
+            Set to ``None`` for no compression.
+            Can also be a dict with key ``'method'`` set
+            to one of {``'zip'``, ``'gzip'``, ``'bz2'``, ``'zstd'``, ``'xz'``, ``'tar'``}
+            and other key-value pairs are forwarded to
+            ``zipfile.ZipFile``, ``gzip.GzipFile``,
+            ``bz2.BZ2File``, ``zstandard.ZstdCompressor``, ``lzma.LZMAFile`` or
+            ``tarfile.TarFile``, respectively.
+            As an example, the following could be passed for faster compression and to
+            create a reproducible gzip archive:
+            ``compression={'method': 'gzip', 'compresslevel': 1, 'mtime': 1}``.
+    
+               May be a dict with key 'method' as compression mode
+               and other keys as compression options if compression
+               mode is 'zip'.
+    
+               Passing compression options as keys in dict is
+               supported for compression modes 'gzip', 'bz2', 'zstd' and 'zip'.
+    
+        memory_map : bool, default False
+            See parsers._parser_params for more information. Only used by read_csv.
+        is_text : bool, default True
+            Whether the type of the content passed to the file/buffer is string or
+            bytes. This is not the same as `"b" not in mode`. If a string content is
+            passed to a binary file/buffer, a wrapper is inserted.
+        errors : str, default 'strict'
+            Specifies how encoding and decoding errors are to be handled.
+            See the errors argument for :func:`open` for a full list
+            of options.
+        storage_options: StorageOptions = None
+            Passed to _get_filepath_or_buffer
+    
+        Returns the dataclass IOHandles
+        """
+        # Windows does not default to utf-8. Set to utf-8 for a consistent behavior
+        encoding = encoding or "utf-8"
+    
+        errors = errors or "strict"
+    
+        # read_csv does not know whether the buffer is opened in binary/text mode
+        if _is_binary_mode(path_or_buf, mode) and "b" not in mode:
+            mode += "b"
+    
+        # validate encoding and errors
+        codecs.lookup(encoding)
+        if isinstance(errors, str):
+            codecs.lookup_error(errors)
+    
+        # open URLs
+        ioargs = _get_filepath_or_buffer(
+            path_or_buf,
+            encoding=encoding,
+            compression=compression,
+            mode=mode,
+            storage_options=storage_options,
+        )
+    
+        handle = ioargs.filepath_or_buffer
+        handles: list[BaseBuffer] = []
+        completed = False
+    
+        try:
+            # memory mapping needs to be the first step
+            # only used for read_csv
+            handle, memory_map, handles = _maybe_memory_map(handle, memory_map)
+    
+            is_path = isinstance(handle, str)
+            compression_args = dict(ioargs.compression)
+            compression = compression_args.pop("method")
+    
+            # Only for write methods
+            if "r" not in mode and is_path:
+                check_parent_directory(str(handle))
+    
+            if compression:
+                if compression != "zstd":
+                    # compression libraries do not like an explicit text-mode
+                    ioargs.mode = ioargs.mode.replace("t", "")
+                elif compression == "zstd" and "b" not in ioargs.mode:
+                    # python-zstandard defaults to text mode, but we always expect
+                    # compression libraries to use binary mode.
+                    ioargs.mode += "b"
+    
+                # GZ Compression
+                if compression == "gzip":
+                    if isinstance(handle, str):
+                        handle = gzip.GzipFile(
+                            filename=handle,
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+                    else:
+                        handle = gzip.GzipFile(
+                            # No overload variant of "GzipFile" matches argument types
+                            # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                            fileobj=handle,  # type: ignore[call-overload]
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+    
+                # BZ Compression
+                elif compression == "bz2":
+                    import bz2
+    
+                    # Overload of "BZ2File" to handle pickle protocol 5
+                    # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                    handle = bz2.BZ2File(  # type: ignore[call-overload]
+                        handle,
+                        mode=ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # ZIP Compression
+                elif compression == "zip":
+                    # error: Argument 1 to "_BytesZipFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Union[Union[str, PathLike[str]],
+                    # ReadBuffer[bytes], WriteBuffer[bytes]]"
+                    handle = _BytesZipFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+                    if handle.buffer.mode == "r":
+                        handles.append(handle)
+                        zip_names = handle.buffer.namelist()
+                        if len(zip_names) == 1:
+                            # Read the entire zip entry into memory rather than
+                            # returning a streaming ZipExtFile via .open(). On
+                            # Python &lt;3.12, ZipExtFile has poor buffering that
+                            # causes O(n²) performance with pickle.load() and
+                            # other consumers that issue many small reads
+                            # (GH#59279). Can be reverted to .open() once the
+                            # minimum Python version is 3.12.
+                            handle = BytesIO(handle.buffer.read(zip_names.pop()))
+                        elif not zip_names:
+                            raise ValueError(f"Zero files found in ZIP file {path_or_buf}")
+                        else:
+                            raise ValueError(
+                                "Multiple files found in ZIP file. "
+                                f"Only one file per ZIP: {zip_names}"
+                            )
+    
+                # TAR Encoding
+                elif compression == "tar":
+                    compression_args.setdefault("mode", ioargs.mode)
+                    if isinstance(handle, str):
+                        handle = _BytesTarFile(name=handle, **compression_args)
+                    else:
+                        # error: Argument "fileobj" to "_BytesTarFile" has incompatible
+                        # type "BaseBuffer"; expected "Union[ReadBuffer[bytes],
+                        # WriteBuffer[bytes], None]"
+                        handle = _BytesTarFile(
+                            fileobj=handle,  # type: ignore[arg-type]
+                            **compression_args,
+                        )
+                    assert isinstance(handle, _BytesTarFile)
+                    if "r" in handle.buffer.mode:
+                        handles.append(handle)
+                        files = handle.buffer.getnames()
+                        if len(files) == 1:
+                            file = handle.buffer.extractfile(files[0])
+                            assert file is not None
+                            handle = file
+                        elif not files:
+                            raise ValueError(
+                                f"Zero files found in TAR archive {path_or_buf}"
+                            )
+                        else:
+                            raise ValueError(
+                                "Multiple files found in TAR archive. "
+                                f"Only one file per TAR archive: {files}"
+                            )
+    
+                # XZ Compression
+                elif compression == "xz":
+                    # error: Argument 1 to "LZMAFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Optional[Union[Union[str,
+                    # bytes, PathLike[str], PathLike[bytes]], IO[bytes]], None]"
+                    import lzma
+    
+                    handle = lzma.LZMAFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # Zstd Compression
+                elif compression == "zstd":
+                    zstd = import_optional_dependency("zstandard")
+                    if "r" in ioargs.mode:
+                        open_args = {"dctx": zstd.ZstdDecompressor(**compression_args)}
+                    else:
+                        open_args = {"cctx": zstd.ZstdCompressor(**compression_args)}
+                    handle = zstd.open(
+                        handle,
+                        mode=ioargs.mode,
+                        **open_args,
+                    )
+    
+                # Unrecognized Compression
+                else:
+                    msg = f"Unrecognized compression type: {compression}"
+                    raise ValueError(msg)
+    
+                assert not isinstance(handle, str)
+                handles.append(handle)
+    
+            elif isinstance(handle, str):
+                # Check whether the filename is to be opened in binary mode.
+                # Binary mode does not support 'encoding' and 'newline'.
+                if ioargs.encoding and "b" not in ioargs.mode:
+                    # Encoding
+                    handle = open(
+                        handle,
+                        ioargs.mode,
+                        encoding=ioargs.encoding,
+                        errors=errors,
+                        newline="",
+                    )
+                else:
+                    # Binary mode
+&gt;                   handle = open(handle, ioargs.mode)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/Lalo_20230228/audit/neural_exclusions.csv'
+
+.venv/lib/python3.11/site-packages/pandas/io/common.py:954: FileNotFoundError</failure></testcase><testcase classname="tests.test_alignment_recovery" name="test_saved_retained_counts_reproduce_local_spike_windows_and_bad_rows_remain_bad" time="0.063"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/Lalo_20230228/audit/population_identities.csv'">def test_saved_retained_counts_reproduce_local_spike_windows_and_bad_rows_remain_bad():
+        for subject, date in (("Lalo", "20230228"), ("Offenbach", "20230109")):
+            key = f"{subject}_{date}"
+            arrays, _, _, spikes, _ = load_session(ROOT / f"data/raw/sub-{subject}_ses-{date}.nwb")
+            folder = OUT / key / "audit"
+&gt;           units = pd.read_csv(folder / "population_identities.csv").query("population == 'coverage90'")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_alignment_recovery.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:1866: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:423: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2721: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2988: in _make_engine
+    self.handles = get_handle(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path_or_buf = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/Lalo_20230228/audit/population_identities.csv')
+mode = 'rb', encoding = 'utf-8', compression = None, memory_map = False
+is_text = False, errors = 'strict', storage_options = None
+
+    def get_handle(
+        path_or_buf: FilePath | BaseBuffer,
+        mode: str,
+        *,
+        encoding: str | None = None,
+        compression: CompressionOptions | None = None,
+        memory_map: bool = False,
+        is_text: bool = True,
+        errors: str | None = None,
+        storage_options: StorageOptions | None = None,
+    ) -&gt; IOHandles[str] | IOHandles[bytes]:
+        """
+        Get file handle for given path/buffer and mode.
+    
+        Parameters
+        ----------
+        path_or_buf : str or file handle
+            File path or object.
+        mode : str
+            Mode to open path_or_buf with.
+        encoding : str or None
+            Encoding to use.
+        compression : str or dict, default 'infer'
+            For on-the-fly compression of the output data. If 'infer' and 'path_or_buf'
+            is path-like, then detect compression from the following extensions: '.gz',
+            '.bz2', '.zip', '.xz', '.zst', '.tar', '.tar.gz', '.tar.xz' or '.tar.bz2'
+            (otherwise no compression).
+            Set to ``None`` for no compression.
+            Can also be a dict with key ``'method'`` set
+            to one of {``'zip'``, ``'gzip'``, ``'bz2'``, ``'zstd'``, ``'xz'``, ``'tar'``}
+            and other key-value pairs are forwarded to
+            ``zipfile.ZipFile``, ``gzip.GzipFile``,
+            ``bz2.BZ2File``, ``zstandard.ZstdCompressor``, ``lzma.LZMAFile`` or
+            ``tarfile.TarFile``, respectively.
+            As an example, the following could be passed for faster compression and to
+            create a reproducible gzip archive:
+            ``compression={'method': 'gzip', 'compresslevel': 1, 'mtime': 1}``.
+    
+               May be a dict with key 'method' as compression mode
+               and other keys as compression options if compression
+               mode is 'zip'.
+    
+               Passing compression options as keys in dict is
+               supported for compression modes 'gzip', 'bz2', 'zstd' and 'zip'.
+    
+        memory_map : bool, default False
+            See parsers._parser_params for more information. Only used by read_csv.
+        is_text : bool, default True
+            Whether the type of the content passed to the file/buffer is string or
+            bytes. This is not the same as `"b" not in mode`. If a string content is
+            passed to a binary file/buffer, a wrapper is inserted.
+        errors : str, default 'strict'
+            Specifies how encoding and decoding errors are to be handled.
+            See the errors argument for :func:`open` for a full list
+            of options.
+        storage_options: StorageOptions = None
+            Passed to _get_filepath_or_buffer
+    
+        Returns the dataclass IOHandles
+        """
+        # Windows does not default to utf-8. Set to utf-8 for a consistent behavior
+        encoding = encoding or "utf-8"
+    
+        errors = errors or "strict"
+    
+        # read_csv does not know whether the buffer is opened in binary/text mode
+        if _is_binary_mode(path_or_buf, mode) and "b" not in mode:
+            mode += "b"
+    
+        # validate encoding and errors
+        codecs.lookup(encoding)
+        if isinstance(errors, str):
+            codecs.lookup_error(errors)
+    
+        # open URLs
+        ioargs = _get_filepath_or_buffer(
+            path_or_buf,
+            encoding=encoding,
+            compression=compression,
+            mode=mode,
+            storage_options=storage_options,
+        )
+    
+        handle = ioargs.filepath_or_buffer
+        handles: list[BaseBuffer] = []
+        completed = False
+    
+        try:
+            # memory mapping needs to be the first step
+            # only used for read_csv
+            handle, memory_map, handles = _maybe_memory_map(handle, memory_map)
+    
+            is_path = isinstance(handle, str)
+            compression_args = dict(ioargs.compression)
+            compression = compression_args.pop("method")
+    
+            # Only for write methods
+            if "r" not in mode and is_path:
+                check_parent_directory(str(handle))
+    
+            if compression:
+                if compression != "zstd":
+                    # compression libraries do not like an explicit text-mode
+                    ioargs.mode = ioargs.mode.replace("t", "")
+                elif compression == "zstd" and "b" not in ioargs.mode:
+                    # python-zstandard defaults to text mode, but we always expect
+                    # compression libraries to use binary mode.
+                    ioargs.mode += "b"
+    
+                # GZ Compression
+                if compression == "gzip":
+                    if isinstance(handle, str):
+                        handle = gzip.GzipFile(
+                            filename=handle,
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+                    else:
+                        handle = gzip.GzipFile(
+                            # No overload variant of "GzipFile" matches argument types
+                            # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                            fileobj=handle,  # type: ignore[call-overload]
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+    
+                # BZ Compression
+                elif compression == "bz2":
+                    import bz2
+    
+                    # Overload of "BZ2File" to handle pickle protocol 5
+                    # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                    handle = bz2.BZ2File(  # type: ignore[call-overload]
+                        handle,
+                        mode=ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # ZIP Compression
+                elif compression == "zip":
+                    # error: Argument 1 to "_BytesZipFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Union[Union[str, PathLike[str]],
+                    # ReadBuffer[bytes], WriteBuffer[bytes]]"
+                    handle = _BytesZipFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+                    if handle.buffer.mode == "r":
+                        handles.append(handle)
+                        zip_names = handle.buffer.namelist()
+                        if len(zip_names) == 1:
+                            # Read the entire zip entry into memory rather than
+                            # returning a streaming ZipExtFile via .open(). On
+                            # Python &lt;3.12, ZipExtFile has poor buffering that
+                            # causes O(n²) performance with pickle.load() and
+                            # other consumers that issue many small reads
+                            # (GH#59279). Can be reverted to .open() once the
+                            # minimum Python version is 3.12.
+                            handle = BytesIO(handle.buffer.read(zip_names.pop()))
+                        elif not zip_names:
+                            raise ValueError(f"Zero files found in ZIP file {path_or_buf}")
+                        else:
+                            raise ValueError(
+                                "Multiple files found in ZIP file. "
+                                f"Only one file per ZIP: {zip_names}"
+                            )
+    
+                # TAR Encoding
+                elif compression == "tar":
+                    compression_args.setdefault("mode", ioargs.mode)
+                    if isinstance(handle, str):
+                        handle = _BytesTarFile(name=handle, **compression_args)
+                    else:
+                        # error: Argument "fileobj" to "_BytesTarFile" has incompatible
+                        # type "BaseBuffer"; expected "Union[ReadBuffer[bytes],
+                        # WriteBuffer[bytes], None]"
+                        handle = _BytesTarFile(
+                            fileobj=handle,  # type: ignore[arg-type]
+                            **compression_args,
+                        )
+                    assert isinstance(handle, _BytesTarFile)
+                    if "r" in handle.buffer.mode:
+                        handles.append(handle)
+                        files = handle.buffer.getnames()
+                        if len(files) == 1:
+                            file = handle.buffer.extractfile(files[0])
+                            assert file is not None
+                            handle = file
+                        elif not files:
+                            raise ValueError(
+                                f"Zero files found in TAR archive {path_or_buf}"
+                            )
+                        else:
+                            raise ValueError(
+                                "Multiple files found in TAR archive. "
+                                f"Only one file per TAR archive: {files}"
+                            )
+    
+                # XZ Compression
+                elif compression == "xz":
+                    # error: Argument 1 to "LZMAFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Optional[Union[Union[str,
+                    # bytes, PathLike[str], PathLike[bytes]], IO[bytes]], None]"
+                    import lzma
+    
+                    handle = lzma.LZMAFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # Zstd Compression
+                elif compression == "zstd":
+                    zstd = import_optional_dependency("zstandard")
+                    if "r" in ioargs.mode:
+                        open_args = {"dctx": zstd.ZstdDecompressor(**compression_args)}
+                    else:
+                        open_args = {"cctx": zstd.ZstdCompressor(**compression_args)}
+                    handle = zstd.open(
+                        handle,
+                        mode=ioargs.mode,
+                        **open_args,
+                    )
+    
+                # Unrecognized Compression
+                else:
+                    msg = f"Unrecognized compression type: {compression}"
+                    raise ValueError(msg)
+    
+                assert not isinstance(handle, str)
+                handles.append(handle)
+    
+            elif isinstance(handle, str):
+                # Check whether the filename is to be opened in binary mode.
+                # Binary mode does not support 'encoding' and 'newline'.
+                if ioargs.encoding and "b" not in ioargs.mode:
+                    # Encoding
+                    handle = open(
+                        handle,
+                        ioargs.mode,
+                        encoding=ioargs.encoding,
+                        errors=errors,
+                        newline="",
+                    )
+                else:
+                    # Binary mode
+&gt;                   handle = open(handle, ioargs.mode)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/Lalo_20230228/audit/population_identities.csv'
+
+.venv/lib/python3.11/site-packages/pandas/io/common.py:954: FileNotFoundError</failure></testcase><testcase classname="tests.test_alignment_recovery" name="test_all_prior_results_are_unchanged_and_table_separates_sessions_and_animals" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/prior_artifact_hashes.json'">prior_presentation_hashes = {'results/tdr/Lalo_20230223/geometry_13_presentation.png': '24aecd75bec94abe078b42c5e8bb27a9d3007eac20b9d4d913383f03ed...tdr/Lalo_20230223/geometry_13_presentation_v2.svg': '58ea95105841c4250b1926846800023d6a6d9928f0f9d4a0a2335c3cd05a5776'}
+
+    def test_all_prior_results_are_unchanged_and_table_separates_sessions_and_animals(prior_presentation_hashes):
+&gt;       expected = json.loads((OUT / "prior_artifact_hashes.json").read_text())
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_alignment_recovery.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/prior_artifact_hashes.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/alignment_qc_replication/prior_artifact_hashes.json'
+
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.test_behavior_clock_reconciliation" name="test_daylight_saving_diagnostic" time="0.010" /><testcase classname="tests.test_behavior_clock_reconciliation" name="test_trial_key_matching_reorders_and_checks_labels" time="0.006" /><testcase classname="tests.test_binned_session" name="test_reconstruct_offsets_rejects_inconsistent_partitions" time="0.001" /><testcase classname="tests.test_binned_session" name="test_lazy_trials_coordinates_chronology_and_quality" time="0.027" /><testcase classname="tests.test_binned_session" name="test_exact_nwb_identity_and_metadata_gate[general/session_id-20230123-internal subject/session]" time="0.019" /><testcase classname="tests.test_binned_session" name="test_exact_nwb_identity_and_metadata_gate[intervals/trials/id-values1-trial ID sets]" time="0.017" /><testcase classname="tests.test_binned_session" name="test_exact_nwb_identity_and_metadata_gate[intervals/trials/trial_num-values2-Trial numbers]" time="0.017" /><testcase classname="tests.test_binned_session" name="test_exact_nwb_identity_and_metadata_gate[intervals/trials/player-values3-Actor/observer]" time="0.011" /><testcase classname="tests.test_binned_session" name="test_exact_nwb_identity_and_metadata_gate[intervals/trials/start_time-values4-chronology]" time="0.013" /><testcase classname="tests.test_binned_session" name="test_exact_nwb_identity_and_metadata_gate[units/id-values5-unit IDs missing]" time="0.013" /><testcase classname="tests.test_binned_session" name="test_exact_nwb_identity_and_metadata_gate[units/quality-values6-quality disagrees]" time="0.011" /><testcase classname="tests.test_binned_session" name="test_exact_nwb_identity_and_metadata_gate[intervals/trials/stop_time-values7-outside its NWB trial interval]" time="0.022" /><testcase classname="tests.test_binned_session" name="test_missing_and_invalid_activity_is_preserved_and_masked" time="0.022" /><testcase classname="tests.test_binned_session" name="test_unknown_coverage_is_not_treated_as_recorded" time="0.012" /><testcase classname="tests.test_binned_session" name="test_missing_duplicate_and_ambiguous_pairings" time="0.004" /><testcase classname="tests.test_binned_session" name="test_extracts_one_nwb_cleans_up_and_reuses_only_verified_cache" time="0.005" /><testcase classname="tests.test_binned_session" name="test_inventory_recounts_half_open_windows_and_flags_duplicate_hdf5" time="0.046" /><testcase classname="tests.test_binned_session" name="test_independent_recount_runs_even_when_event_bounds_fail" time="0.018" /><testcase classname="tests.test_binned_session" name="test_epoch_sized_nwb_times_are_diagnosed_without_shifting_data" time="0.029" /><testcase classname="tests.test_binned_session" name="test_provider_conditional_formula_verifies_stored_feedback" time="0.020" /><testcase classname="tests.test_binned_session" name="test_provider_clock_preserves_diagnostic_conflicts" time="0.014" /><testcase classname="tests.test_corrected_population" name="test_sparse_unit_reports_original_id_and_fold_without_removal" time="0.001" /><testcase classname="tests.test_corrected_population" name="test_source_csv_requires_touched_tokens_and_verifies_join_by_identity" time="0.002" /><testcase classname="tests.test_corrected_population" name="test_exact_feedback_includes_left_excludes_right_at_non_grid_anchor" time="0.000" /><testcase classname="tests.test_corrected_population" name="test_forward_prediction_is_invariant_to_later_block_and_final_duration" time="0.713" /><testcase classname="tests.test_corrected_population" name="test_january_pilot_reproduces_archived_event_extractions[Lalo]" time="0.002"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/full_dataset_event_validation/sub-Lalo_ses-20230120_pca_navigation_good.npz'">subject = 'Lalo'
+
+    @pytest.mark.parametrize('subject', ['Lalo','Offenbach'])
+    def test_january_pilot_reproduces_archived_event_extractions(subject):
+        from project_neuro.corrected_audit import OUT, ROOT
+        session = f'sub-{subject}_ses-20230120'
+        source = OUT/'validation'/session
+        old = ROOT/'results/full_dataset_event_validation'
+        units = pd.read_csv(source/'units.csv')
+        behavior = pd.read_csv(source/'behavior.csv.gz')
+        with np.load(source/'features.npz') as features:
+            for event in ('navigation','feedback'):
+                for pop in ('good','good_mua'):
+                    columns = np.flatnonzero(units.quality.eq('good') | (pop == 'good_mua'))
+                    rows = features[event+'_rows']
+&gt;                   with np.load(old/f'{session}_pca_{event}_{pop}.npz') as reference:
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_corrected_population.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/full_dataset_event_validation/sub-Lalo_ses-20230120_pca_navigation_good.npz')
+mmap_mode = None, allow_pickle = False, fix_imports = True, encoding = 'ASCII'
+max_header_size = 10000
+
+    @set_module('numpy')
+    def load(file, mmap_mode=None, allow_pickle=False, fix_imports=True,
+             encoding='ASCII', *, max_header_size=_MAX_HEADER_SIZE):
+        """
+        Load arrays or pickled objects from ``.npy``, ``.npz`` or pickled files.
+    
+        .. warning:: Loading files that contain object arrays uses the ``pickle``
+                     module, which is not secure against erroneous or maliciously
+                     constructed data. Consider passing ``allow_pickle=False`` to
+                     load data that is known not to contain object arrays for the
+                     safer handling of untrusted sources.
+    
+        Parameters
+        ----------
+        file : file-like object, string, or pathlib.Path
+            The file to read. File-like objects must support the
+            ``seek()`` and ``read()`` methods and must always
+            be opened in binary mode.  Pickled files require that the
+            file-like object support the ``readline()`` method as well.
+        mmap_mode : {None, 'r+', 'r', 'w+', 'c'}, optional
+            If not None, then memory-map the file, using the given mode (see
+            `numpy.memmap` for a detailed description of the modes).  A
+            memory-mapped array is kept on disk. However, it can be accessed
+            and sliced like any ndarray.  Memory mapping is especially useful
+            for accessing small fragments of large files without reading the
+            entire file into memory.
+        allow_pickle : bool, optional
+            Allow loading pickled object arrays stored in npy files. Reasons for
+            disallowing pickles include security, as loading pickled data can
+            execute arbitrary code. If pickles are disallowed, loading object
+            arrays will fail. Default: False
+        fix_imports : bool, optional
+            Only useful when loading Python 2 generated pickled files,
+            which includes npy/npz files containing object arrays. If `fix_imports`
+            is True, pickle will try to map the old Python 2 names to the new names
+            used in Python 3.
+        encoding : str, optional
+            What encoding to use when reading Python 2 strings. Only useful when
+            loading Python 2 generated pickled files, which includes
+            npy/npz files containing object arrays. Values other than 'latin1',
+            'ASCII', and 'bytes' are not allowed, as they can corrupt numerical
+            data. Default: 'ASCII'
+        max_header_size : int, optional
+            Maximum allowed size of the header.  Large headers may not be safe
+            to load securely and thus require explicitly passing a larger value.
+            See :py:func:`ast.literal_eval()` for details.
+            This option is ignored when `allow_pickle` is passed.  In that case
+            the file is by definition trusted and the limit is unnecessary.
+    
+        Returns
+        -------
+        result : array, tuple, dict, etc.
+            Data stored in the file. For ``.npz`` files, the returned instance
+            of NpzFile class must be closed to avoid leaking file descriptors.
+    
+        Raises
+        ------
+        OSError
+            If the input file does not exist or cannot be read.
+        UnpicklingError
+            If ``allow_pickle=True``, but the file cannot be loaded as a pickle.
+        ValueError
+            The file contains an object array, but ``allow_pickle=False`` given.
+        EOFError
+            When calling ``np.load`` multiple times on the same file handle,
+            if all data has already been read
+    
+        See Also
+        --------
+        save, savez, savez_compressed, loadtxt
+        memmap : Create a memory-map to an array stored in a file on disk.
+        lib.format.open_memmap : Create or load a memory-mapped ``.npy`` file.
+    
+        Notes
+        -----
+        - If the file contains pickle data, then whatever object is stored
+          in the pickle is returned.
+        - If the file is a ``.npy`` file, then a single array is returned.
+        - If the file is a ``.npz`` file, then a dictionary-like object is
+          returned, containing ``{filename: array}`` key-value pairs, one for
+          each file in the archive.
+        - If the file is a ``.npz`` file, the returned value supports the
+          context manager protocol in a similar fashion to the open function::
+    
+            with load('foo.npz') as data:
+                a = data['a']
+    
+          The underlying file descriptor is closed when exiting the 'with'
+          block.
+    
+        Examples
+        --------
+        &gt;&gt;&gt; import numpy as np
+    
+        Store data to disk, and load it again:
+    
+        &gt;&gt;&gt; np.save('/tmp/123', np.array([[1, 2, 3], [4, 5, 6]]))
+        &gt;&gt;&gt; np.load('/tmp/123.npy')
+        array([[1, 2, 3],
+               [4, 5, 6]])
+    
+        Store compressed data to disk, and load it again:
+    
+        &gt;&gt;&gt; a=np.array([[1, 2, 3], [4, 5, 6]])
+        &gt;&gt;&gt; b=np.array([1, 2])
+        &gt;&gt;&gt; np.savez('/tmp/123.npz', a=a, b=b)
+        &gt;&gt;&gt; data = np.load('/tmp/123.npz')
+        &gt;&gt;&gt; data['a']
+        array([[1, 2, 3],
+               [4, 5, 6]])
+        &gt;&gt;&gt; data['b']
+        array([1, 2])
+        &gt;&gt;&gt; data.close()
+    
+        Mem-map the stored array, and then access the second row
+        directly from disk:
+    
+        &gt;&gt;&gt; X = np.load('/tmp/123.npy', mmap_mode='r')
+        &gt;&gt;&gt; X[1, :]
+        memmap([4, 5, 6])
+    
+        """
+        if encoding not in ('ASCII', 'latin1', 'bytes'):
+            # The 'encoding' value for pickle also affects what encoding
+            # the serialized binary data of NumPy arrays is loaded
+            # in. Pickle does not pass on the encoding information to
+            # NumPy. The unpickling code in numpy._core.multiarray is
+            # written to assume that unicode data appearing where binary
+            # should be is in 'latin1'. 'bytes' is also safe, as is 'ASCII'.
+            #
+            # Other encoding values can corrupt binary data, and we
+            # purposefully disallow them. For the same reason, the errors=
+            # argument is not exposed, as values other than 'strict'
+            # result can similarly silently corrupt numerical data.
+            raise ValueError("encoding must be 'ASCII', 'latin1', or 'bytes'")
+    
+        pickle_kwargs = {'encoding': encoding, 'fix_imports': fix_imports}
+    
+        with contextlib.ExitStack() as stack:
+            if hasattr(file, 'read'):
+                fid = file
+                own_fid = False
+            else:
+&gt;               fid = stack.enter_context(open(os.fspath(file), "rb"))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/full_dataset_event_validation/sub-Lalo_ses-20230120_pca_navigation_good.npz'
+
+.venv/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py:454: FileNotFoundError</failure></testcase><testcase classname="tests.test_corrected_population" name="test_january_pilot_reproduces_archived_event_extractions[Offenbach]" time="0.003"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/full_dataset_event_validation/sub-Offenbach_ses-20230120_pca_navigation_good.npz'">subject = 'Offenbach'
+
+    @pytest.mark.parametrize('subject', ['Lalo','Offenbach'])
+    def test_january_pilot_reproduces_archived_event_extractions(subject):
+        from project_neuro.corrected_audit import OUT, ROOT
+        session = f'sub-{subject}_ses-20230120'
+        source = OUT/'validation'/session
+        old = ROOT/'results/full_dataset_event_validation'
+        units = pd.read_csv(source/'units.csv')
+        behavior = pd.read_csv(source/'behavior.csv.gz')
+        with np.load(source/'features.npz') as features:
+            for event in ('navigation','feedback'):
+                for pop in ('good','good_mua'):
+                    columns = np.flatnonzero(units.quality.eq('good') | (pop == 'good_mua'))
+                    rows = features[event+'_rows']
+&gt;                   with np.load(old/f'{session}_pca_{event}_{pop}.npz') as reference:
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_corrected_population.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/full_dataset_event_validation/sub-Offenbach_ses-20230120_pca_navigation_good.npz')
+mmap_mode = None, allow_pickle = False, fix_imports = True, encoding = 'ASCII'
+max_header_size = 10000
+
+    @set_module('numpy')
+    def load(file, mmap_mode=None, allow_pickle=False, fix_imports=True,
+             encoding='ASCII', *, max_header_size=_MAX_HEADER_SIZE):
+        """
+        Load arrays or pickled objects from ``.npy``, ``.npz`` or pickled files.
+    
+        .. warning:: Loading files that contain object arrays uses the ``pickle``
+                     module, which is not secure against erroneous or maliciously
+                     constructed data. Consider passing ``allow_pickle=False`` to
+                     load data that is known not to contain object arrays for the
+                     safer handling of untrusted sources.
+    
+        Parameters
+        ----------
+        file : file-like object, string, or pathlib.Path
+            The file to read. File-like objects must support the
+            ``seek()`` and ``read()`` methods and must always
+            be opened in binary mode.  Pickled files require that the
+            file-like object support the ``readline()`` method as well.
+        mmap_mode : {None, 'r+', 'r', 'w+', 'c'}, optional
+            If not None, then memory-map the file, using the given mode (see
+            `numpy.memmap` for a detailed description of the modes).  A
+            memory-mapped array is kept on disk. However, it can be accessed
+            and sliced like any ndarray.  Memory mapping is especially useful
+            for accessing small fragments of large files without reading the
+            entire file into memory.
+        allow_pickle : bool, optional
+            Allow loading pickled object arrays stored in npy files. Reasons for
+            disallowing pickles include security, as loading pickled data can
+            execute arbitrary code. If pickles are disallowed, loading object
+            arrays will fail. Default: False
+        fix_imports : bool, optional
+            Only useful when loading Python 2 generated pickled files,
+            which includes npy/npz files containing object arrays. If `fix_imports`
+            is True, pickle will try to map the old Python 2 names to the new names
+            used in Python 3.
+        encoding : str, optional
+            What encoding to use when reading Python 2 strings. Only useful when
+            loading Python 2 generated pickled files, which includes
+            npy/npz files containing object arrays. Values other than 'latin1',
+            'ASCII', and 'bytes' are not allowed, as they can corrupt numerical
+            data. Default: 'ASCII'
+        max_header_size : int, optional
+            Maximum allowed size of the header.  Large headers may not be safe
+            to load securely and thus require explicitly passing a larger value.
+            See :py:func:`ast.literal_eval()` for details.
+            This option is ignored when `allow_pickle` is passed.  In that case
+            the file is by definition trusted and the limit is unnecessary.
+    
+        Returns
+        -------
+        result : array, tuple, dict, etc.
+            Data stored in the file. For ``.npz`` files, the returned instance
+            of NpzFile class must be closed to avoid leaking file descriptors.
+    
+        Raises
+        ------
+        OSError
+            If the input file does not exist or cannot be read.
+        UnpicklingError
+            If ``allow_pickle=True``, but the file cannot be loaded as a pickle.
+        ValueError
+            The file contains an object array, but ``allow_pickle=False`` given.
+        EOFError
+            When calling ``np.load`` multiple times on the same file handle,
+            if all data has already been read
+    
+        See Also
+        --------
+        save, savez, savez_compressed, loadtxt
+        memmap : Create a memory-map to an array stored in a file on disk.
+        lib.format.open_memmap : Create or load a memory-mapped ``.npy`` file.
+    
+        Notes
+        -----
+        - If the file contains pickle data, then whatever object is stored
+          in the pickle is returned.
+        - If the file is a ``.npy`` file, then a single array is returned.
+        - If the file is a ``.npz`` file, then a dictionary-like object is
+          returned, containing ``{filename: array}`` key-value pairs, one for
+          each file in the archive.
+        - If the file is a ``.npz`` file, the returned value supports the
+          context manager protocol in a similar fashion to the open function::
+    
+            with load('foo.npz') as data:
+                a = data['a']
+    
+          The underlying file descriptor is closed when exiting the 'with'
+          block.
+    
+        Examples
+        --------
+        &gt;&gt;&gt; import numpy as np
+    
+        Store data to disk, and load it again:
+    
+        &gt;&gt;&gt; np.save('/tmp/123', np.array([[1, 2, 3], [4, 5, 6]]))
+        &gt;&gt;&gt; np.load('/tmp/123.npy')
+        array([[1, 2, 3],
+               [4, 5, 6]])
+    
+        Store compressed data to disk, and load it again:
+    
+        &gt;&gt;&gt; a=np.array([[1, 2, 3], [4, 5, 6]])
+        &gt;&gt;&gt; b=np.array([1, 2])
+        &gt;&gt;&gt; np.savez('/tmp/123.npz', a=a, b=b)
+        &gt;&gt;&gt; data = np.load('/tmp/123.npz')
+        &gt;&gt;&gt; data['a']
+        array([[1, 2, 3],
+               [4, 5, 6]])
+        &gt;&gt;&gt; data['b']
+        array([1, 2])
+        &gt;&gt;&gt; data.close()
+    
+        Mem-map the stored array, and then access the second row
+        directly from disk:
+    
+        &gt;&gt;&gt; X = np.load('/tmp/123.npy', mmap_mode='r')
+        &gt;&gt;&gt; X[1, :]
+        memmap([4, 5, 6])
+    
+        """
+        if encoding not in ('ASCII', 'latin1', 'bytes'):
+            # The 'encoding' value for pickle also affects what encoding
+            # the serialized binary data of NumPy arrays is loaded
+            # in. Pickle does not pass on the encoding information to
+            # NumPy. The unpickling code in numpy._core.multiarray is
+            # written to assume that unicode data appearing where binary
+            # should be is in 'latin1'. 'bytes' is also safe, as is 'ASCII'.
+            #
+            # Other encoding values can corrupt binary data, and we
+            # purposefully disallow them. For the same reason, the errors=
+            # argument is not exposed, as values other than 'strict'
+            # result can similarly silently corrupt numerical data.
+            raise ValueError("encoding must be 'ASCII', 'latin1', or 'bytes'")
+    
+        pickle_kwargs = {'encoding': encoding, 'fix_imports': fix_imports}
+    
+        with contextlib.ExitStack() as stack:
+            if hasattr(file, 'read'):
+                fid = file
+                own_fid = False
+            else:
+&gt;               fid = stack.enter_context(open(os.fspath(file), "rb"))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/full_dataset_event_validation/sub-Offenbach_ses-20230120_pca_navigation_good.npz'
+
+.venv/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py:454: FileNotFoundError</failure></testcase><testcase classname="tests.test_dpca" name="test_dpca_anova_exact_reconstruction_and_orthogonal_variance" time="0.001" /><testcase classname="tests.test_dpca" name="test_dpca_regularized_solution_matches_canonical_augmented_design" time="0.003" /><testcase classname="tests.test_dpca" name="test_dpca_full_rank_reconstruction_intercept_and_saved_residual_identity" time="0.001" /><testcase classname="tests.test_dpca" name="test_dpca_condition_tensor_order_counts_and_no_missing_imputation" time="0.001" /><testcase classname="tests.test_dpca" name="test_dpca_time_window_uses_left_edges_and_correct_centers" time="0.000" /><testcase classname="tests.test_dpca" name="test_dpca_nested_cv_never_tunes_or_normalizes_on_outer_test_trials" time="0.085" /><testcase classname="tests.test_dpca" name="test_dpca_resampling_keeps_trial_population_and_time_together" time="0.001" /><testcase classname="tests.test_dpca" name="test_saved_dpca_models_reconstruct_and_preserve_original_trials" time="0.000"><failure message="AssertionError: Execute dPCA notebook before artifact tests&#10;assert False&#10; +  where False = exists()&#10; +    where exists = (PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/dpca/Lalo_20230223') / 'demixed_models.npz').exists">def test_saved_dpca_models_reconstruct_and_preserve_original_trials():
+&gt;       assert (OUT / "demixed_models.npz").exists(), "Execute dPCA notebook before artifact tests"
+E       AssertionError: Execute dPCA notebook before artifact tests
+E       assert False
+E        +  where False = exists()
+E        +    where exists = (PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/dpca/Lalo_20230223') / 'demixed_models.npz').exists
+
+tests/test_dpca.py:142: AssertionError</failure></testcase><testcase classname="tests.test_dpca" name="test_saved_dpca_crossvalidation_and_negative_controls" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/dpca/Lalo_20230223/run_status.json'">def test_saved_dpca_crossvalidation_and_negative_controls():
+&gt;       status = json.loads((OUT / "run_status.json").read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dpca.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/dpca/Lalo_20230223/run_status.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/dpca/Lalo_20230223/run_status.json'
+
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.test_event_windows" name="test_declared_reference_epoch_preserves_source_and_offset" time="0.000" /><testcase classname="tests.test_event_windows" name="test_distinguish_trial_bound_direction_and_unknown_upper_bound" time="0.000" /><testcase classname="tests.test_event_windows" name="test_direct_recount_has_correct_phase_and_counts_shared_spike_once" time="0.001" /><testcase classname="tests.test_event_windows" name="test_split_rejects_same_trial_and_overlapping_physical_support" time="0.000" /><testcase classname="tests.test_event_windows" name="test_future_targets_censor_episode_crossing_a_block_boundary" time="0.001" /><testcase classname="tests.test_math" name="test_preswitch" time="0.000" /><testcase classname="tests.test_math" name="test_anova_reconstruction" time="0.000" /><testcase classname="tests.test_math" name="test_angles" time="0.000" /><testcase classname="tests.test_math" name="test_axes_direction" time="0.000" /><testcase classname="tests.test_multisession" name="test_paired_angular_contrast_preserves_draw_dependence_and_rejects_missing_pairs" time="0.005" /><testcase classname="tests.test_multisession" name="test_incremental_auc_requires_identical_trials_and_preserves_direction" time="0.008" /><testcase classname="tests.test_multisession" name="test_spec_has_no_implicit_unknown_subject_or_shared_unit_mapping" time="0.000" /><testcase classname="tests.test_multisession" name="test_offenbach_recorded_choice_role_and_future_history_are_independently_verified" time="0.154"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Offenbach_20221220/audit/retained_trials.csv'">def test_offenbach_recorded_choice_role_and_future_history_are_independently_verified():
+        spec = session_specs(ROOT)[-1]
+        if not spec.nwb_path.exists():
+            pytest.skip("Downloaded pilot NWB required")
+        _, trials, _, _, _ = load_session(spec.nwb_path)
+        source = pd.read_csv(spec.behavior_path)
+        b, definitions = verify_behavior_definitions(trials, source, recorded_agent=0, subject="Offenbach")
+        np.testing.assert_array_equal(b.choice_recorded, trials.choice_a0)
+        np.testing.assert_array_equal(b.source_player, trials.player)
+        np.testing.assert_array_equal(b.player, 1 - trials.player)
+        assert definitions["recorded_agent"] == 0
+        assert len(definitions["switch_reconstruction"]) == 4
+        with pytest.raises(ValueError):
+            verify_behavior_definitions(trials, source, recorded_agent=1, subject="Offenbach")
+&gt;       rows = pd.read_csv(OUT / spec.key / "audit/retained_trials.csv").array_trial_row.to_numpy()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_multisession.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:1866: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:423: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2721: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2988: in _make_engine
+    self.handles = get_handle(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path_or_buf = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Offenbach_20221220/audit/retained_trials.csv')
+mode = 'rb', encoding = 'utf-8', compression = None, memory_map = False
+is_text = False, errors = 'strict', storage_options = None
+
+    def get_handle(
+        path_or_buf: FilePath | BaseBuffer,
+        mode: str,
+        *,
+        encoding: str | None = None,
+        compression: CompressionOptions | None = None,
+        memory_map: bool = False,
+        is_text: bool = True,
+        errors: str | None = None,
+        storage_options: StorageOptions | None = None,
+    ) -&gt; IOHandles[str] | IOHandles[bytes]:
+        """
+        Get file handle for given path/buffer and mode.
+    
+        Parameters
+        ----------
+        path_or_buf : str or file handle
+            File path or object.
+        mode : str
+            Mode to open path_or_buf with.
+        encoding : str or None
+            Encoding to use.
+        compression : str or dict, default 'infer'
+            For on-the-fly compression of the output data. If 'infer' and 'path_or_buf'
+            is path-like, then detect compression from the following extensions: '.gz',
+            '.bz2', '.zip', '.xz', '.zst', '.tar', '.tar.gz', '.tar.xz' or '.tar.bz2'
+            (otherwise no compression).
+            Set to ``None`` for no compression.
+            Can also be a dict with key ``'method'`` set
+            to one of {``'zip'``, ``'gzip'``, ``'bz2'``, ``'zstd'``, ``'xz'``, ``'tar'``}
+            and other key-value pairs are forwarded to
+            ``zipfile.ZipFile``, ``gzip.GzipFile``,
+            ``bz2.BZ2File``, ``zstandard.ZstdCompressor``, ``lzma.LZMAFile`` or
+            ``tarfile.TarFile``, respectively.
+            As an example, the following could be passed for faster compression and to
+            create a reproducible gzip archive:
+            ``compression={'method': 'gzip', 'compresslevel': 1, 'mtime': 1}``.
+    
+               May be a dict with key 'method' as compression mode
+               and other keys as compression options if compression
+               mode is 'zip'.
+    
+               Passing compression options as keys in dict is
+               supported for compression modes 'gzip', 'bz2', 'zstd' and 'zip'.
+    
+        memory_map : bool, default False
+            See parsers._parser_params for more information. Only used by read_csv.
+        is_text : bool, default True
+            Whether the type of the content passed to the file/buffer is string or
+            bytes. This is not the same as `"b" not in mode`. If a string content is
+            passed to a binary file/buffer, a wrapper is inserted.
+        errors : str, default 'strict'
+            Specifies how encoding and decoding errors are to be handled.
+            See the errors argument for :func:`open` for a full list
+            of options.
+        storage_options: StorageOptions = None
+            Passed to _get_filepath_or_buffer
+    
+        Returns the dataclass IOHandles
+        """
+        # Windows does not default to utf-8. Set to utf-8 for a consistent behavior
+        encoding = encoding or "utf-8"
+    
+        errors = errors or "strict"
+    
+        # read_csv does not know whether the buffer is opened in binary/text mode
+        if _is_binary_mode(path_or_buf, mode) and "b" not in mode:
+            mode += "b"
+    
+        # validate encoding and errors
+        codecs.lookup(encoding)
+        if isinstance(errors, str):
+            codecs.lookup_error(errors)
+    
+        # open URLs
+        ioargs = _get_filepath_or_buffer(
+            path_or_buf,
+            encoding=encoding,
+            compression=compression,
+            mode=mode,
+            storage_options=storage_options,
+        )
+    
+        handle = ioargs.filepath_or_buffer
+        handles: list[BaseBuffer] = []
+        completed = False
+    
+        try:
+            # memory mapping needs to be the first step
+            # only used for read_csv
+            handle, memory_map, handles = _maybe_memory_map(handle, memory_map)
+    
+            is_path = isinstance(handle, str)
+            compression_args = dict(ioargs.compression)
+            compression = compression_args.pop("method")
+    
+            # Only for write methods
+            if "r" not in mode and is_path:
+                check_parent_directory(str(handle))
+    
+            if compression:
+                if compression != "zstd":
+                    # compression libraries do not like an explicit text-mode
+                    ioargs.mode = ioargs.mode.replace("t", "")
+                elif compression == "zstd" and "b" not in ioargs.mode:
+                    # python-zstandard defaults to text mode, but we always expect
+                    # compression libraries to use binary mode.
+                    ioargs.mode += "b"
+    
+                # GZ Compression
+                if compression == "gzip":
+                    if isinstance(handle, str):
+                        handle = gzip.GzipFile(
+                            filename=handle,
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+                    else:
+                        handle = gzip.GzipFile(
+                            # No overload variant of "GzipFile" matches argument types
+                            # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                            fileobj=handle,  # type: ignore[call-overload]
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+    
+                # BZ Compression
+                elif compression == "bz2":
+                    import bz2
+    
+                    # Overload of "BZ2File" to handle pickle protocol 5
+                    # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                    handle = bz2.BZ2File(  # type: ignore[call-overload]
+                        handle,
+                        mode=ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # ZIP Compression
+                elif compression == "zip":
+                    # error: Argument 1 to "_BytesZipFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Union[Union[str, PathLike[str]],
+                    # ReadBuffer[bytes], WriteBuffer[bytes]]"
+                    handle = _BytesZipFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+                    if handle.buffer.mode == "r":
+                        handles.append(handle)
+                        zip_names = handle.buffer.namelist()
+                        if len(zip_names) == 1:
+                            # Read the entire zip entry into memory rather than
+                            # returning a streaming ZipExtFile via .open(). On
+                            # Python &lt;3.12, ZipExtFile has poor buffering that
+                            # causes O(n²) performance with pickle.load() and
+                            # other consumers that issue many small reads
+                            # (GH#59279). Can be reverted to .open() once the
+                            # minimum Python version is 3.12.
+                            handle = BytesIO(handle.buffer.read(zip_names.pop()))
+                        elif not zip_names:
+                            raise ValueError(f"Zero files found in ZIP file {path_or_buf}")
+                        else:
+                            raise ValueError(
+                                "Multiple files found in ZIP file. "
+                                f"Only one file per ZIP: {zip_names}"
+                            )
+    
+                # TAR Encoding
+                elif compression == "tar":
+                    compression_args.setdefault("mode", ioargs.mode)
+                    if isinstance(handle, str):
+                        handle = _BytesTarFile(name=handle, **compression_args)
+                    else:
+                        # error: Argument "fileobj" to "_BytesTarFile" has incompatible
+                        # type "BaseBuffer"; expected "Union[ReadBuffer[bytes],
+                        # WriteBuffer[bytes], None]"
+                        handle = _BytesTarFile(
+                            fileobj=handle,  # type: ignore[arg-type]
+                            **compression_args,
+                        )
+                    assert isinstance(handle, _BytesTarFile)
+                    if "r" in handle.buffer.mode:
+                        handles.append(handle)
+                        files = handle.buffer.getnames()
+                        if len(files) == 1:
+                            file = handle.buffer.extractfile(files[0])
+                            assert file is not None
+                            handle = file
+                        elif not files:
+                            raise ValueError(
+                                f"Zero files found in TAR archive {path_or_buf}"
+                            )
+                        else:
+                            raise ValueError(
+                                "Multiple files found in TAR archive. "
+                                f"Only one file per TAR archive: {files}"
+                            )
+    
+                # XZ Compression
+                elif compression == "xz":
+                    # error: Argument 1 to "LZMAFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Optional[Union[Union[str,
+                    # bytes, PathLike[str], PathLike[bytes]], IO[bytes]], None]"
+                    import lzma
+    
+                    handle = lzma.LZMAFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # Zstd Compression
+                elif compression == "zstd":
+                    zstd = import_optional_dependency("zstandard")
+                    if "r" in ioargs.mode:
+                        open_args = {"dctx": zstd.ZstdDecompressor(**compression_args)}
+                    else:
+                        open_args = {"cctx": zstd.ZstdCompressor(**compression_args)}
+                    handle = zstd.open(
+                        handle,
+                        mode=ioargs.mode,
+                        **open_args,
+                    )
+    
+                # Unrecognized Compression
+                else:
+                    msg = f"Unrecognized compression type: {compression}"
+                    raise ValueError(msg)
+    
+                assert not isinstance(handle, str)
+                handles.append(handle)
+    
+            elif isinstance(handle, str):
+                # Check whether the filename is to be opened in binary mode.
+                # Binary mode does not support 'encoding' and 'newline'.
+                if ioargs.encoding and "b" not in ioargs.mode:
+                    # Encoding
+                    handle = open(
+                        handle,
+                        ioargs.mode,
+                        encoding=ioargs.encoding,
+                        errors=errors,
+                        newline="",
+                    )
+                else:
+                    # Binary mode
+&gt;                   handle = open(handle, ioargs.mode)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Offenbach_20221220/audit/retained_trials.csv'
+
+.venv/lib/python3.11/site-packages/pandas/io/common.py:954: FileNotFoundError</failure></testcase><testcase classname="tests.test_multisession" name="test_saved_lalo_paired_bootstrap_matches_archive_and_adjusted_fraction" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230223/paired_summary/bootstrap_angles.csv'">def test_saved_lalo_paired_bootstrap_matches_archive_and_adjusted_fraction():
+        out = OUT / "Lalo_20230223/paired_summary"
+&gt;       samples = pd.read_csv(out / "bootstrap_angles.csv", dtype={"population": str})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_multisession.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:1866: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:423: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2721: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2988: in _make_engine
+    self.handles = get_handle(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path_or_buf = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230223/paired_summary/bootstrap_angles.csv')
+mode = 'rb', encoding = 'utf-8', compression = None, memory_map = False
+is_text = False, errors = 'strict', storage_options = None
+
+    def get_handle(
+        path_or_buf: FilePath | BaseBuffer,
+        mode: str,
+        *,
+        encoding: str | None = None,
+        compression: CompressionOptions | None = None,
+        memory_map: bool = False,
+        is_text: bool = True,
+        errors: str | None = None,
+        storage_options: StorageOptions | None = None,
+    ) -&gt; IOHandles[str] | IOHandles[bytes]:
+        """
+        Get file handle for given path/buffer and mode.
+    
+        Parameters
+        ----------
+        path_or_buf : str or file handle
+            File path or object.
+        mode : str
+            Mode to open path_or_buf with.
+        encoding : str or None
+            Encoding to use.
+        compression : str or dict, default 'infer'
+            For on-the-fly compression of the output data. If 'infer' and 'path_or_buf'
+            is path-like, then detect compression from the following extensions: '.gz',
+            '.bz2', '.zip', '.xz', '.zst', '.tar', '.tar.gz', '.tar.xz' or '.tar.bz2'
+            (otherwise no compression).
+            Set to ``None`` for no compression.
+            Can also be a dict with key ``'method'`` set
+            to one of {``'zip'``, ``'gzip'``, ``'bz2'``, ``'zstd'``, ``'xz'``, ``'tar'``}
+            and other key-value pairs are forwarded to
+            ``zipfile.ZipFile``, ``gzip.GzipFile``,
+            ``bz2.BZ2File``, ``zstandard.ZstdCompressor``, ``lzma.LZMAFile`` or
+            ``tarfile.TarFile``, respectively.
+            As an example, the following could be passed for faster compression and to
+            create a reproducible gzip archive:
+            ``compression={'method': 'gzip', 'compresslevel': 1, 'mtime': 1}``.
+    
+               May be a dict with key 'method' as compression mode
+               and other keys as compression options if compression
+               mode is 'zip'.
+    
+               Passing compression options as keys in dict is
+               supported for compression modes 'gzip', 'bz2', 'zstd' and 'zip'.
+    
+        memory_map : bool, default False
+            See parsers._parser_params for more information. Only used by read_csv.
+        is_text : bool, default True
+            Whether the type of the content passed to the file/buffer is string or
+            bytes. This is not the same as `"b" not in mode`. If a string content is
+            passed to a binary file/buffer, a wrapper is inserted.
+        errors : str, default 'strict'
+            Specifies how encoding and decoding errors are to be handled.
+            See the errors argument for :func:`open` for a full list
+            of options.
+        storage_options: StorageOptions = None
+            Passed to _get_filepath_or_buffer
+    
+        Returns the dataclass IOHandles
+        """
+        # Windows does not default to utf-8. Set to utf-8 for a consistent behavior
+        encoding = encoding or "utf-8"
+    
+        errors = errors or "strict"
+    
+        # read_csv does not know whether the buffer is opened in binary/text mode
+        if _is_binary_mode(path_or_buf, mode) and "b" not in mode:
+            mode += "b"
+    
+        # validate encoding and errors
+        codecs.lookup(encoding)
+        if isinstance(errors, str):
+            codecs.lookup_error(errors)
+    
+        # open URLs
+        ioargs = _get_filepath_or_buffer(
+            path_or_buf,
+            encoding=encoding,
+            compression=compression,
+            mode=mode,
+            storage_options=storage_options,
+        )
+    
+        handle = ioargs.filepath_or_buffer
+        handles: list[BaseBuffer] = []
+        completed = False
+    
+        try:
+            # memory mapping needs to be the first step
+            # only used for read_csv
+            handle, memory_map, handles = _maybe_memory_map(handle, memory_map)
+    
+            is_path = isinstance(handle, str)
+            compression_args = dict(ioargs.compression)
+            compression = compression_args.pop("method")
+    
+            # Only for write methods
+            if "r" not in mode and is_path:
+                check_parent_directory(str(handle))
+    
+            if compression:
+                if compression != "zstd":
+                    # compression libraries do not like an explicit text-mode
+                    ioargs.mode = ioargs.mode.replace("t", "")
+                elif compression == "zstd" and "b" not in ioargs.mode:
+                    # python-zstandard defaults to text mode, but we always expect
+                    # compression libraries to use binary mode.
+                    ioargs.mode += "b"
+    
+                # GZ Compression
+                if compression == "gzip":
+                    if isinstance(handle, str):
+                        handle = gzip.GzipFile(
+                            filename=handle,
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+                    else:
+                        handle = gzip.GzipFile(
+                            # No overload variant of "GzipFile" matches argument types
+                            # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                            fileobj=handle,  # type: ignore[call-overload]
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+    
+                # BZ Compression
+                elif compression == "bz2":
+                    import bz2
+    
+                    # Overload of "BZ2File" to handle pickle protocol 5
+                    # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                    handle = bz2.BZ2File(  # type: ignore[call-overload]
+                        handle,
+                        mode=ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # ZIP Compression
+                elif compression == "zip":
+                    # error: Argument 1 to "_BytesZipFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Union[Union[str, PathLike[str]],
+                    # ReadBuffer[bytes], WriteBuffer[bytes]]"
+                    handle = _BytesZipFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+                    if handle.buffer.mode == "r":
+                        handles.append(handle)
+                        zip_names = handle.buffer.namelist()
+                        if len(zip_names) == 1:
+                            # Read the entire zip entry into memory rather than
+                            # returning a streaming ZipExtFile via .open(). On
+                            # Python &lt;3.12, ZipExtFile has poor buffering that
+                            # causes O(n²) performance with pickle.load() and
+                            # other consumers that issue many small reads
+                            # (GH#59279). Can be reverted to .open() once the
+                            # minimum Python version is 3.12.
+                            handle = BytesIO(handle.buffer.read(zip_names.pop()))
+                        elif not zip_names:
+                            raise ValueError(f"Zero files found in ZIP file {path_or_buf}")
+                        else:
+                            raise ValueError(
+                                "Multiple files found in ZIP file. "
+                                f"Only one file per ZIP: {zip_names}"
+                            )
+    
+                # TAR Encoding
+                elif compression == "tar":
+                    compression_args.setdefault("mode", ioargs.mode)
+                    if isinstance(handle, str):
+                        handle = _BytesTarFile(name=handle, **compression_args)
+                    else:
+                        # error: Argument "fileobj" to "_BytesTarFile" has incompatible
+                        # type "BaseBuffer"; expected "Union[ReadBuffer[bytes],
+                        # WriteBuffer[bytes], None]"
+                        handle = _BytesTarFile(
+                            fileobj=handle,  # type: ignore[arg-type]
+                            **compression_args,
+                        )
+                    assert isinstance(handle, _BytesTarFile)
+                    if "r" in handle.buffer.mode:
+                        handles.append(handle)
+                        files = handle.buffer.getnames()
+                        if len(files) == 1:
+                            file = handle.buffer.extractfile(files[0])
+                            assert file is not None
+                            handle = file
+                        elif not files:
+                            raise ValueError(
+                                f"Zero files found in TAR archive {path_or_buf}"
+                            )
+                        else:
+                            raise ValueError(
+                                "Multiple files found in TAR archive. "
+                                f"Only one file per TAR archive: {files}"
+                            )
+    
+                # XZ Compression
+                elif compression == "xz":
+                    # error: Argument 1 to "LZMAFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Optional[Union[Union[str,
+                    # bytes, PathLike[str], PathLike[bytes]], IO[bytes]], None]"
+                    import lzma
+    
+                    handle = lzma.LZMAFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # Zstd Compression
+                elif compression == "zstd":
+                    zstd = import_optional_dependency("zstandard")
+                    if "r" in ioargs.mode:
+                        open_args = {"dctx": zstd.ZstdDecompressor(**compression_args)}
+                    else:
+                        open_args = {"cctx": zstd.ZstdCompressor(**compression_args)}
+                    handle = zstd.open(
+                        handle,
+                        mode=ioargs.mode,
+                        **open_args,
+                    )
+    
+                # Unrecognized Compression
+                else:
+                    msg = f"Unrecognized compression type: {compression}"
+                    raise ValueError(msg)
+    
+                assert not isinstance(handle, str)
+                handles.append(handle)
+    
+            elif isinstance(handle, str):
+                # Check whether the filename is to be opened in binary mode.
+                # Binary mode does not support 'encoding' and 'newline'.
+                if ioargs.encoding and "b" not in ioargs.mode:
+                    # Encoding
+                    handle = open(
+                        handle,
+                        ioargs.mode,
+                        encoding=ioargs.encoding,
+                        errors=errors,
+                        newline="",
+                    )
+                else:
+                    # Binary mode
+&gt;                   handle = open(handle, ioargs.mode)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230223/paired_summary/bootstrap_angles.csv'
+
+.venv/lib/python3.11/site-packages/pandas/io/common.py:954: FileNotFoundError</failure></testcase><testcase classname="tests.test_multisession" name="test_saved_session_models_keep_neurons_and_trials_separate_and_legacy_unchanged" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/run_status.json'">prior_presentation_hashes = {'results/tdr/Lalo_20230223/geometry_13_presentation.png': '24aecd75bec94abe078b42c5e8bb27a9d3007eac20b9d4d913383f03ed...tdr/Lalo_20230223/geometry_13_presentation_v2.svg': '58ea95105841c4250b1926846800023d6a6d9928f0f9d4a0a2335c3cd05a5776'}
+
+    def test_saved_session_models_keep_neurons_and_trials_separate_and_legacy_unchanged(prior_presentation_hashes):
+&gt;       status = json.loads((OUT / "run_status.json").read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_multisession.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/run_status.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/run_status.json'
+
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.test_multisession" name="test_saved_blocked_candidates_are_not_rescued_or_pooled" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230228/audit/audit_status.json'">def test_saved_blocked_candidates_are_not_rescued_or_pooled():
+        for key in ("Lalo_20230228", "Offenbach_20230109"):
+&gt;           audit = json.loads((OUT / key / "audit/audit_status.json").read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_multisession.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230228/audit/audit_status.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230228/audit/audit_status.json'
+
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.test_multisession" name="test_insufficient_regression_cells_block_only_the_corresponding_session" time="0.009" /><testcase classname="tests.test_multisession" name="test_saved_session_cv_dependencies_and_paired_predictive_comparisons" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230223/tdr/cv_target_dependencies.csv'">def test_saved_session_cv_dependencies_and_paired_predictive_comparisons():
+        for key in ("Lalo_20230223", "Offenbach_20221220"):
+            folder = OUT / key / "tdr"
+&gt;           dep = pd.read_csv(folder / "cv_target_dependencies.csv")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_multisession.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:1866: in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:423: in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2721: in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/pandas/io/parsers/readers.py:2988: in _make_engine
+    self.handles = get_handle(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path_or_buf = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230223/tdr/cv_target_dependencies.csv')
+mode = 'rb', encoding = 'utf-8', compression = None, memory_map = False
+is_text = False, errors = 'strict', storage_options = None
+
+    def get_handle(
+        path_or_buf: FilePath | BaseBuffer,
+        mode: str,
+        *,
+        encoding: str | None = None,
+        compression: CompressionOptions | None = None,
+        memory_map: bool = False,
+        is_text: bool = True,
+        errors: str | None = None,
+        storage_options: StorageOptions | None = None,
+    ) -&gt; IOHandles[str] | IOHandles[bytes]:
+        """
+        Get file handle for given path/buffer and mode.
+    
+        Parameters
+        ----------
+        path_or_buf : str or file handle
+            File path or object.
+        mode : str
+            Mode to open path_or_buf with.
+        encoding : str or None
+            Encoding to use.
+        compression : str or dict, default 'infer'
+            For on-the-fly compression of the output data. If 'infer' and 'path_or_buf'
+            is path-like, then detect compression from the following extensions: '.gz',
+            '.bz2', '.zip', '.xz', '.zst', '.tar', '.tar.gz', '.tar.xz' or '.tar.bz2'
+            (otherwise no compression).
+            Set to ``None`` for no compression.
+            Can also be a dict with key ``'method'`` set
+            to one of {``'zip'``, ``'gzip'``, ``'bz2'``, ``'zstd'``, ``'xz'``, ``'tar'``}
+            and other key-value pairs are forwarded to
+            ``zipfile.ZipFile``, ``gzip.GzipFile``,
+            ``bz2.BZ2File``, ``zstandard.ZstdCompressor``, ``lzma.LZMAFile`` or
+            ``tarfile.TarFile``, respectively.
+            As an example, the following could be passed for faster compression and to
+            create a reproducible gzip archive:
+            ``compression={'method': 'gzip', 'compresslevel': 1, 'mtime': 1}``.
+    
+               May be a dict with key 'method' as compression mode
+               and other keys as compression options if compression
+               mode is 'zip'.
+    
+               Passing compression options as keys in dict is
+               supported for compression modes 'gzip', 'bz2', 'zstd' and 'zip'.
+    
+        memory_map : bool, default False
+            See parsers._parser_params for more information. Only used by read_csv.
+        is_text : bool, default True
+            Whether the type of the content passed to the file/buffer is string or
+            bytes. This is not the same as `"b" not in mode`. If a string content is
+            passed to a binary file/buffer, a wrapper is inserted.
+        errors : str, default 'strict'
+            Specifies how encoding and decoding errors are to be handled.
+            See the errors argument for :func:`open` for a full list
+            of options.
+        storage_options: StorageOptions = None
+            Passed to _get_filepath_or_buffer
+    
+        Returns the dataclass IOHandles
+        """
+        # Windows does not default to utf-8. Set to utf-8 for a consistent behavior
+        encoding = encoding or "utf-8"
+    
+        errors = errors or "strict"
+    
+        # read_csv does not know whether the buffer is opened in binary/text mode
+        if _is_binary_mode(path_or_buf, mode) and "b" not in mode:
+            mode += "b"
+    
+        # validate encoding and errors
+        codecs.lookup(encoding)
+        if isinstance(errors, str):
+            codecs.lookup_error(errors)
+    
+        # open URLs
+        ioargs = _get_filepath_or_buffer(
+            path_or_buf,
+            encoding=encoding,
+            compression=compression,
+            mode=mode,
+            storage_options=storage_options,
+        )
+    
+        handle = ioargs.filepath_or_buffer
+        handles: list[BaseBuffer] = []
+        completed = False
+    
+        try:
+            # memory mapping needs to be the first step
+            # only used for read_csv
+            handle, memory_map, handles = _maybe_memory_map(handle, memory_map)
+    
+            is_path = isinstance(handle, str)
+            compression_args = dict(ioargs.compression)
+            compression = compression_args.pop("method")
+    
+            # Only for write methods
+            if "r" not in mode and is_path:
+                check_parent_directory(str(handle))
+    
+            if compression:
+                if compression != "zstd":
+                    # compression libraries do not like an explicit text-mode
+                    ioargs.mode = ioargs.mode.replace("t", "")
+                elif compression == "zstd" and "b" not in ioargs.mode:
+                    # python-zstandard defaults to text mode, but we always expect
+                    # compression libraries to use binary mode.
+                    ioargs.mode += "b"
+    
+                # GZ Compression
+                if compression == "gzip":
+                    if isinstance(handle, str):
+                        handle = gzip.GzipFile(
+                            filename=handle,
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+                    else:
+                        handle = gzip.GzipFile(
+                            # No overload variant of "GzipFile" matches argument types
+                            # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                            fileobj=handle,  # type: ignore[call-overload]
+                            mode=ioargs.mode,
+                            **compression_args,
+                        )
+    
+                # BZ Compression
+                elif compression == "bz2":
+                    import bz2
+    
+                    # Overload of "BZ2File" to handle pickle protocol 5
+                    # "Union[str, BaseBuffer]", "str", "Dict[str, Any]"
+                    handle = bz2.BZ2File(  # type: ignore[call-overload]
+                        handle,
+                        mode=ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # ZIP Compression
+                elif compression == "zip":
+                    # error: Argument 1 to "_BytesZipFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Union[Union[str, PathLike[str]],
+                    # ReadBuffer[bytes], WriteBuffer[bytes]]"
+                    handle = _BytesZipFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+                    if handle.buffer.mode == "r":
+                        handles.append(handle)
+                        zip_names = handle.buffer.namelist()
+                        if len(zip_names) == 1:
+                            # Read the entire zip entry into memory rather than
+                            # returning a streaming ZipExtFile via .open(). On
+                            # Python &lt;3.12, ZipExtFile has poor buffering that
+                            # causes O(n²) performance with pickle.load() and
+                            # other consumers that issue many small reads
+                            # (GH#59279). Can be reverted to .open() once the
+                            # minimum Python version is 3.12.
+                            handle = BytesIO(handle.buffer.read(zip_names.pop()))
+                        elif not zip_names:
+                            raise ValueError(f"Zero files found in ZIP file {path_or_buf}")
+                        else:
+                            raise ValueError(
+                                "Multiple files found in ZIP file. "
+                                f"Only one file per ZIP: {zip_names}"
+                            )
+    
+                # TAR Encoding
+                elif compression == "tar":
+                    compression_args.setdefault("mode", ioargs.mode)
+                    if isinstance(handle, str):
+                        handle = _BytesTarFile(name=handle, **compression_args)
+                    else:
+                        # error: Argument "fileobj" to "_BytesTarFile" has incompatible
+                        # type "BaseBuffer"; expected "Union[ReadBuffer[bytes],
+                        # WriteBuffer[bytes], None]"
+                        handle = _BytesTarFile(
+                            fileobj=handle,  # type: ignore[arg-type]
+                            **compression_args,
+                        )
+                    assert isinstance(handle, _BytesTarFile)
+                    if "r" in handle.buffer.mode:
+                        handles.append(handle)
+                        files = handle.buffer.getnames()
+                        if len(files) == 1:
+                            file = handle.buffer.extractfile(files[0])
+                            assert file is not None
+                            handle = file
+                        elif not files:
+                            raise ValueError(
+                                f"Zero files found in TAR archive {path_or_buf}"
+                            )
+                        else:
+                            raise ValueError(
+                                "Multiple files found in TAR archive. "
+                                f"Only one file per TAR archive: {files}"
+                            )
+    
+                # XZ Compression
+                elif compression == "xz":
+                    # error: Argument 1 to "LZMAFile" has incompatible type
+                    # "Union[str, BaseBuffer]"; expected "Optional[Union[Union[str,
+                    # bytes, PathLike[str], PathLike[bytes]], IO[bytes]], None]"
+                    import lzma
+    
+                    handle = lzma.LZMAFile(
+                        handle,  # type: ignore[arg-type]
+                        ioargs.mode,
+                        **compression_args,
+                    )
+    
+                # Zstd Compression
+                elif compression == "zstd":
+                    zstd = import_optional_dependency("zstandard")
+                    if "r" in ioargs.mode:
+                        open_args = {"dctx": zstd.ZstdDecompressor(**compression_args)}
+                    else:
+                        open_args = {"cctx": zstd.ZstdCompressor(**compression_args)}
+                    handle = zstd.open(
+                        handle,
+                        mode=ioargs.mode,
+                        **open_args,
+                    )
+    
+                # Unrecognized Compression
+                else:
+                    msg = f"Unrecognized compression type: {compression}"
+                    raise ValueError(msg)
+    
+                assert not isinstance(handle, str)
+                handles.append(handle)
+    
+            elif isinstance(handle, str):
+                # Check whether the filename is to be opened in binary mode.
+                # Binary mode does not support 'encoding' and 'newline'.
+                if ioargs.encoding and "b" not in ioargs.mode:
+                    # Encoding
+                    handle = open(
+                        handle,
+                        ioargs.mode,
+                        encoding=ioargs.encoding,
+                        errors=errors,
+                        newline="",
+                    )
+                else:
+                    # Binary mode
+&gt;                   handle = open(handle, ioargs.mode)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Lalo_20230223/tdr/cv_target_dependencies.csv'
+
+.venv/lib/python3.11/site-packages/pandas/io/common.py:954: FileNotFoundError</failure></testcase><testcase classname="tests.test_multisession" name="test_saved_generalized_pca_dpca_preserve_condition_axes_and_ids" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Offenbach_20221220/pca/pca_models.npz'">def test_saved_generalized_pca_dpca_preserve_condition_axes_and_ids():
+        folder = OUT / "Offenbach_20221220"
+&gt;       pca, dpca = np.load(folder / "pca/pca_models.npz"), np.load(folder / "dpca/dpca_models.npz")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_multisession.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Offenbach_20221220/pca/pca_models.npz')
+mmap_mode = None, allow_pickle = False, fix_imports = True, encoding = 'ASCII'
+max_header_size = 10000
+
+    @set_module('numpy')
+    def load(file, mmap_mode=None, allow_pickle=False, fix_imports=True,
+             encoding='ASCII', *, max_header_size=_MAX_HEADER_SIZE):
+        """
+        Load arrays or pickled objects from ``.npy``, ``.npz`` or pickled files.
+    
+        .. warning:: Loading files that contain object arrays uses the ``pickle``
+                     module, which is not secure against erroneous or maliciously
+                     constructed data. Consider passing ``allow_pickle=False`` to
+                     load data that is known not to contain object arrays for the
+                     safer handling of untrusted sources.
+    
+        Parameters
+        ----------
+        file : file-like object, string, or pathlib.Path
+            The file to read. File-like objects must support the
+            ``seek()`` and ``read()`` methods and must always
+            be opened in binary mode.  Pickled files require that the
+            file-like object support the ``readline()`` method as well.
+        mmap_mode : {None, 'r+', 'r', 'w+', 'c'}, optional
+            If not None, then memory-map the file, using the given mode (see
+            `numpy.memmap` for a detailed description of the modes).  A
+            memory-mapped array is kept on disk. However, it can be accessed
+            and sliced like any ndarray.  Memory mapping is especially useful
+            for accessing small fragments of large files without reading the
+            entire file into memory.
+        allow_pickle : bool, optional
+            Allow loading pickled object arrays stored in npy files. Reasons for
+            disallowing pickles include security, as loading pickled data can
+            execute arbitrary code. If pickles are disallowed, loading object
+            arrays will fail. Default: False
+        fix_imports : bool, optional
+            Only useful when loading Python 2 generated pickled files,
+            which includes npy/npz files containing object arrays. If `fix_imports`
+            is True, pickle will try to map the old Python 2 names to the new names
+            used in Python 3.
+        encoding : str, optional
+            What encoding to use when reading Python 2 strings. Only useful when
+            loading Python 2 generated pickled files, which includes
+            npy/npz files containing object arrays. Values other than 'latin1',
+            'ASCII', and 'bytes' are not allowed, as they can corrupt numerical
+            data. Default: 'ASCII'
+        max_header_size : int, optional
+            Maximum allowed size of the header.  Large headers may not be safe
+            to load securely and thus require explicitly passing a larger value.
+            See :py:func:`ast.literal_eval()` for details.
+            This option is ignored when `allow_pickle` is passed.  In that case
+            the file is by definition trusted and the limit is unnecessary.
+    
+        Returns
+        -------
+        result : array, tuple, dict, etc.
+            Data stored in the file. For ``.npz`` files, the returned instance
+            of NpzFile class must be closed to avoid leaking file descriptors.
+    
+        Raises
+        ------
+        OSError
+            If the input file does not exist or cannot be read.
+        UnpicklingError
+            If ``allow_pickle=True``, but the file cannot be loaded as a pickle.
+        ValueError
+            The file contains an object array, but ``allow_pickle=False`` given.
+        EOFError
+            When calling ``np.load`` multiple times on the same file handle,
+            if all data has already been read
+    
+        See Also
+        --------
+        save, savez, savez_compressed, loadtxt
+        memmap : Create a memory-map to an array stored in a file on disk.
+        lib.format.open_memmap : Create or load a memory-mapped ``.npy`` file.
+    
+        Notes
+        -----
+        - If the file contains pickle data, then whatever object is stored
+          in the pickle is returned.
+        - If the file is a ``.npy`` file, then a single array is returned.
+        - If the file is a ``.npz`` file, then a dictionary-like object is
+          returned, containing ``{filename: array}`` key-value pairs, one for
+          each file in the archive.
+        - If the file is a ``.npz`` file, the returned value supports the
+          context manager protocol in a similar fashion to the open function::
+    
+            with load('foo.npz') as data:
+                a = data['a']
+    
+          The underlying file descriptor is closed when exiting the 'with'
+          block.
+    
+        Examples
+        --------
+        &gt;&gt;&gt; import numpy as np
+    
+        Store data to disk, and load it again:
+    
+        &gt;&gt;&gt; np.save('/tmp/123', np.array([[1, 2, 3], [4, 5, 6]]))
+        &gt;&gt;&gt; np.load('/tmp/123.npy')
+        array([[1, 2, 3],
+               [4, 5, 6]])
+    
+        Store compressed data to disk, and load it again:
+    
+        &gt;&gt;&gt; a=np.array([[1, 2, 3], [4, 5, 6]])
+        &gt;&gt;&gt; b=np.array([1, 2])
+        &gt;&gt;&gt; np.savez('/tmp/123.npz', a=a, b=b)
+        &gt;&gt;&gt; data = np.load('/tmp/123.npz')
+        &gt;&gt;&gt; data['a']
+        array([[1, 2, 3],
+               [4, 5, 6]])
+        &gt;&gt;&gt; data['b']
+        array([1, 2])
+        &gt;&gt;&gt; data.close()
+    
+        Mem-map the stored array, and then access the second row
+        directly from disk:
+    
+        &gt;&gt;&gt; X = np.load('/tmp/123.npy', mmap_mode='r')
+        &gt;&gt;&gt; X[1, :]
+        memmap([4, 5, 6])
+    
+        """
+        if encoding not in ('ASCII', 'latin1', 'bytes'):
+            # The 'encoding' value for pickle also affects what encoding
+            # the serialized binary data of NumPy arrays is loaded
+            # in. Pickle does not pass on the encoding information to
+            # NumPy. The unpickling code in numpy._core.multiarray is
+            # written to assume that unicode data appearing where binary
+            # should be is in 'latin1'. 'bytes' is also safe, as is 'ASCII'.
+            #
+            # Other encoding values can corrupt binary data, and we
+            # purposefully disallow them. For the same reason, the errors=
+            # argument is not exposed, as values other than 'strict'
+            # result can similarly silently corrupt numerical data.
+            raise ValueError("encoding must be 'ASCII', 'latin1', or 'bytes'")
+    
+        pickle_kwargs = {'encoding': encoding, 'fix_imports': fix_imports}
+    
+        with contextlib.ExitStack() as stack:
+            if hasattr(file, 'read'):
+                fid = file
+                own_fid = False
+            else:
+&gt;               fid = stack.enter_context(open(os.fspath(file), "rb"))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/multisession_validation/Offenbach_20221220/pca/pca_models.npz'
+
+.venv/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py:454: FileNotFoundError</failure></testcase><testcase classname="tests.test_pca_conditions" name="test_participation_ratio_known_spectra_and_scale_invariance" time="0.000" /><testcase classname="tests.test_pca_conditions" name="test_role_mapping_evidence_and_conditions_are_exhaustive" time="0.003" /><testcase classname="tests.test_pca_conditions" name="test_all_condition_means_use_identical_normalization_and_axes" time="0.003" /><testcase classname="tests.test_pca_conditions" name="test_touching_exclusive_boundary_is_not_a_shared_event" time="0.001" /><testcase classname="tests.test_pca_conditions" name="test_saved_condition_projections_identity_and_counts" time="0.000"><skipped type="pytest.skip" message="Local real-data artifact regression">/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/tests/test_pca_conditions.py:80: Local real-data artifact regression</skipped></testcase><testcase classname="tests.test_pca_conditions" name="test_saved_valid_events_reconstruct_all_retained_population_counts" time="0.000"><skipped type="pytest.skip" message="Local event reconstruction regression">/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/tests/test_pca_conditions.py:123: Local event reconstruction regression</skipped></testcase><testcase classname="tests.test_pca_conditions" name="test_saved_95_failure_is_localized_and_remains_blocked" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/pca/Lalo_20230223/alignment_failure_95.json'">def test_saved_95_failure_is_localized_and_remains_blocked():
+&gt;       report = json.loads((OUT / "alignment_failure_95.json").read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pca_conditions.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/pca/Lalo_20230223/alignment_failure_95.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/pca/Lalo_20230223/alignment_failure_95.json'
+
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.test_preprocessing_pca" name="test_rate_conversion_preserves_unknown_and_zero" time="0.000" /><testcase classname="tests.test_preprocessing_pca" name="test_shape_and_epoch_consistency" time="0.000" /><testcase classname="tests.test_preprocessing_pca" name="test_complete_case_rule_is_joint_across_epochs_bins_and_neurons" time="0.001" /><testcase classname="tests.test_preprocessing_pca" name="test_pca_shared_projection_reconstruction_and_out_of_sample_centering" time="0.001" /><testcase classname="tests.test_preprocessing_pca" name="test_pca_rejects_missing_inf_wrong_neuron_count_and_constant_features" time="0.001" /><testcase classname="tests.test_preprocessing_pca" name="test_fingerprint_arbitrary_offset_and_exact_count_reproduction" time="0.000" /><testcase classname="tests.test_preprocessing_pca" name="test_simultaneity_gate_rejects_incompatible_trial_alignment" time="0.002" /><testcase classname="tests.test_preprocessing_pca" name="test_real_session_missingness_and_retention" time="0.000"><skipped type="pytest.skip" message="Optional local NWB integration regression">/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/tests/test_preprocessing_pca.py:116: Optional local NWB integration regression</skipped></testcase><testcase classname="tests.test_preprocessing_pca" name="test_saved_model_reproduces_scores_and_trajectories" time="0.000"><skipped type="pytest.skip" message="Run the audited workflow before saved-artifact integration test">/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/tests/test_preprocessing_pca.py:139: Run the audited workflow before saved-artifact integration test</skipped></testcase><testcase classname="tests.test_presentation_analysis" name="test_configurable_windows_and_half_open_event_counts" time="0.001" /><testcase classname="tests.test_presentation_analysis" name="test_signed_angles_and_missing_vectors" time="0.000" /><testcase classname="tests.test_presentation_analysis" name="test_one_fixed_basis_has_known_energy_and_preserves_full_rank_geometry" time="0.001" /><testcase classname="tests.test_presentation_analysis" name="test_saved_baseline_matches_released_units_trials_and_axes" time="0.001" /><testcase classname="tests.test_presentation_analysis" name="test_300ms_sensitivity_reproduces_previous_temporal_axes" time="0.001" /><testcase classname="tests.test_presentation_audit" name="test_global_choice_gate_rejects_partial_and_failed_audits" time="0.002" /><testcase classname="tests.test_tdr" name="test_tdr_ols_coefficients_and_positive_diagonal_qr" time="0.001" /><testcase classname="tests.test_tdr" name="test_tdr_angles_retain_sign_and_do_not_force_joint_orthogonality" time="0.001" /><testcase classname="tests.test_tdr" name="test_tdr_paper_histories_require_congruent_contiguous_same_arena" time="0.000" /><testcase classname="tests.test_tdr" name="test_tdr_actor_reference_switch_differs_from_own_previous_choice" time="0.001" /><testcase classname="tests.test_tdr" name="test_tdr_targets_are_censored_and_invariant_to_heldout_future_behavior" time="0.001" /><testcase classname="tests.test_tdr" name="test_tdr_original_behavior_mapping_and_sequence_safe_axes" time="0.000"><skipped type="pytest.skip" message="local NWB regression">/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/tests/test_tdr.py:96: local NWB regression</skipped></testcase><testcase classname="tests.test_tdr" name="test_tdr_bootstrap_preserves_episode_clusters_and_trial_vectors" time="0.000" /><testcase classname="tests.test_tdr" name="test_saved_tdr_models_counts_positive_qr_and_signed_angles" time="0.000"><failure message="AssertionError: Execute notebook 04 before artifact tests&#10;assert False&#10; +  where False = exists()&#10; +    where exists = (PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/tdr/Lalo_20230223') / 'tdr_models.npz').exists">def test_saved_tdr_models_counts_positive_qr_and_signed_angles():
+&gt;       assert (OUT/'tdr_models.npz').exists(),'Execute notebook 04 before artifact tests'
+E       AssertionError: Execute notebook 04 before artifact tests
+E       assert False
+E        +  where False = exists()
+E        +    where exists = (PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/tdr/Lalo_20230223') / 'tdr_models.npz').exists
+
+tests/test_tdr.py:136: AssertionError</failure></testcase><testcase classname="tests.test_tdr" name="test_saved_tdr_cv_has_no_cross_partition_behavioral_dependencies" time="0.000"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/tdr/Lalo_20230223/run_status.json'">def test_saved_tdr_cv_has_no_cross_partition_behavioral_dependencies():
+&gt;       status=json.loads((OUT/'run_status.json').read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_tdr.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/tdr/Lalo_20230223/run_status.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+&gt;       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/tdr/Lalo_20230223/run_status.json'
+
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError</failure></testcase><testcase classname="tests.test_temporal_tdr" name="test_half_open_feedback_windows_at_off_grid_event" time="0.001" /><testcase classname="tests.test_temporal_tdr" name="test_temporal_weighted_ols_matches_three_original_regressions_and_signed_qr" time="0.008" /><testcase classname="tests.test_temporal_tdr" name="test_zero_target_cannot_generate_an_interpretable_direction" time="0.001" /><testcase classname="tests.test_temporal_tdr" name="test_pilot_identity_and_source_counts" time="0.002" /><testcase classname="tests.test_temporal_tdr" name="test_choice_search_matches_exact_unrounded_multibin_constraints" time="0.001" /><testcase classname="tests.test_temporal_tdr" name="test_prechoice_history_precedes_role_and_outcome_and_phase_targets_are_censored" time="0.005" /></testsuite></testsuites>

@@ -1,0 +1,2 @@
+session,subject,activity_validated,candidate_rows,candidate_columns,fingerprinted_columns,common_units,exact_conflicts,verified_rows,prechoice_trials,status,reason
+sub-Offenbach_ses-20230207,Offenbach,True,885,10,10,10,0,885,212,validated,

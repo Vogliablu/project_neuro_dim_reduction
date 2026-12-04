@@ -1,0 +1,2 @@
+session,subject,activity_validated,candidate_rows,candidate_columns,fingerprinted_columns,common_units,exact_conflicts,verified_rows,prechoice_trials,status,reason
+sub-Offenbach_ses-20230113,Offenbach,True,1042,3,3,3,0,1042,191,excluded,Insufficient previous omission × previous choice cells

@@ -1,0 +1,48 @@
+session,subject,activity_validated,candidate_rows,candidate_columns,fingerprinted_columns,common_units,exact_conflicts,verified_rows,prechoice_trials,status,reason,trials,bins,columns,width_ms,first_ms,relative_grid,units_region,recording_known,start_s,last_left_s,complete_all_columns
+sub-Lalo_ses-20230120,Lalo,True,427.0,7.0,7.0,7.0,0.0,427.0,82.0,excluded,Fewer than 12 trials in previous role × outcome cell,486.0,60,17,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,75.0
+sub-Lalo_ses-20230123,Lalo,True,582.0,24.0,24.0,24.0,0.0,582.0,77.0,excluded,Fewer than 12 trials in previous role × outcome cell,851.0,60,46,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230125,Lalo,True,416.0,8.0,8.0,8.0,0.0,416.0,79.0,excluded,Fewer than 12 trials in previous role × outcome cell,514.0,60,23,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230208,Lalo,True,914.0,15.0,15.0,15.0,0.0,914.0,187.0,validated,,1065.0,60,34,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230209,Lalo,True,486.0,44.0,44.0,44.0,0.0,486.0,50.0,excluded,Fewer than 12 trials in previous role × outcome cell,897.0,60,91,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230210,Lalo,True,765.0,24.0,24.0,24.0,0.0,765.0,174.0,validated,,1088.0,60,63,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230214,Lalo,True,935.0,4.0,4.0,4.0,0.0,935.0,82.0,excluded,Insufficient previous omission × previous choice cells,1048.0,60,94,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230215,Lalo,True,777.0,34.0,34.0,34.0,0.0,777.0,79.0,excluded,Insufficient previous omission × previous choice cells,1069.0,60,65,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230216,Lalo,True,680.0,23.0,23.0,23.0,0.0,680.0,106.0,validated,,968.0,60,45,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230217,Lalo,True,662.0,16.0,16.0,16.0,1.0,661.0,77.0,excluded,Fewer than 12 trials in previous role × outcome cell,787.0,60,33,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230221,Lalo,True,620.0,22.0,22.0,22.0,0.0,620.0,80.0,excluded,Insufficient previous omission × previous choice cells,975.0,60,65,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230222,Lalo,True,501.0,45.0,45.0,45.0,0.0,501.0,44.0,excluded,Fewer than 12 trials in previous role × outcome cell,859.0,60,67,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230228,Lalo,True,982.0,20.0,20.0,20.0,0.0,982.0,109.0,excluded,Insufficient previous omission × previous choice cells,1142.0,60,42,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230303,Lalo,True,824.0,14.0,14.0,14.0,0.0,824.0,101.0,excluded,Insufficient previous omission × previous choice cells,1378.0,60,37,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230307,Lalo,True,722.0,26.0,26.0,26.0,0.0,722.0,80.0,excluded,Fewer than 12 trials in previous role × outcome cell,996.0,60,76,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230308,Lalo,True,514.0,30.0,30.0,30.0,0.0,514.0,54.0,excluded,Fewer than 12 trials in previous role × outcome cell,998.0,60,46,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230309,Lalo,True,879.0,21.0,21.0,21.0,0.0,879.0,85.0,excluded,Fewer than 12 trials in previous role × outcome cell,1129.0,60,36,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,6.0
+sub-Lalo_ses-20230315,Lalo,True,606.0,30.0,30.0,30.0,0.0,606.0,90.0,validated,,1086.0,60,58,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Lalo_ses-20230317,Lalo,True,601.0,12.0,12.0,12.0,0.0,601.0,107.0,excluded,Fewer than 12 trials in previous role × outcome cell,838.0,60,33,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20221220,Offenbach,True,814.0,11.0,11.0,11.0,0.0,814.0,254.0,validated,,1009.0,60,59,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20221222,Offenbach,False,0.0,0.0,,,,,,excluded,Fewer than three 90%-coverage columns or no complete trials,1103.0,60,7,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20221223,Offenbach,False,,,,,,,,excluded,Unknown recording coverage,,0,0,,,,,False,,,
+sub-Offenbach_ses-20230112,Offenbach,True,604.0,25.0,25.0,25.0,0.0,604.0,102.0,excluded,Insufficient previous omission × previous choice cells,900.0,60,54,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230113,Offenbach,True,1042.0,3.0,3.0,3.0,0.0,1042.0,191.0,excluded,Insufficient previous omission × previous choice cells,1212.0,60,82,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230117,Offenbach,False,741.0,2.0,,,,,,excluded,Fewer than three 90%-coverage columns or no complete trials,853.0,60,19,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230120,Offenbach,True,437.0,3.0,3.0,3.0,0.0,437.0,120.0,validated,,486.0,60,13,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230123,Offenbach,True,729.0,4.0,4.0,4.0,0.0,729.0,104.0,excluded,Insufficient previous omission × previous choice cells,851.0,60,14,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,29.0
+sub-Offenbach_ses-20230125,Offenbach,True,463.0,3.0,3.0,3.0,0.0,463.0,121.0,excluded,Insufficient previous omission × previous choice cells,514.0,60,4,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,133.0
+sub-Offenbach_ses-20230202,Offenbach,True,713.0,9.0,9.0,9.0,0.0,713.0,137.0,validated,,896.0,60,41,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230203,Offenbach,True,814.0,4.0,4.0,4.0,0.0,814.0,126.0,validated,,889.0,60,35,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230207,Offenbach,True,885.0,10.0,10.0,10.0,0.0,885.0,212.0,validated,,1077.0,60,47,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230208,Offenbach,True,660.0,18.0,18.0,18.0,0.0,660.0,103.0,excluded,Insufficient previous omission × previous choice cells,1065.0,60,43,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230209,Offenbach,True,718.0,19.0,19.0,19.0,0.0,718.0,101.0,excluded,Insufficient previous omission × previous choice cells,897.0,60,41,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,3.0
+sub-Offenbach_ses-20230210,Offenbach,False,929.0,7.0,5.0,,,,,excluded,Ambiguous or inconsistent 90%-column choice fingerprint,1088.0,60,78,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230214,Offenbach,False,1014.0,2.0,,,,,,excluded,Fewer than three 90%-coverage columns or no complete trials,1048.0,60,34,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230215,Offenbach,True,719.0,13.0,13.0,13.0,0.0,719.0,32.0,excluded,Fewer than 12 trials in previous role × outcome cell,1069.0,60,112,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230216,Offenbach,True,513.0,31.0,31.0,31.0,0.0,513.0,22.0,excluded,Fewer than 12 trials in previous role × outcome cell,968.0,60,53,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230217,Offenbach,True,679.0,45.0,45.0,45.0,0.0,679.0,34.0,excluded,Fewer than 12 trials in previous role × outcome cell,787.0,60,48,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,220.0
+sub-Offenbach_ses-20230221,Offenbach,True,842.0,4.0,4.0,4.0,0.0,842.0,34.0,excluded,Fewer than 12 trials in previous role × outcome cell,975.0,60,40,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230222,Offenbach,True,743.0,4.0,4.0,4.0,0.0,743.0,78.0,excluded,Fewer than 12 trials in previous role × outcome cell,859.0,60,52,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230228,Offenbach,True,526.0,15.0,15.0,15.0,0.0,526.0,87.0,excluded,Fewer than 12 trials in previous role × outcome cell,1142.0,60,56,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230301,Offenbach,True,1131.0,6.0,6.0,6.0,0.0,1131.0,184.0,validated,,1251.0,60,38,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230303,Offenbach,True,922.0,15.0,15.0,15.0,0.0,922.0,62.0,excluded,Insufficient previous omission × previous choice cells,1378.0,60,33,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,18.0
+sub-Offenbach_ses-20230308,Offenbach,False,949.0,1.0,,,,,,excluded,Fewer than three 90%-coverage columns or no complete trials,998.0,60,13,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230309,Offenbach,False,834.0,5.0,5.0,1.0,,,,excluded,Fewer than three mapped corrected units,1129.0,60,59,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0
+sub-Offenbach_ses-20230315,Offenbach,True,888.0,7.0,7.0,7.0,0.0,888.0,46.0,excluded,Fewer than 12 trials in previous role × outcome cell,1086.0,60,27,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,10.0
+sub-Offenbach_ses-20230317,Offenbach,True,818.0,3.0,3.0,3.0,0.0,818.0,27.0,excluded,Fewer than 12 trials in previous role × outcome cell,838.0,60,19,100.0,-3000.0,True,False,True,-3.0,2.9000000000000057,0.0

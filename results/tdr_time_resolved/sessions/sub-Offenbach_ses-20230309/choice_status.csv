@@ -1,0 +1,2 @@
+session,subject,activity_validated,candidate_rows,candidate_columns,fingerprinted_columns,common_units,status,reason
+sub-Offenbach_ses-20230309,Offenbach,False,834,5,5,1,excluded,Fewer than three mapped corrected units

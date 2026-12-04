@@ -1,0 +1,301 @@
+session,subject,population,epoch,n_trials,n_units,window,axis,coefficient_norm,design_rank,condition_number,split_half_cosine,split_half_reason,reference_cosine,baseline_reference
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,0,actor_outcome,2.1738633266431804,3,2.450651654764956,0.7427781153088835,,1.0,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,0,observer_outcome,1.189306763806964,3,2.4246587510492397,0.4490541013213588,,1.0,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,0,switch_evidence,0.6974449477106496,3,11.398148401273279,0.5896020715803287,,0.9999999999999996,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,1,actor_outcome,2.405241440092542,3,2.450651654764956,0.7951619128929925,,0.9741339926458193,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,1,observer_outcome,1.297192456613503,3,2.4246587510492397,0.5084785775817856,,0.9579008589121694,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,1,switch_evidence,0.7847659765292495,3,11.398148401273279,0.6869797527285695,,0.9715672132142815,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,2,actor_outcome,2.4744463465971323,3,2.450651654764956,0.7820178925914621,,0.9228600601684676,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,2,observer_outcome,1.4627957311977167,3,2.4246587510492397,0.5705434818237172,,0.9199502549152843,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,2,switch_evidence,0.8162628189121364,3,11.398148401273279,0.672941514430683,,0.9428779786497221,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,3,actor_outcome,2.290581562846292,3,2.450651654764956,0.741969605913904,,0.7610688668079277,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,3,observer_outcome,1.4373227212878492,3,2.4246587510492397,0.6070762557340431,,0.8509699091617566,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,3,switch_evidence,0.7455203730695558,3,11.398148401273279,0.6269563648449237,,0.8509335231983988,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,4,actor_outcome,2.2612262606723004,3,2.450651654764956,0.7524216714363317,,0.605520578959082,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,4,observer_outcome,1.332524212491631,3,2.4246587510492397,0.5795232693297738,,0.7610210530700868,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,4,switch_evidence,0.7020210146077815,3,11.398148401273279,0.6089631939137122,,0.7652702556409225,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,5,actor_outcome,2.169016537870926,3,2.450651654764956,0.7648715912152798,,0.4817133012881517,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,5,observer_outcome,1.2643358433056113,3,2.4246587510492397,0.6059724379986048,,0.6203278346103216,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,5,switch_evidence,0.6406842191296291,3,11.398148401273279,0.5702244126289311,,0.6977321602140949,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,6,actor_outcome,2.127096991554269,3,2.450651654764956,0.7610150993462264,,0.3606302654795498,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,6,observer_outcome,1.2833931259846867,3,2.4246587510492397,0.5877189843872731,,0.4444021352780086,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,6,switch_evidence,0.5966535801694788,3,11.398148401273279,0.43724332604047417,,0.559269936148479,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,7,actor_outcome,1.9826105647224619,3,2.450651654764956,0.741125958298118,,0.28033465651598394,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,7,observer_outcome,1.2278469132997447,3,2.4246587510492397,0.5515669846677611,,0.3602452136171539,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,7,switch_evidence,0.5981349719022011,3,11.398148401273279,0.3519548925078204,,0.4447574612341031,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,8,actor_outcome,1.7909948315314967,3,2.450651654764956,0.7371673790669762,,0.22635342920937185,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,8,observer_outcome,1.1928319597523767,3,2.4246587510492397,0.5599246901586936,,0.28236761847355146,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,8,switch_evidence,0.5498473911641703,3,11.398148401273279,0.36823901054193287,,0.3520890936100114,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,9,actor_outcome,1.6016242505674034,3,2.450651654764956,0.6781114421135012,,0.19219365290957532,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,9,observer_outcome,1.1565736734005594,3,2.4246587510492397,0.5987760276806998,,0.2273231026419277,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,9,switch_evidence,0.5507662206178643,3,11.398148401273279,0.3941675240459077,,0.21756237474471757,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,10,actor_outcome,1.4536216439362337,3,2.450651654764956,0.6856426030461114,,0.14393278343459304,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,10,observer_outcome,1.154317914173222,3,2.4246587510492397,0.5420630841800931,,0.20580400315835504,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,10,switch_evidence,0.4948448682873854,3,11.398148401273279,0.43212068149751776,,0.17735983592729004,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,11,actor_outcome,1.4133988869870742,3,2.450651654764956,0.5871866928671774,,0.08888950365793483,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,11,observer_outcome,1.071008117362588,3,2.4246587510492397,0.4508149071590981,,0.19396286846481017,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,11,switch_evidence,0.5040314025292764,3,11.398148401273279,0.3540594452752839,,0.12764957239049415,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,12,actor_outcome,1.320936057582773,3,2.450651654764956,0.6633621885063403,,0.0490683443498749,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,12,observer_outcome,1.057023878067138,3,2.4246587510492397,0.41587970197330915,,0.20599023598570826,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,12,switch_evidence,0.48711932206472724,3,11.398148401273279,0.47689547595177406,,0.08257772588624525,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,13,actor_outcome,1.2577802348147151,3,2.450651654764956,0.5644996198392562,,0.0408149796440722,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,13,observer_outcome,0.9636265591889913,3,2.4246587510492397,0.36512637979448886,,0.25186007785523956,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,13,switch_evidence,0.4376086616719434,3,11.398148401273279,0.4279031470516852,,0.010959711073477593,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,14,actor_outcome,1.2833906457232311,3,2.450651654764956,0.5497534420019403,,0.03873631645139269,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,14,observer_outcome,0.8991725995093511,3,2.4246587510492397,0.2999017592921362,,0.28581518443316556,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,14,switch_evidence,0.48693698198139124,3,11.398148401273279,0.4081100574702905,,0.04064688407927833,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,15,actor_outcome,1.27112183657605,3,2.450651654764956,0.4692583460415649,,0.025354383250881296,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,15,observer_outcome,0.8580910240934627,3,2.4246587510492397,0.3324484299682146,,0.3184292906766474,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,15,switch_evidence,0.44961958518034906,3,11.398148401273279,0.3106249241889124,,0.07408086502753325,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,16,actor_outcome,1.2129109790363084,3,2.450651654764956,0.43087765230932795,,-0.004746721257158082,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,16,observer_outcome,0.828003762391187,3,2.4246587510492397,0.31819711808533907,,0.30625822074435327,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,16,switch_evidence,0.45425192829122124,3,11.398148401273279,0.21700896463429523,,0.07964908464259747,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,17,actor_outcome,1.2296871491297496,3,2.450651654764956,0.4055716995420266,,-0.018550232980151276,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,17,observer_outcome,0.7950938645981681,3,2.4246587510492397,0.311468839237986,,0.24277715499376928,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,17,switch_evidence,0.4839077196874352,3,11.398148401273279,0.18344540391261416,,0.08847645963654471,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,18,actor_outcome,1.2225399383046465,3,2.450651654764956,0.3538732350521693,,0.004803246984843392,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,18,observer_outcome,0.8380432368010985,3,2.4246587510492397,0.3001488520980736,,0.21735003667263744,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,18,switch_evidence,0.4954155765758401,3,11.398148401273279,0.14187242990188204,,0.10650502307537323,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,19,actor_outcome,1.2836133620599417,3,2.450651654764956,0.420382306372999,,-0.030960279854206678,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,19,observer_outcome,0.73803577240403,3,2.4246587510492397,-0.011656975408003131,,0.20434382173425014,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,19,switch_evidence,0.5109309414454865,3,11.398148401273279,0.19943262805624845,,0.07516953822211535,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,20,actor_outcome,1.2643540807362776,3,2.450651654764956,0.531643702384092,,-0.009155813717888636,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,20,observer_outcome,0.7611189302946301,3,2.4246587510492397,-0.0027647435473181353,,0.1175747575830918,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,20,switch_evidence,0.47891997656777,3,11.398148401273279,0.2574902256974714,,0.10029397837532367,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,21,actor_outcome,1.2305898694479496,3,2.450651654764956,0.5459858055582704,,-0.020848311618835397,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,21,observer_outcome,0.7656083518712631,3,2.4246587510492397,-0.016011602414129744,,0.08428724450179552,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,21,switch_evidence,0.4732685625151855,3,11.398148401273279,0.258787843319328,,0.07873696970549701,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,22,actor_outcome,1.2201002824422502,3,2.450651654764956,0.4992606742118434,,-0.04097366951478398,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,22,observer_outcome,0.7130358405345996,3,2.4246587510492397,-0.09592879478859109,,0.08598758008949828,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,22,switch_evidence,0.45020361563647754,3,11.398148401273279,0.28742769082195024,,0.098622840456825,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,23,actor_outcome,1.1725863874590206,3,2.450651654764956,0.4560142328688033,,-0.08891967151209983,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,23,observer_outcome,0.7878416043918646,3,2.4246587510492397,0.13013820671541446,,0.03695429749241037,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,23,switch_evidence,0.45708681087839337,3,11.398148401273279,0.4207519540529504,,0.0640246027770072,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,24,actor_outcome,1.1726531439953103,3,2.450651654764956,0.5555399128654749,,-0.15906173720488975,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,24,observer_outcome,0.7605132267567284,3,2.4246587510492397,0.07645336787165272,,0.09456521296400712,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,feedback,1128,40,24,switch_evidence,0.4443030643693389,3,11.398148401273279,0.3824612474151999,,0.1190846823205273,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,0,actor_outcome,0.9201359184551559,3,2.450651654764956,0.5044797718963692,,1.0,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,0,observer_outcome,0.6926398168905582,3,2.4246587510492397,0.4235904116300409,,0.9999999999999999,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,0,switch_evidence,0.3302982404659756,3,11.398148401273279,0.3273633711500125,,0.9999999999999998,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,1,actor_outcome,0.973563382902652,3,2.450651654764956,0.581954504760342,,0.9653132850391728,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,1,observer_outcome,0.7092440466714551,3,2.4246587510492397,0.4598975028174003,,0.9733270636499483,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,1,switch_evidence,0.3474949296026625,3,11.398148401273279,0.45071354618844706,,0.9481014878544647,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,2,actor_outcome,1.0843873682084868,3,2.450651654764956,0.6122105029790723,,0.8257638090867723,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,2,observer_outcome,0.7477762929055936,3,2.4246587510492397,0.4320568587368558,,0.9375714509327875,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,2,switch_evidence,0.3834754746315163,3,11.398148401273279,0.3930511104101644,,0.9060618817692501,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,3,actor_outcome,1.274496161723565,3,2.450651654764956,0.7516817270187905,,0.5792940404584136,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,3,observer_outcome,0.7876769158560151,3,2.4246587510492397,0.5083331733206787,,0.9375260010459501,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,3,switch_evidence,0.42742773139290996,3,11.398148401273279,0.5623754726826944,,0.8345307440648773,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,4,actor_outcome,1.4148928164310197,3,2.450651654764956,0.7633342956503534,,0.42984581965903024,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,4,observer_outcome,0.762907663565781,3,2.4246587510492397,0.40382172662355925,,0.9083343835695119,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,4,switch_evidence,0.4676240678553573,3,11.398148401273279,0.6014214661828619,,0.7644692869970418,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,5,actor_outcome,1.488857454798008,3,2.450651654764956,0.8184435851981507,,0.34087841900448346,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,5,observer_outcome,0.6674820535187816,3,2.4246587510492397,0.4275937467888191,,0.7660995857203916,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,5,switch_evidence,0.45654166731737683,3,11.398148401273279,0.6292437338990193,,0.7255992969349236,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,6,actor_outcome,1.537047728954564,3,2.450651654764956,0.8182614753962285,,0.3359099486977686,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,6,observer_outcome,0.7617815722004063,3,2.4246587510492397,0.5115235832927542,,0.6448506617386764,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,6,switch_evidence,0.45262275167334504,3,11.398148401273279,0.5624821566032137,,0.6313415436267893,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,7,actor_outcome,1.5780496269638709,3,2.450651654764956,0.8105541281286095,,0.25978716857644063,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,7,observer_outcome,0.710939584851173,3,2.4246587510492397,0.4168423161010507,,0.6310701162071783,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,7,switch_evidence,0.4868867445565766,3,11.398148401273279,0.5057113540573862,,0.575014186296422,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,8,actor_outcome,1.419523272371375,3,2.450651654764956,0.8430306456082532,,0.28529608029903675,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,8,observer_outcome,0.7641401493709122,3,2.4246587510492397,0.5015434465749921,,0.5365845430582068,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,8,switch_evidence,0.45729938255486674,3,11.398148401273279,0.6459501076695152,,0.4911338835021872,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,9,actor_outcome,1.2770402370600766,3,2.450651654764956,0.8032680808876383,,0.24758087856962988,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,9,observer_outcome,0.7664447230860355,3,2.4246587510492397,0.4615515907562512,,0.5391485824304401,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,9,switch_evidence,0.474810317846533,3,11.398148401273279,0.6506761201820559,,0.36634761300834473,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,10,actor_outcome,1.1675854489666517,3,2.450651654764956,0.8593368599797236,,0.1788668696327537,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,10,observer_outcome,0.7526055159362776,3,2.4246587510492397,0.3561289873405681,,0.5575394116402838,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,10,switch_evidence,0.4143029177310149,3,11.398148401273279,0.5952017797586976,,0.2809672848796321,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,11,actor_outcome,1.1220369001702903,3,2.450651654764956,0.7861949576094229,,0.1097338601877414,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,11,observer_outcome,0.7759983682046567,3,2.4246587510492397,0.3059335071161287,,0.537299580597141,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,11,switch_evidence,0.4264012169012039,3,11.398148401273279,0.5124854138030653,,0.2086308897088242,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,12,actor_outcome,1.0422299738848553,3,2.450651654764956,0.8859694789570448,,0.04378944820502136,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,12,observer_outcome,0.7611448522670344,3,2.4246587510492397,0.2465680777762323,,0.5582215832320083,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,12,switch_evidence,0.4129254222982824,3,11.398148401273279,0.6794194368175809,,0.11746710783723724,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,13,actor_outcome,0.860885266685552,3,2.450651654764956,0.7696672532073426,,0.026311842065115557,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,13,observer_outcome,0.6763475743062521,3,2.4246587510492397,0.09910467382762317,,0.683092663159033,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,13,switch_evidence,0.3391432593936241,3,11.398148401273279,0.6029827902265212,,0.056431464692013385,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,14,actor_outcome,0.8077239212981464,3,2.450651654764956,0.6291999137506632,,-0.07304552680013053,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,14,observer_outcome,0.6103342956671847,3,2.4246587510492397,0.07273940929193977,,0.767282393683093,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,14,switch_evidence,0.35518554483159115,3,11.398148401273279,0.45428529439574244,,0.12688159774116858,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,15,actor_outcome,0.783102339454416,3,2.450651654764956,0.5261780772495792,,-0.07452639319706499,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,15,observer_outcome,0.5744240734118559,3,2.4246587510492397,0.16895749524572112,,0.6920081294913538,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,15,switch_evidence,0.31581996174016885,3,11.398148401273279,0.3606214914151054,,0.14684755487525408,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,16,actor_outcome,0.8107987790272394,3,2.450651654764956,0.4211333488533896,,-0.03709371909256923,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,16,observer_outcome,0.5913630342081498,3,2.4246587510492397,0.34169748688772644,,0.48662994676543625,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,16,switch_evidence,0.3581145096290321,3,11.398148401273279,0.3729685052286674,,0.24541656667840583,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,17,actor_outcome,0.8949151767256476,3,2.450651654764956,0.4897519009174177,,-0.060217824389436375,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,17,observer_outcome,0.5729162551787164,3,2.4246587510492397,0.4744695768472239,,0.416439544434278,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,17,switch_evidence,0.3774824661156218,3,11.398148401273279,0.36838177621510776,,0.2983485319511235,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,18,actor_outcome,0.9371104673060434,3,2.450651654764956,0.4152638504123826,,-0.0668014527140096,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,18,observer_outcome,0.5749685391689539,3,2.4246587510492397,0.4428215639650428,,0.3261589521686911,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,18,switch_evidence,0.3783439922082315,3,11.398148401273279,0.23448585314031525,,0.3365442685047547,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,19,actor_outcome,0.9681916566651648,3,2.450651654764956,0.47373659919568684,,-0.06772708149797468,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,19,observer_outcome,0.48812963902545914,3,2.4246587510492397,0.08927399340722128,,0.268151192694641,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,19,switch_evidence,0.4119498737041162,3,11.398148401273279,0.36656013455929654,,0.26376052399178723,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,20,actor_outcome,0.9585872489398125,3,2.450651654764956,0.6179801271617389,,-0.02673224275486688,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,20,observer_outcome,0.5095261790408936,3,2.4246587510492397,0.08838974414796741,,0.12876527698850349,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,20,switch_evidence,0.38502918211113824,3,11.398148401273279,0.4959143282493829,,0.248761396314208,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,21,actor_outcome,0.9378722990458656,3,2.450651654764956,0.6612100625080249,,0.017861423823896883,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,21,observer_outcome,0.5537874020100728,3,2.4246587510492397,0.16804991351680065,,0.16956788965302802,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,21,switch_evidence,0.36202739855281507,3,11.398148401273279,0.44919763903031384,,0.20936396701695595,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,22,actor_outcome,0.9468269526619518,3,2.450651654764956,0.6106595910582175,,0.02771168824988049,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,22,observer_outcome,0.4607096311952822,3,2.4246587510492397,-0.11425162007349819,,0.2852587284126328,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,22,switch_evidence,0.3484960402534673,3,11.398148401273279,0.5455156483567906,,0.16413980898082997,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,23,actor_outcome,0.8941723197682105,3,2.450651654764956,0.6424148117297437,,0.02877234397222217,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,23,observer_outcome,0.49289115094782693,3,2.4246587510492397,-0.04773125292039726,,0.2589377421399776,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,23,switch_evidence,0.3592951311586734,3,11.398148401273279,0.6578438333707171,,0.17935769622046238,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,24,actor_outcome,0.8520621705826729,3,2.450651654764956,0.6686428600700279,,-0.03599432533748739,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,24,observer_outcome,0.4697900672518052,3,2.4246587510492397,-0.18153438133782596,,0.4787452804995242,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,feedback,1128,15,24,switch_evidence,0.33647687140901444,3,11.398148401273279,0.5608424869562263,,0.2663390391394441,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,0,actor_outcome,1.489415552989297,3,3.037458036775237,0.6100905287847649,,0.3120846009195319,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,0,observer_outcome,1.4867291996072047,3,3.1748248057962707,0.5690342301852047,,0.39847698037167995,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,0,switch_evidence,0.5106186692670794,3,8.106255221769134,0.2602594998842975,,0.4525660393484854,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,1,actor_outcome,1.2659822506949021,3,3.037458036775237,0.5559768661691616,,0.3127954406082624,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,1,observer_outcome,1.1076126768294312,3,3.1748248057962707,0.3494181222437143,,0.3344951593293031,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,1,switch_evidence,0.43705645312583263,3,8.106255221769134,0.18619569829754884,,0.4153478117668079,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,2,actor_outcome,0.9966476719401615,3,3.037458036775237,0.4043217960296942,,0.2706557195113616,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,2,observer_outcome,0.8422352755032639,3,3.1748248057962707,0.04268701236166867,,0.36320217353437767,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,2,switch_evidence,0.3995963923791116,3,8.106255221769134,0.08709998452508681,,0.4382187155157359,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,3,actor_outcome,0.8266881104277634,3,3.037458036775237,0.30651587014166337,,0.2450019560004727,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,3,observer_outcome,0.8862995366804685,3,3.1748248057962707,0.12287595185878591,,0.26909372897629436,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,3,switch_evidence,0.36452274379167066,3,8.106255221769134,0.07198132150430653,,0.374521418632667,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,4,actor_outcome,0.6801082840336696,3,3.037458036775237,0.0981532018656431,,0.3636364039845904,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,4,observer_outcome,0.850851848534452,3,3.1748248057962707,0.005503025028715712,,0.321991721980005,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,4,switch_evidence,0.35591413536344324,3,8.106255221769134,0.12953294575240865,,0.4184261574486553,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,5,actor_outcome,0.7513362477729508,3,3.037458036775237,0.22832554320671186,,0.4129776747747489,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,5,observer_outcome,0.8414721047181534,3,3.1748248057962707,0.015109364824183152,,0.3028590351022705,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,5,switch_evidence,0.3119789024366386,3,8.106255221769134,0.0907166264037851,,0.4530248275609999,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,6,actor_outcome,0.7875160210417258,3,3.037458036775237,0.21909245519166057,,0.2923101123901392,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,6,observer_outcome,0.8702134631210245,3,3.1748248057962707,0.03472459851615152,,0.23445749777262564,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,6,switch_evidence,0.2912412238216983,3,8.106255221769134,-0.06852416776579305,,0.43050049942818913,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,7,actor_outcome,0.8029639178314045,3,3.037458036775237,0.23646344358641194,,0.2013849814903239,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,7,observer_outcome,0.825564982696085,3,3.1748248057962707,0.02538845464321262,,0.16640607716454148,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,7,switch_evidence,0.3188726498952252,3,8.106255221769134,0.046867487638105096,,0.4000757166468941,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,8,actor_outcome,0.8657854611731176,3,3.037458036775237,0.17184717315288456,,0.17427322381982427,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,8,observer_outcome,0.8728369460668773,3,3.1748248057962707,0.03941637828767022,,0.1761405589181775,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,8,switch_evidence,0.3323423044876554,3,8.106255221769134,0.060584774204293576,,0.4140786760243854,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,9,actor_outcome,0.9217616187434394,3,3.037458036775237,0.2989441848744818,,0.21137299635764514,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,9,observer_outcome,0.8444239618867393,3,3.1748248057962707,0.0797836237466373,,0.22250586771834807,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,9,switch_evidence,0.3536485008274459,3,8.106255221769134,0.05480971144012012,,0.5031035912109016,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,10,actor_outcome,0.779952401726465,3,3.037458036775237,0.08367032133823504,,0.21838856193614314,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,10,observer_outcome,0.8187790888527254,3,3.1748248057962707,0.17280840453281435,,0.16293635049267768,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,10,switch_evidence,0.3551150109280053,3,8.106255221769134,-0.0019527966409234876,,0.4732428841764693,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,11,actor_outcome,0.7946824873981777,3,3.037458036775237,0.123190740132672,,0.22243048548520217,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,11,observer_outcome,0.8447792847397628,3,3.1748248057962707,0.11755293157833277,,0.04688492632544842,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,11,switch_evidence,0.35078657575187955,3,8.106255221769134,0.0892036845870941,,0.4134162136669757,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,12,actor_outcome,0.8700687171423277,3,3.037458036775237,,Invalid scaling or constant neural feature,0.2119750168782682,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,12,observer_outcome,0.8173738892459671,3,3.1748248057962707,,Invalid scaling or constant neural feature,-0.009191735383738117,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,12,switch_evidence,0.36142130936448025,3,8.106255221769134,,Invalid scaling or constant neural feature,0.4358749316065965,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,13,actor_outcome,0.8047842952720632,3,3.037458036775237,,Invalid scaling or constant neural feature,0.2561060191747645,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,13,observer_outcome,0.8869841415583111,3,3.1748248057962707,,Invalid scaling or constant neural feature,0.06925218957393355,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,13,switch_evidence,0.34498710632685275,3,8.106255221769134,,Invalid scaling or constant neural feature,0.488526756394119,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,14,actor_outcome,0.7306533277275142,3,3.037458036775237,,Invalid scaling or constant neural feature,0.24508963093662384,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,14,observer_outcome,0.8616419713256902,3,3.1748248057962707,,Invalid scaling or constant neural feature,0.001747159701970008,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,14,switch_evidence,0.3502133900736126,3,8.106255221769134,,Invalid scaling or constant neural feature,0.46637067595419734,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,15,actor_outcome,0.7525707813913473,3,3.037458036775237,,Invalid scaling or constant neural feature,0.20439371300280446,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,15,observer_outcome,0.8665452613406116,3,3.1748248057962707,,Invalid scaling or constant neural feature,-0.03983021496873575,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,15,switch_evidence,0.32927026628535666,3,8.106255221769134,,Invalid scaling or constant neural feature,0.36920270891089546,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,16,actor_outcome,0.7554706183800232,3,3.037458036775237,,Invalid scaling or constant neural feature,0.2265347389735595,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,16,observer_outcome,0.8679500850571805,3,3.1748248057962707,,Invalid scaling or constant neural feature,0.02258704653631674,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,16,switch_evidence,0.3466081142807704,3,8.106255221769134,,Invalid scaling or constant neural feature,0.4051318137176614,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,17,actor_outcome,0.8535776108162062,3,3.037458036775237,,Invalid scaling or constant neural feature,0.15493884459432755,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,17,observer_outcome,0.7855401916164677,3,3.1748248057962707,,Invalid scaling or constant neural feature,0.11510157462658638,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,17,switch_evidence,0.36169803670594647,3,8.106255221769134,,Invalid scaling or constant neural feature,0.40746686944225463,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,18,actor_outcome,0.7711547000906748,3,3.037458036775237,0.15654724869620057,,0.09353459631793076,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,18,observer_outcome,0.7572245736584201,3,3.1748248057962707,-0.2200222111957571,,0.21440387532125396,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,18,switch_evidence,0.3398592057205964,3,8.106255221769134,0.058343502474878586,,0.4260464212771469,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,19,actor_outcome,0.7880142424661819,3,3.037458036775237,0.12699349934552967,,0.1258573676286267,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,19,observer_outcome,0.7339170685336718,3,3.1748248057962707,-0.25589360038526465,,0.20944162290087404,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,19,switch_evidence,0.3253363970228032,3,8.106255221769134,0.06269282562319864,,0.4506726627830339,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,20,actor_outcome,0.8076971784928085,3,3.037458036775237,0.2061383922577042,,0.21294697584201613,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,20,observer_outcome,0.6803410052308302,3,3.1748248057962707,-0.2763485463166312,,0.2999362101431408,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,20,switch_evidence,0.29791891254861286,3,8.106255221769134,-0.18275502571317187,,0.36994839562550785,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,21,actor_outcome,0.8177852388005,3,3.037458036775237,0.23552888229080163,,0.22716211256815866,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,21,observer_outcome,0.7127826946626261,3,3.1748248057962707,-0.13050926039670688,,0.33976208793783613,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,21,switch_evidence,0.34484821138396515,3,8.106255221769134,-0.0063390930771474,,0.3847858081107448,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,22,actor_outcome,0.7700481177448758,3,3.037458036775237,0.20108826364967847,,0.24877478477484602,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,22,observer_outcome,0.8348690155702649,3,3.1748248057962707,-0.08133462533341922,,0.34799398753958977,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,22,switch_evidence,0.3553283591545618,3,8.106255221769134,-0.002935486631433601,,0.31170761973409783,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,23,actor_outcome,0.7273850985611271,3,3.037458036775237,0.038101965888084566,,0.28496060783273125,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,23,observer_outcome,0.7905684102732664,3,3.1748248057962707,-0.20191730238433717,,0.32911353921916103,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,23,switch_evidence,0.3333206128500182,3,8.106255221769134,-0.0802951659648786,,0.30844657986294005,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,24,actor_outcome,0.7573041588271874,3,3.037458036775237,0.1759082534305757,,0.4018197837712253,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,24,observer_outcome,0.9131805396485989,3,3.1748248057962707,-0.06356834256697819,,0.28073873003268557,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good_mua,prefeedback,566,40,24,switch_evidence,0.3116790880481617,3,8.106255221769134,-0.13983481478285187,,0.3264684798596116,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,0,actor_outcome,1.1700337676685253,3,3.037458036775237,0.7735283881729932,,-0.1899993892849434,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,0,observer_outcome,1.1307974264560654,3,3.1748248057962707,0.8625093806013664,,0.4132642681023495,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,0,switch_evidence,0.38672973069930316,3,8.106255221769134,0.42722733269742774,,0.14572682082147542,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,1,actor_outcome,0.9556610950621087,3,3.037458036775237,0.7458123033355806,,-0.16382293956243094,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,1,observer_outcome,0.7204178265020859,3,3.1748248057962707,0.606983383014545,,0.4697349117439982,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,1,switch_evidence,0.31472175270899455,3,8.106255221769134,0.3065396563404832,,0.24609789389321723,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,2,actor_outcome,0.7139407688864624,3,3.037458036775237,0.4472621838858473,,-0.24018194262783077,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,2,observer_outcome,0.4638129694938682,3,3.1748248057962707,0.2949699839422709,,0.4085553745574032,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,2,switch_evidence,0.2861441713831277,3,8.106255221769134,0.13811370054222022,,0.29515544341365624,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,3,actor_outcome,0.5303690266700195,3,3.037458036775237,0.18641493756042563,,-0.2055413521479893,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,3,observer_outcome,0.5278385303826789,3,3.1748248057962707,0.2719960766275391,,0.23892150910408652,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,3,switch_evidence,0.2380199093171827,3,8.106255221769134,0.03753430063470684,,0.18179127595814426,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,4,actor_outcome,0.31407783407849105,3,3.037458036775237,-0.46569721646187306,,-0.18802024426867311,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,4,observer_outcome,0.42616409019593576,3,3.1748248057962707,0.1723101702701218,,0.4002878989504945,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,4,switch_evidence,0.23069221154096545,3,8.106255221769134,0.042161266201696135,,0.2926123823768054,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,5,actor_outcome,0.3364049707555664,3,3.037458036775237,-0.2151105739024599,,0.0566515565615375,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,5,observer_outcome,0.376192797328905,3,3.1748248057962707,0.16729588646898902,,0.3246747495363015,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,5,switch_evidence,0.1907550936147399,3,8.106255221769134,-0.10366136273533041,,0.3163116586343091,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,6,actor_outcome,0.3473337635724642,3,3.037458036775237,-0.3127071114771387,,0.091884915606755,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,6,observer_outcome,0.45146541580840027,3,3.1748248057962707,0.2372039824316936,,0.13748462809308115,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,6,switch_evidence,0.18526479221248512,3,8.106255221769134,-0.16583576847769957,,0.35529448432646127,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,7,actor_outcome,0.347604824522796,3,3.037458036775237,-0.20704123970948426,,-0.1872391635702666,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,7,observer_outcome,0.40507999375164233,3,3.1748248057962707,-0.013560055620620765,,0.16168199575558054,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,7,switch_evidence,0.18747969548769225,3,8.106255221769134,-0.12842430536022484,,0.2871149419405715,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,8,actor_outcome,0.3398493948706596,3,3.037458036775237,-0.3722912836594166,,-0.13037836567594235,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,8,observer_outcome,0.44296592013581354,3,3.1748248057962707,-0.01890324193924987,,0.4084331287498304,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,8,switch_evidence,0.19352033430746482,3,8.106255221769134,-0.25475447807173546,,0.4234493599528497,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,9,actor_outcome,0.44148745473663914,3,3.037458036775237,-0.10915497052121965,,0.07340840315494976,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,9,observer_outcome,0.4305866491703527,3,3.1748248057962707,0.2859066745919637,,0.45269789510083125,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,9,switch_evidence,0.21611858943259676,3,8.106255221769134,-0.19807925672340335,,0.535856705310163,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,10,actor_outcome,0.3128363457514842,3,3.037458036775237,-0.37479999202515174,,0.02326129492772129,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,10,observer_outcome,0.46265119953510625,3,3.1748248057962707,0.32647826608592756,,0.3195437781388789,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,10,switch_evidence,0.2163847742886398,3,8.106255221769134,-0.19036160601571542,,0.4726542974243471,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,11,actor_outcome,0.3150352437825326,3,3.037458036775237,-0.27307235764885124,,0.03157300723769815,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,11,observer_outcome,0.4241672853378927,3,3.1748248057962707,-0.019746566616272887,,0.14590081838923413,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,11,switch_evidence,0.1877977583806169,3,8.106255221769134,-0.23371151740919438,,0.3970280762025319,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,12,actor_outcome,0.4128088525961139,3,3.037458036775237,,Invalid scaling or constant neural feature,0.15345086637121852,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,12,observer_outcome,0.49131335521898845,3,3.1748248057962707,,Invalid scaling or constant neural feature,0.17745220270084855,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,12,switch_evidence,0.23140605507703768,3,8.106255221769134,,Invalid scaling or constant neural feature,0.4603385214488732,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,13,actor_outcome,0.5149887934362587,3,3.037458036775237,,Invalid scaling or constant neural feature,0.15928985364397963,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,13,observer_outcome,0.6020662091120408,3,3.1748248057962707,,Invalid scaling or constant neural feature,0.1107927375992643,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,13,switch_evidence,0.2320574655871631,3,8.106255221769134,,Invalid scaling or constant neural feature,0.5432216379051904,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,14,actor_outcome,0.4537605746185514,3,3.037458036775237,,Invalid scaling or constant neural feature,0.16216354233223662,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,14,observer_outcome,0.6040965473273829,3,3.1748248057962707,,Invalid scaling or constant neural feature,0.06974773524156445,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,14,switch_evidence,0.25031733386737887,3,8.106255221769134,,Invalid scaling or constant neural feature,0.40328184354257873,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,15,actor_outcome,0.46393035951677036,3,3.037458036775237,,Invalid scaling or constant neural feature,0.14049608303999198,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,15,observer_outcome,0.639083140891546,3,3.1748248057962707,,Invalid scaling or constant neural feature,0.05387770593677668,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,15,switch_evidence,0.22877156446040442,3,8.106255221769134,,Invalid scaling or constant neural feature,0.3487925433285939,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,16,actor_outcome,0.4314069667437915,3,3.037458036775237,,Invalid scaling or constant neural feature,0.22660205796809618,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,16,observer_outcome,0.629445067656613,3,3.1748248057962707,,Invalid scaling or constant neural feature,0.1907819397428128,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,16,switch_evidence,0.25930356346206085,3,8.106255221769134,,Invalid scaling or constant neural feature,0.4260299595320062,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,17,actor_outcome,0.4377166921465653,3,3.037458036775237,,Invalid scaling or constant neural feature,0.21558607689524487,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,17,observer_outcome,0.5136262938712098,3,3.1748248057962707,,Invalid scaling or constant neural feature,0.31920840744077794,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,17,switch_evidence,0.2692271348697492,3,8.106255221769134,,Invalid scaling or constant neural feature,0.5085655101147708,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,18,actor_outcome,0.3563018691521536,3,3.037458036775237,0.02285603552851414,,0.04060758887968183,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,18,observer_outcome,0.4133458004132677,3,3.1748248057962707,-0.28599484878211545,,0.39640274058057867,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,18,switch_evidence,0.24037659202587042,3,8.106255221769134,0.10294077852150263,,0.4782971987199576,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,19,actor_outcome,0.344602619033264,3,3.037458036775237,-0.13630094364553216,,0.022909846466397973,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,19,observer_outcome,0.399503438513661,3,3.1748248057962707,-0.1515667326955496,,0.33442447056547925,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,19,switch_evidence,0.22082630157708316,3,8.106255221769134,0.1304999460168695,,0.5059299810274094,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,20,actor_outcome,0.318779319515464,3,3.037458036775237,-0.2888809780708844,,0.26122601640189536,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,20,observer_outcome,0.3679919344162613,3,3.1748248057962707,-0.20998150203758437,,0.22856850050362912,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,20,switch_evidence,0.21425036274611226,3,8.106255221769134,-0.1532190783291518,,0.5265089937175477,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,21,actor_outcome,0.3602048123115632,3,3.037458036775237,-0.19200190996686223,,0.2208517417477197,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,21,observer_outcome,0.32398685742199046,3,3.1748248057962707,-0.1937196449835243,,0.318276227553473,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,21,switch_evidence,0.25629114990882784,3,8.106255221769134,0.08186217104885954,,0.502662581212938,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,22,actor_outcome,0.3581183578901512,3,3.037458036775237,-0.029144867552119303,,0.26682554048595286,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,22,observer_outcome,0.3426987333542915,3,3.1748248057962707,-0.2112802394529954,,0.08190513535580185,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,22,switch_evidence,0.24992483542400892,3,8.106255221769134,-0.028792068408185406,,0.48914901828285473,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,23,actor_outcome,0.3841135502725182,3,3.037458036775237,0.08767360919974541,,0.11682766848775789,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,23,observer_outcome,0.32397163647700505,3,3.1748248057962707,-0.3391120832929674,,0.3099547232211397,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,23,switch_evidence,0.24831119284992606,3,8.106255221769134,-0.028504717357921323,,0.48951993772051333,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,24,actor_outcome,0.35216088696892106,3,3.037458036775237,0.008252895303389768,,0.12114921491771405,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,24,observer_outcome,0.4745491166337789,3,3.1748248057962707,-0.014280769586089523,,0.34505124866615544,0–600 ms feedback on matched epoch trials
+sub-Lalo_ses-20230309,Lalo,good,prefeedback,566,15,24,switch_evidence,0.2359219066263329,3,8.106255221769134,-0.08669160790891409,,0.4450262164250162,0–600 ms feedback on matched epoch trials

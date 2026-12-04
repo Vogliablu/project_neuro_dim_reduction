@@ -1,6 +1,0 @@
-minimum_column_coverage,normalization,status,n_columns,n_trials,pc1_fraction,pc1_pc2_fraction,participation_ratio,analysis,n_observations,event_checks,participation_ratio_per_column,trial_control,failed_trial_epochs
-0.98,center,complete,7,1003,0.4295331679594551,0.6810008095171358,3.6941055805332987,,,,,,
-0.98,zscore,complete,7,1003,0.1555023937773593,0.30166734621196656,6.982401212355278,coverage_98,120360.0,2006.0,0.9974858874793254,False,
-0.9,zscore,complete,13,879,0.0880733626418146,0.17446384833213416,12.902757281305155,coverage_90,105480.0,1758.0,0.9925197908696273,False,
-0.98,zscore,complete,7,879,0.15491328777175908,0.30115265694781923,6.983361101771486,coverage_98_matched_trials,105480.0,1758.0,0.9976230145387837,True,
-0.95,zscore,blocked: exact shared event alignment fails,11,952,,,,coverage_95,,1904.0,,False,1.0

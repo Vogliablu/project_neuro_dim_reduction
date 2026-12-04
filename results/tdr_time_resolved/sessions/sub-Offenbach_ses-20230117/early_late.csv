@@ -1,0 +1,2 @@
+session,subject,population,n_units,n_trials,late_minus_early,low,high,valid_draws,early_late_supported,tokens_duration,unit_count_metric
+sub-Offenbach_ses-20230117,Offenbach,good_mua,19,852,25.86381316614877,7.055276423155275,71.32260306228353,200,False,36.09117680922107,-1.6450321673858976

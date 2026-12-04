@@ -1,0 +1,3 @@
+session,subject,population,n_units,n_trials,released_trials,common_rows_dropped,max_axis_error,max_angle_error
+sub-Offenbach_ses-20230217,Offenbach,good_mua,48,786,786,0,0.0,0.0
+sub-Offenbach_ses-20230217,Offenbach,good,11,786,786,0,0.0,0.0

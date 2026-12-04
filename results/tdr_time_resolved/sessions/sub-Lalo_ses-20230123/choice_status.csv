@@ -1,0 +1,2 @@
+session,subject,activity_validated,candidate_rows,candidate_columns,fingerprinted_columns,common_units,exact_conflicts,verified_rows,prechoice_trials,status,reason
+sub-Lalo_ses-20230123,Lalo,True,582,24,24,24,0,582,77,excluded,Fewer than 12 trials in previous role × outcome cell

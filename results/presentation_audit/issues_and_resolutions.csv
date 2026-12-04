@@ -1,0 +1,9 @@
+issue,classification,resolution
+Dense schedule,Valid definition difference,100 ms steps yield 25 windows; nine shared windows and complete bootstrap arrays match. Added times lack validated held-out support. Main selection uses nine windows.
+Temporal change summary,Labeling fixed,Matched median changes and endpoint-median differences are separate estimands in estimands.csv and corrected figures.
+Reliability display,Labeling fixed,Dense figures did not show validated support. Corrected main figures expose support counts and matched endpoint uncertainty.
+Next-choice global audit gate,Confirmed implementation bug fixed,Future presentation fits require choice_status.activity_validated. All three existing next-choice recordings have activity_validated=True; their saved numerical results are unaffected. They remain supplementary because of limited eligibility. No released fits overwritten.
+Three-dimensional geometry,Labeling fixed,Projected arrow angles are distorted. Retained as supplementary projections; exact pairwise curves selected for main presentation.
+Legacy test failures,Missing prerequisites,Each failure classified in test_failures.csv with restoration instructions.
+Late encoding,Scientifically inconclusive,Only 1/41 late fits pass joint support and 0/41 pass at both endpoints. Weak encoding limits rotation claims.
+PCA and dPCA labels,Verified,PR/N uses standardized single-trial covariance; dPCA condition-mean variance and held-out template scores remain distinct.

@@ -1,0 +1,3 @@
+session,start_s,stop_s,previous_actor_observer_angle,low,high,bootstrap_valid,n_trials,n_units
+sub-Offenbach_ses-20230203,-1.2,-0.6,83.30728954549369,23.4797033371669,137.56623168356995,100,126,4
+sub-Offenbach_ses-20230203,-0.9,-0.3,115.00206471692997,46.39363259343903,149.40582627214107,100,126,4

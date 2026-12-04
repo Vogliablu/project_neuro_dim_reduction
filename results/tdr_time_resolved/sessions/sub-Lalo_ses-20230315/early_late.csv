@@ -1,0 +1,3 @@
+session,subject,population,n_units,n_trials,late_minus_early,low,high,valid_draws,early_late_supported,tokens_duration,unit_count_metric
+sub-Lalo_ses-20230315,Lalo,good_mua,58,1085,-23.222278772097567,-36.48639480174581,1.7965895082534429,200,False,-22.27064123705702,-34.041791336395896
+sub-Lalo_ses-20230315,Lalo,good,19,1085,-42.800505980398285,-64.73364020395647,0.5907009564974298,200,False,-27.101151970732992,-33.892166623464405

@@ -1,0 +1,19 @@
+session,subject,population,n_units,n_trials,actor_outcome_rank,actor_outcome_cells,observer_outcome_rank,observer_outcome_cells,switch_evidence_rank,switch_evidence_cells,window,start_s,stop_s,physical_trials,eligible,reason
+sub-Offenbach_ses-20230203,Offenbach,good_mua,47,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",0,0.0,0.6,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good_mua,47,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",1,0.3,0.9,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good_mua,47,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",2,0.6,1.2,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good_mua,47,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",3,0.9,1.5,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good_mua,47,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",4,1.2,1.8,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good_mua,47,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",5,1.5,2.1,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good_mua,47,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",6,1.8,2.4,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good_mua,47,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",7,2.1,2.7,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good_mua,47,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",8,2.4,3.0,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good,19,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",0,0.0,0.6,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good,19,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",1,0.3,0.9,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good,19,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",2,0.6,1.2,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good,19,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",3,0.9,1.5,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good,19,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",4,1.2,1.8,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good,19,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",5,1.5,2.1,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good,19,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",6,1.8,2.4,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good,19,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",7,2.1,2.7,888,False,Constant initial-window neural feature
+sub-Offenbach_ses-20230203,Offenbach,good,19,888,3,"[126, 137, 98, 72]",3,"[155, 145, 83, 72]",3,"[302, 289, 58, 49, 102, 86]",8,2.4,3.0,888,False,Constant initial-window neural feature

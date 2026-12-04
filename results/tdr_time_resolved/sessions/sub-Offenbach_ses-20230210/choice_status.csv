@@ -1,0 +1,2 @@
+session,subject,activity_validated,candidate_rows,candidate_columns,fingerprinted_columns,status,reason
+sub-Offenbach_ses-20230210,Offenbach,False,929,7,5,excluded,Ambiguous or inconsistent 90%-column choice fingerprint

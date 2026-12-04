@@ -1,0 +1,13 @@
+{
+  "seed": 2026,
+  "draws": 200,
+  "code_sha256": {
+    "src/project_neuro/temporal_tdr.py": "cadecfb5662eaee251e0fabccf0da2dd86a20dc1d9240a6e6875aa457883e423",
+    "src/project_neuro/temporal_inputs.py": "8ede07783c043f9e3d4cf68d219579028bdc0a2e55d8a4ab96fa573847f22ccf",
+    "src/project_neuro/temporal_fit.py": "59158ee410a6d839ba8c0615248d03136efbf44253d3a5e528aac5f05f8b7591",
+    "src/project_neuro/temporal_choice.py": "2b7043cadc9378eb12f73cdf6e981a844aad702931355744514a9108cdedba0a",
+    "src/project_neuro/temporal_figures.py": "cd395a79e3d07dade485e3fa833028c4037aa292fd55e2f23f4e1dd73ec8ceb1",
+    "src/project_neuro/temporal_report.py": "4085e596d7973f034be98f042118afb7d8c9b49e006f5d803d90a87751e56e07",
+    "scripts/21_time_resolved_tdr.py": "8dd96d7c52704787872bcf4f88a6e0dca35e751d3ea5408ad4587c0101bddde2"
+  }
+}

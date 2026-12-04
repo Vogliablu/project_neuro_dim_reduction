@@ -1,0 +1,19 @@
+session,subject,population,n_units,n_trials,actor_outcome_rank,actor_outcome_cells,observer_outcome_rank,observer_outcome_cells,switch_evidence_rank,switch_evidence_cells,window,start_s,stop_s,physical_trials,eligible,reason
+sub-Offenbach_ses-20230315,Offenbach,good_mua,27,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",0,0.0,0.6,1085,True,
+sub-Offenbach_ses-20230315,Offenbach,good_mua,27,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",1,0.3,0.9,1085,True,
+sub-Offenbach_ses-20230315,Offenbach,good_mua,27,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",2,0.6,1.2,1085,True,
+sub-Offenbach_ses-20230315,Offenbach,good_mua,27,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",3,0.9,1.5,1085,True,
+sub-Offenbach_ses-20230315,Offenbach,good_mua,27,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",4,1.2,1.8,1085,True,
+sub-Offenbach_ses-20230315,Offenbach,good_mua,27,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",5,1.5,2.1,1085,True,
+sub-Offenbach_ses-20230315,Offenbach,good_mua,27,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",6,1.8,2.4,1085,True,
+sub-Offenbach_ses-20230315,Offenbach,good_mua,27,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",7,2.1,2.7,1085,True,
+sub-Offenbach_ses-20230315,Offenbach,good_mua,27,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",8,2.4,3.0,1085,True,
+sub-Offenbach_ses-20230315,Offenbach,good,2,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",0,0.0,0.6,1085,False,Fewer than three selected units
+sub-Offenbach_ses-20230315,Offenbach,good,2,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",1,0.3,0.9,1085,False,Fewer than three selected units
+sub-Offenbach_ses-20230315,Offenbach,good,2,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",2,0.6,1.2,1085,False,Fewer than three selected units
+sub-Offenbach_ses-20230315,Offenbach,good,2,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",3,0.9,1.5,1085,False,Fewer than three selected units
+sub-Offenbach_ses-20230315,Offenbach,good,2,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",4,1.2,1.8,1085,False,Fewer than three selected units
+sub-Offenbach_ses-20230315,Offenbach,good,2,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",5,1.5,2.1,1085,False,Fewer than three selected units
+sub-Offenbach_ses-20230315,Offenbach,good,2,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",6,1.8,2.4,1085,False,Fewer than three selected units
+sub-Offenbach_ses-20230315,Offenbach,good,2,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",7,2.1,2.7,1085,False,Fewer than three selected units
+sub-Offenbach_ses-20230315,Offenbach,good,2,1085,3,"[172, 174, 85, 90]",3,"[193, 177, 101, 93]",3,"[402, 399, 57, 54, 86, 81]",8,2.4,3.0,1085,False,Fewer than three selected units

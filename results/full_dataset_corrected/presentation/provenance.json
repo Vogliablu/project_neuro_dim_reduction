@@ -1,0 +1,15 @@
+{
+  "seed": 2026,
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "h5py": "3.16.0"
+  },
+  "code_sha256": {
+    "src/project_neuro/presentation_figures.py": "d3edc999854299c98642af72f3a3e0c12f1f564cb701679fcd326b44ed3cd161",
+    "src/project_neuro/presentation_analysis.py": "afe6a6b760aa96106afd648ff2c39ee06221c27c71f1713366152d7947e059c2",
+    "scripts/22_presentation.py": "0b39d2fdff128904155477a7d98fce17b5b9874aaf8f4c41aa4828c9319d5530"
+  }
+}

@@ -1,0 +1,3 @@
+session,subject,population,epoch,n_trials,n_units,matched,maximum_axis_error
+sub-Offenbach_ses-20230202,Offenbach,good_mua,feedback,895,41,True,4.454986726742938e-16
+sub-Offenbach_ses-20230202,Offenbach,good,feedback,895,5,True,2.220446049250313e-16

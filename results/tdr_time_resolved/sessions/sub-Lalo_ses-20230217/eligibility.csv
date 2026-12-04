@@ -1,0 +1,19 @@
+session,subject,population,n_units,n_trials,actor_outcome_rank,actor_outcome_cells,observer_outcome_rank,observer_outcome_cells,switch_evidence_rank,switch_evidence_cells,window,start_s,stop_s,physical_trials,eligible,reason
+sub-Lalo_ses-20230217,Lalo,good_mua,34,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",0,0.0,0.6,786,True,
+sub-Lalo_ses-20230217,Lalo,good_mua,34,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",1,0.3,0.9,786,True,
+sub-Lalo_ses-20230217,Lalo,good_mua,34,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",2,0.6,1.2,786,True,
+sub-Lalo_ses-20230217,Lalo,good_mua,34,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",3,0.9,1.5,786,True,
+sub-Lalo_ses-20230217,Lalo,good_mua,34,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",4,1.2,1.8,786,True,
+sub-Lalo_ses-20230217,Lalo,good_mua,34,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",5,1.5,2.1,786,True,
+sub-Lalo_ses-20230217,Lalo,good_mua,34,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",6,1.8,2.4,786,True,
+sub-Lalo_ses-20230217,Lalo,good_mua,34,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",7,2.1,2.7,786,True,
+sub-Lalo_ses-20230217,Lalo,good_mua,34,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",8,2.4,3.0,786,True,
+sub-Lalo_ses-20230217,Lalo,good,2,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",0,0.0,0.6,786,False,Fewer than three selected units
+sub-Lalo_ses-20230217,Lalo,good,2,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",1,0.3,0.9,786,False,Fewer than three selected units
+sub-Lalo_ses-20230217,Lalo,good,2,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",2,0.6,1.2,786,False,Fewer than three selected units
+sub-Lalo_ses-20230217,Lalo,good,2,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",3,0.9,1.5,786,False,Fewer than three selected units
+sub-Lalo_ses-20230217,Lalo,good,2,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",4,1.2,1.8,786,False,Fewer than three selected units
+sub-Lalo_ses-20230217,Lalo,good,2,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",5,1.5,2.1,786,False,Fewer than three selected units
+sub-Lalo_ses-20230217,Lalo,good,2,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",6,1.8,2.4,786,False,Fewer than three selected units
+sub-Lalo_ses-20230217,Lalo,good,2,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",7,2.1,2.7,786,False,Fewer than three selected units
+sub-Lalo_ses-20230217,Lalo,good,2,786,3,"[126, 127, 66, 69]",3,"[117, 159, 48, 74]",3,"[256, 290, 46, 53, 55, 84]",8,2.4,3.0,786,False,Fewer than three selected units

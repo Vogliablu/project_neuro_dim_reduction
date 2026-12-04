@@ -1,0 +1,19 @@
+session,subject,population,n_units,n_trials,actor_outcome_rank,actor_outcome_cells,observer_outcome_rank,observer_outcome_cells,switch_evidence_rank,switch_evidence_cells,window,start_s,stop_s,physical_trials,eligible,reason
+sub-Offenbach_ses-20230207,Offenbach,good_mua,62,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",0,0.0,0.6,1076,True,
+sub-Offenbach_ses-20230207,Offenbach,good_mua,62,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",1,0.3,0.9,1076,False,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230207,Offenbach,good_mua,62,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",2,0.6,1.2,1076,False,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230207,Offenbach,good_mua,62,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",3,0.9,1.5,1076,False,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230207,Offenbach,good_mua,62,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",4,1.2,1.8,1076,False,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230207,Offenbach,good_mua,62,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",5,1.5,2.1,1076,False,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230207,Offenbach,good_mua,62,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",6,1.8,2.4,1076,False,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230207,Offenbach,good_mua,62,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",7,2.1,2.7,1076,False,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230207,Offenbach,good_mua,62,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",8,2.4,3.0,1076,False,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230207,Offenbach,good,13,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",0,0.0,0.6,1076,True,
+sub-Offenbach_ses-20230207,Offenbach,good,13,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",1,0.3,0.9,1076,False,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230207,Offenbach,good,13,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",2,0.6,1.2,1076,False,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230207,Offenbach,good,13,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",3,0.9,1.5,1076,True,
+sub-Offenbach_ses-20230207,Offenbach,good,13,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",4,1.2,1.8,1076,True,
+sub-Offenbach_ses-20230207,Offenbach,good,13,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",5,1.5,2.1,1076,True,
+sub-Offenbach_ses-20230207,Offenbach,good,13,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",6,1.8,2.4,1076,True,
+sub-Offenbach_ses-20230207,Offenbach,good,13,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",7,2.1,2.7,1076,True,
+sub-Offenbach_ses-20230207,Offenbach,good,13,1076,3,"[173, 165, 97, 116]",3,"[154, 173, 90, 108]",3,"[336, 374, 68, 67, 109, 121]",8,2.4,3.0,1076,True,

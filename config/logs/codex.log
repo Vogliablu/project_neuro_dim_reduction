@@ -1,0 +1,70 @@
+2026-11-23 11:26:28 | WARNING  | Cannot detect or read from CBR archives
+2026-11-23 11:26:28 | INFO     | Starting Codex v1.9.24
+2026-11-23 11:26:28 | INFO     | Ensuring database is correct and up to date...
+2026-11-23 11:26:36 | SUCCESS  | Database ready.
+2026-11-23 11:26:37 | SUCCESS  | Created admin user.
+2026-11-23 11:26:37 | INFO     | Created AdminFlag: Auto Update = False
+2026-11-23 11:26:37 | INFO     | Created AdminFlag: Banner Text = True
+2026-11-23 11:26:37 | INFO     | Created AdminFlag: Folder View = True
+2026-11-23 11:26:37 | INFO     | Created AdminFlag: Import Metadata = True
+2026-11-23 11:26:37 | INFO     | Created AdminFlag: Lazy Import Metadata = True
+2026-11-23 11:26:37 | INFO     | Created AdminFlag: Non Users = True
+2026-11-23 11:26:37 | INFO     | Created AdminFlag: Registration = True
+2026-11-23 11:26:37 | INFO     | Created AdminFlag: Send Telemetry = True
+2026-11-23 11:26:37 | INFO     | Created Custom Covers Dir settings in the db.
+2026-11-23 11:26:37 | INFO     | Created 1 missing auth tokens for users.
+2026-11-23 11:26:37 | INFO     | root_path: 
+2026-11-23 11:26:37 | SUCCESS  | Running Codex v1.9.24
+2026-11-23 11:26:37 | SUCCESS  | BroadcastListener started.
+2026-11-23 11:26:37 | INFO     | LibrarianDaemon started all threads.
+2026-11-23 11:26:37 | SUCCESS  | LibrarianDaemon ready for tasks.
+2026-11-23 11:26:37 | INFO     | Started watching library /home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/config/custom-covers with poll
+2026-11-23 11:26:37 | INFO     | Library /home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/config/custom-covers waiting for manual poll.
+2026-11-23 11:26:37 | INFO     | Looking for search entries to update since the fracturing of the multiverse...
+2026-11-23 11:26:37 | INFO     | Looking for missing search entries to create...
+2026-11-23 11:26:37 | SUCCESS  | Search index found to be already synced in a moment.
+2026-11-23 11:27:27 | INFO     | Asking hypercorn to shut down gracefully. Could take 10 seconds...
+2026-11-23 11:27:27 | INFO     | BroadcastListener shutdown
+2026-11-23 11:27:27 | INFO     | LibrarianDaemon joined all threads.
+2026-11-23 11:27:27 | SUCCESS  | LibrarianDaemon finished.
+2026-11-23 11:27:27 | SUCCESS  | Goodbye.
+2026-11-23 11:27:33 | WARNING  | Cannot detect or read from CBR archives
+2026-11-23 11:27:33 | INFO     | Starting Codex v1.9.24
+2026-11-23 11:27:33 | INFO     | Ensuring database is correct and up to date...
+2026-11-23 11:27:33 | SUCCESS  | Database ready.
+2026-11-23 11:27:34 | INFO     | Created 0 missing auth tokens for users.
+2026-11-23 11:27:34 | INFO     | root_path: 
+2026-11-23 11:27:34 | SUCCESS  | Running Codex v1.9.24
+2026-11-23 11:27:34 | SUCCESS  | BroadcastListener started.
+2026-11-23 11:27:34 | INFO     | LibrarianDaemon started all threads.
+2026-11-23 11:27:34 | SUCCESS  | LibrarianDaemon ready for tasks.
+2026-11-23 11:27:34 | INFO     | Started watching library /home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/config/custom-covers with poll
+2026-11-23 11:27:34 | INFO     | Library /home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/config/custom-covers waiting for manual poll.
+2026-11-23 11:27:34 | INFO     | Looking for search entries to update since the fracturing of the multiverse...
+2026-11-23 11:27:34 | INFO     | Looking for missing search entries to create...
+2026-11-23 11:27:34 | SUCCESS  | Search index found to be already synced in a moment.
+2026-11-23 11:27:59 | INFO     | Asking hypercorn to shut down gracefully. Could take 10 seconds...
+2026-11-23 11:27:59 | INFO     | LibrarianDaemon joined all threads.
+2026-11-23 11:27:59 | SUCCESS  | LibrarianDaemon finished.
+2026-11-23 11:27:59 | INFO     | BroadcastListener shutdown
+2026-11-23 11:27:59 | SUCCESS  | Goodbye.
+2026-11-23 11:28:07 | WARNING  | Cannot detect or read from CBR archives
+2026-11-23 11:28:07 | INFO     | Starting Codex v1.9.24
+2026-11-23 11:28:07 | INFO     | Ensuring database is correct and up to date...
+2026-11-23 11:28:07 | SUCCESS  | Database ready.
+2026-11-23 11:28:08 | INFO     | Created 0 missing auth tokens for users.
+2026-11-23 11:28:08 | INFO     | root_path: 
+2026-11-23 11:28:08 | SUCCESS  | Running Codex v1.9.24
+2026-11-23 11:28:08 | SUCCESS  | BroadcastListener started.
+2026-11-23 11:28:08 | INFO     | LibrarianDaemon started all threads.
+2026-11-23 11:28:08 | SUCCESS  | LibrarianDaemon ready for tasks.
+2026-11-23 11:28:08 | INFO     | Started watching library /home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/config/custom-covers with poll
+2026-11-23 11:28:08 | INFO     | Library /home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/config/custom-covers waiting for manual poll.
+2026-11-23 11:28:08 | INFO     | Looking for search entries to update since the fracturing of the multiverse...
+2026-11-23 11:28:08 | INFO     | Looking for missing search entries to create...
+2026-11-23 11:28:08 | SUCCESS  | Search index found to be already synced in a moment.
+2026-11-23 11:29:12 | INFO     | Asking hypercorn to shut down gracefully. Could take 10 seconds...
+2026-11-23 11:29:12 | INFO     | BroadcastListener shutdown
+2026-11-23 11:29:12 | INFO     | LibrarianDaemon joined all threads.
+2026-11-23 11:29:12 | SUCCESS  | LibrarianDaemon finished.
+2026-11-23 11:29:12 | SUCCESS  | Goodbye.

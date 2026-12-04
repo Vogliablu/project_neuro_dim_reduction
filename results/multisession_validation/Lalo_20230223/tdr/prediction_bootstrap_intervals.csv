@@ -1,3 +1,0 @@
-population,n_prediction_bootstrap_valid,n_prediction_bootstrap_eligible,n_prediction_bootstrap_excluded,se_auc_ci_low,se_auc_ci_high,incremental_auc_ci_low,incremental_auc_ci_high,incremental_brier_improvement_ci_low,incremental_brier_improvement_ci_high
-coverage90,200,285,0,0.4673136513314567,0.6009449629654233,-0.02004339273592281,0.01691171170250333,-0.00462202965668258,0.005305698871313979
-coverage98_matched,200,285,0,0.49416236459932666,0.6268264163372859,-0.01642967708869971,0.017993277633726965,-0.004534084425513277,0.005168661372312683
