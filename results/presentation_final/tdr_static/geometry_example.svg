@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="648pt" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648 
+L 1152 648 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 234.957165 465.399403 
+C 234.957165 456.812013 233.932341 448.255227 231.904451 439.910712 
+C 229.876562 431.566197 226.86006 423.493429 222.91899 415.863801 
+" clip-path="url(#p8531f1a14a)" style="fill: none; stroke: #595959; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 129.020875 465.399403 
+Q 276.929667 465.399403 420.366323 465.399403 
+" style="fill: none; stroke: #2876b5; stroke-width: 4; stroke-linecap: round"/>
+    <path d="M 409.166323 459.799403 
+L 420.366323 465.399403 
+L 409.166323 470.999403 
+z
+" style="fill: #2876b5; stroke: #2876b5; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 128.797899 464.481881 
+Q 260.210249 396.601069 387.649247 330.772684 
+" style="fill: none; stroke: #22825a; stroke-width: 4; stroke-linecap: round"/>
+    <path d="M 375.128349 330.937353 
+L 387.649247 330.772684 
+L 380.268443 340.888204 
+z
+" style="fill: #22825a; stroke: #22825a; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 23px; font-family: 'DejaVu Sans'; text-anchor: start" x="269.778799" y="436.681072" transform="rotate(-0 269.778799 436.681072)">27.318533°</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #2876b5" x="354.885523" y="510.576805" transform="rotate(-0 354.885523 510.576805)">Actor outcome</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #22825a" x="393.403162" y="297.81842" transform="rotate(-0 393.403162 297.81842)">Switch evidence</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 794.116268 465.399403 
+C 794.116268 450.03786 790.836852 434.851843 784.497826 420.859211 
+C 778.1588 406.866579 768.905028 394.387101 757.356754 384.257226 
+" clip-path="url(#p3cd9ec9571)" style="fill: none; stroke: #595959; stroke-width: 1.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 688.179979 465.399403 
+Q 836.08877 465.399403 979.525426 465.399403 
+" style="fill: none; stroke: #d87822; stroke-width: 4; stroke-linecap: round"/>
+    <path d="M 968.325426 459.799403 
+L 979.525426 465.399403 
+L 968.325426 470.999403 
+z
+" style="fill: #d87822; stroke: #d87822; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 687.499101 463.896449 
+Q 785.034714 352.703757 879.621263 244.873061 
+" style="fill: none; stroke: #22825a; stroke-width: 4; stroke-linecap: round"/>
+    <path d="M 868.025753 249.60002 
+L 879.621263 244.873061 
+L 876.445524 256.985645 
+z
+" style="fill: #22825a; stroke: #22825a; stroke-width: 4; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 23px; font-family: 'DejaVu Sans'; text-anchor: start" x="820.001216" y="410.749862" transform="rotate(-0 820.001216 410.749862)">48.743523°</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #d87822" x="914.044626" y="510.578368" transform="rotate(-0 914.044626 510.578368)">Observer outcome</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #22825a" x="883.891879" y="210.022378" transform="rotate(-0 883.891879 210.022378)">Switch evidence</text>
+   </g>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 27px; font-family: 'DejaVu Sans'" transform="translate(220.270781 49.138418)">Actor-outcome encoding is closer to switch evidence</text>
+   <text style="font-size: 27px; font-family: 'DejaVu Sans'" transform="translate(466.479141 81.545801)">in this recording</text>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4c4c4c" x="576" y="589.68" transform="rotate(-0 576 589.68)">Lalo · January 20, 2023 · 17 good + MUA units · 485 trials · 0–600 ms after feedback</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8531f1a14a">
+   <rect x="91.043135" y="129.6" width="410.754627" height="401.76"/>
+  </clipPath>
+  <clipPath id="p3cd9ec9571">
+   <rect x="650.202238" y="129.6" width="410.754627" height="401.76"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "n_sessions": 1,
+  "n_base_trials": 879,
+  "populations": [
+    13,
+    7
+  ],
+  "event_checks": 1758,
+  "blocked_95_status": "blocked",
+  "n_bootstrap_draws": 200,
+  "n_half_draws": 100,
+  "n_censored_train_test_target_rows": 142,
+  "confirmatory_geometry_claim": false
+}

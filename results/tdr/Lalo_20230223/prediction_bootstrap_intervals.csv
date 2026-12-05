@@ -1,0 +1,7 @@
+population,model,n_valid_cluster_draws,auc_low,auc_high,brier_low,brier_high,interpretation
+13,SE_only,200,0.4673136513314567,0.6009449629654233,0.19722245319813275,0.23126861404818264,conditional episode-cluster bootstrap of observed cross-fitted predictions
+13,behavior_only,200,0.6672766525288321,0.7884485317577402,0.1687118995112952,0.20935871754903504,conditional episode-cluster bootstrap of observed cross-fitted predictions
+13,behavior_plus_SE,200,0.6581491879288165,0.7887091445914974,0.16865597714483022,0.21190464139701098,conditional episode-cluster bootstrap of observed cross-fitted predictions
+7,SE_only,200,0.49416236459932666,0.6268264163372859,0.19671185247279654,0.23075764487277978,conditional episode-cluster bootstrap of observed cross-fitted predictions
+7,behavior_only,200,0.6672766525288321,0.7884485317577402,0.1687118995112952,0.20935871754903504,conditional episode-cluster bootstrap of observed cross-fitted predictions
+7,behavior_plus_SE,200,0.6582819121430734,0.7893288708141236,0.16757462798846504,0.21253139231439538,conditional episode-cluster bootstrap of observed cross-fitted predictions

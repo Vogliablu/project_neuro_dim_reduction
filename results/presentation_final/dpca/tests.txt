@@ -1,0 +1,45 @@
+..........FF                                                             [100%]
+=================================== FAILURES ===================================
+_______ test_saved_dpca_models_reconstruct_and_preserve_original_trials ________
+
+    def test_saved_dpca_models_reconstruct_and_preserve_original_trials():
+>       assert (OUT / "demixed_models.npz").exists(), "Execute dPCA notebook before artifact tests"
+E       AssertionError: Execute dPCA notebook before artifact tests
+E       assert False
+E        +  where False = exists()
+E        +    where exists = (PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/dpca/Lalo_20230223') / 'demixed_models.npz').exists
+
+tests/test_dpca.py:142: AssertionError
+____________ test_saved_dpca_crossvalidation_and_negative_controls _____________
+
+    def test_saved_dpca_crossvalidation_and_negative_controls():
+>       status = json.loads((OUT / "run_status.json").read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_dpca.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/dpca/Lalo_20230223/run_status.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/aplolli/Documents/MAI/skku (2nd year 1st semester)/corsi/Introduction to computational Neuroscience/project_neuro/results/dpca/Lalo_20230223/run_status.json'
+
+/home/aplolli/.local/share/uv/python/cpython-3.11.14-linux-x86_64-gnu/lib/python3.11/pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_dpca.py::test_saved_dpca_models_reconstruct_and_preserve_original_trials
+FAILED tests/test_dpca.py::test_saved_dpca_crossvalidation_and_negative_controls
+2 failed, 10 passed in 1.63s

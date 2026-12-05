@@ -1,0 +1,73 @@
+component,role,outcome,center_ms,score
+role,Actor,Reward,50,0.06957951838452699
+role,Actor,Reward,150,0.3340512136639325
+role,Actor,Reward,250,0.36499869627547965
+role,Actor,Reward,350,0.33073449442858316
+role,Actor,Reward,450,0.29790326052839816
+role,Actor,Reward,550,0.3123180975438925
+role,Actor,No reward,50,0.266817078532643
+role,Actor,No reward,150,0.3897524863004863
+role,Actor,No reward,250,0.2676775228060676
+role,Actor,No reward,350,0.18340403988595846
+role,Actor,No reward,450,0.24507483752530645
+role,Actor,No reward,550,0.3909065231727621
+role,Observer,Reward,50,-0.10005341111688223
+role,Observer,Reward,150,-0.21055280776388327
+role,Observer,Reward,250,-0.3855240476037448
+role,Observer,Reward,350,-0.3444305507062746
+role,Observer,Reward,450,-0.22570985716958034
+role,Observer,Reward,550,-0.12193502371740575
+role,Observer,No reward,50,-0.40882012041190896
+role,Observer,No reward,150,-0.27917762208784924
+role,Observer,No reward,250,-0.2760616604617533
+role,Observer,No reward,350,-0.43991973179094757
+role,Observer,No reward,450,-0.3438842600625092
+role,Observer,No reward,550,-0.3171486761552977
+outcome,Actor,Reward,50,0.3152542697178945
+outcome,Actor,Reward,150,0.3500562224737268
+outcome,Actor,Reward,250,0.2955718696329685
+outcome,Actor,Reward,350,0.34918114306485215
+outcome,Actor,Reward,450,0.3478262578226315
+outcome,Actor,Reward,550,0.3075151530897461
+outcome,Actor,No reward,50,-0.2573196005190563
+outcome,Actor,No reward,150,-0.326569987350397
+outcome,Actor,No reward,250,-0.27758509362560224
+outcome,Actor,No reward,350,-0.24328422964293267
+outcome,Actor,No reward,450,-0.209837078836131
+outcome,Actor,No reward,550,-0.32989547905099414
+outcome,Observer,Reward,50,0.19949358576253562
+outcome,Observer,Reward,150,0.041929547051275766
+outcome,Observer,Reward,250,0.44310493431979425
+outcome,Observer,Reward,350,0.4175595781360188
+outcome,Observer,Reward,450,0.21297206869796562
+outcome,Observer,Reward,550,0.10872626164560005
+outcome,Observer,No reward,50,-0.2226519396116489
+outcome,Observer,No reward,150,-0.222814163567412
+outcome,Observer,No reward,250,-0.47042979805767543
+outcome,Observer,No reward,350,-0.3132901694884575
+outcome,Observer,No reward,450,-0.29845886698662977
+outcome,Observer,No reward,550,-0.21705448467807267
+outcome_time,Actor,Reward,50,0.025092493285975966
+outcome_time,Actor,Reward,150,0.23333842776507974
+outcome_time,Actor,Reward,250,0.45573878587589134
+outcome_time,Actor,Reward,350,-0.07068708034119511
+outcome_time,Actor,Reward,450,-0.28472660314074444
+outcome_time,Actor,Reward,550,-0.35492353591884673
+outcome_time,Actor,No reward,50,-0.0203822117307346
+outcome_time,Actor,No reward,150,-0.2909460672404739
+outcome_time,Actor,No reward,250,-0.36624822264618695
+outcome_time,Actor,No reward,350,0.11996997640879455
+outcome_time,Actor,No reward,450,0.07787302518398045
+outcome_time,Actor,No reward,550,0.31234302505245803
+outcome_time,Observer,Reward,50,0.04446164626529752
+outcome_time,Observer,Reward,150,0.3922483184499571
+outcome_time,Observer,Reward,250,0.17880544962600495
+outcome_time,Observer,Reward,350,-0.11759582685290484
+outcome_time,Observer,Reward,450,-0.16582372906724197
+outcome_time,Observer,Reward,550,-0.11722264429604375
+outcome_time,Observer,No reward,50,-0.06582495448685956
+outcome_time,Observer,No reward,150,-0.2148443084737658
+outcome_time,Observer,No reward,250,-0.320935432593637
+outcome_time,Observer,No reward,350,0.06635280709021868
+outcome_time,Observer,No reward,450,0.16994834106669046
+outcome_time,Observer,No reward,550,0.31398832071828553

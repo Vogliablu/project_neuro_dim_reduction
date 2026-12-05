@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "figures": [
+    "subspaces.png",
+    "dimensionality.png",
+    "spectra.png",
+    "january20_trajectories.png"
+  ],
+  "method": "Original plotting functions with isolated save destinations; subspaces recomputed"
+}

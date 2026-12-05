@@ -117,3 +117,30 @@ scaffolding, not the audited workflow for this session. No new dPCA, TDR,
 or behavioral Bayesian model is run here. The DANDI package's unrelated
 pytest plugin is disabled in project test configuration so tests do not
 write metadata caches outside the workspace.
+
+
+## Final PCA slides
+
+Regenerate the redesigned January 20 PCA figures, numerical tables and provenance with the released PCA bases.
+
+    OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/24_pca_presentation.py
+
+Outputs and exact source-data dependencies are documented in [the PCA figure report](results/presentation_final/pca/REPORT.md). The generator requires the corrected HDF5 files, source NWB ZIP and saved corrected PCA models/features. It preserves the original results.
+
+
+## Final dPCA slide
+
+Regenerate the two-panel social-role and reward-outcome figure from the released Lalo January 20 fit.
+
+    OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/25_dpca_presentation.py
+
+[Methods, exact averaging conventions and input dependencies](results/presentation_final/dpca/METHODS.md) accompany the SVG, PNG, numerical CSVs and reproducibility metadata.
+
+
+## Final static TDR slides
+
+Regenerate the exact pairwise angle diagrams, paired recording comparison and supplementary bootstrap intervals.
+
+    OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/26_tdr_static_presentation.py
+
+[Methods, source tables and reproducibility metadata](results/presentation_final/tdr_static/METHODS.md) accompany the SVG and 300 dpi PNG figures.

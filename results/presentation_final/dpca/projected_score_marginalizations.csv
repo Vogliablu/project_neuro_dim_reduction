@@ -1,0 +1,15 @@
+component,term,score_variance_fraction
+role,role,0.9002542030946512
+role,outcome,0.00779747137052538
+role,time,0.025917478696933085
+role,role_outcome,0.009537126489751519
+role,role_time,0.015990984400174487
+role,outcome_time,0.005175329969447942
+role,role_outcome_time,0.03532740597851641
+outcome,role,0.008046897832364735
+outcome,outcome,0.8975212053126411
+outcome,time,0.010558000923930297
+outcome,role_outcome,0.0038060890322875202
+outcome,role_time,0.00457928257485831
+outcome,outcome_time,0.02930297971322193
+outcome,role_outcome_time,0.046185544610696176
