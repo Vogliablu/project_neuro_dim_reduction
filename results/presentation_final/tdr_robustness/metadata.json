@@ -1,0 +1,22 @@
+{
+  "seed": 2026,
+  "c_grid": [
+    0.01,
+    0.1,
+    1,
+    10
+  ],
+  "bootstrap_draws": 200,
+  "code_sha256": {
+    "src/project_neuro/tdr_robustness_figures.py": "b850a38764583fb501dfef38756f98b0287bd7383da893334b0a21fec3985294",
+    "src/project_neuro/tdr_robustness.py": "6903b391b2a1878da6652f131c72cdbeb83a063069872db04751b0c118091d8c",
+    "scripts/29_tdr_robustness.py": "f334a37d73507c0a2b369bf771ce1404aca4a009fec5354c15fd7d67e8611eed"
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  }
+}

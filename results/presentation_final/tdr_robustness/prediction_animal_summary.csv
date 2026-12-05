@@ -1,0 +1,3 @@
+subject,recordings,test_trials,delta_auc,logloss_improvement,positive_auc
+Lalo,6,1964.0,0.004288671990535287,0.0015066166314818275,3
+Offenbach,8,2920.0,0.0043674515897512145,-0.005862000903939485,6

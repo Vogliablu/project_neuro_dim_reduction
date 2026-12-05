@@ -1,0 +1,6 @@
+session,fold,train_before_row,first_test_row,status,inner_axis_issues,crossfit_rows,training_switches,test_rows,test_switches,c_a,c_b,interaction,retained_fields,rank_a,rank_b,condition_number
+sub-Lalo_ses-20230222,0,-5,0,no certified training/test rows,,,,,,,,,,,,
+sub-Lalo_ses-20230222,1,167,172,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature,,,,,,,,,,,
+sub-Lalo_ses-20230222,2,339,344,complete,,66.0,12.0,172.0,23.0,1.0,0.1,False,player reward choice_recorded choice_actor captured_tokens previous_reward reward_two_back previous_choice original_order,10.0,11.0,565.7579930502985
+sub-Lalo_ses-20230222,3,511,516,complete,,202.0,28.0,171.0,33.0,1.0,1.0,True,player reward choice_recorded choice_actor captured_tokens previous_reward reward_two_back previous_choice original_order,10.0,12.0,160.33743634611238
+sub-Lalo_ses-20230222,4,682,687,complete,,407.0,64.0,171.0,35.0,0.01,0.01,True,player reward choice_recorded choice_actor captured_tokens previous_reward reward_two_back previous_choice original_order,10.0,12.0,84.38221781385457

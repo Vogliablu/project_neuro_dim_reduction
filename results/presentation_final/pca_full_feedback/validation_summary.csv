@@ -1,0 +1,3 @@
+recording,original_trials,complete_trials,hdf5_complete_pre,starts_before_current_trial,source_cells_checked,old_curve_error,cohort_mean_change,original_array_trials_compared,original_array_trials_exact_at_recovered_anchor,original_array_cell_mismatches_at_corrected_anchor,actor_reward_peak_ms
+sub-Lalo_ses-20230120,452,452,242,40,680,0.0,0.0,20,20,0,310.0
+sub-Offenbach_ses-20230120,452,452,242,40,560,0.0,0.0,20,20,2,120.00000000000001

@@ -1,0 +1,6 @@
+session,fold,train_before_row,first_test_row,status,inner_axis_issues
+sub-Lalo_ses-20230125,0,-5,0,no certified training/test rows,
+sub-Lalo_ses-20230125,1,98,103,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature
+sub-Lalo_ses-20230125,2,201,206,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature
+sub-Lalo_ses-20230125,3,304,309,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature
+sub-Lalo_ses-20230125,4,406,411,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature

@@ -1,0 +1,5 @@
+role,covariate,n,spearman_rho
+0,captured_tokens,233,0.06985950137864881
+1,captured_tokens,219,-0.049918937659861745
+0,trial_duration,233,0.15457948642054017
+1,trial_duration,219,-0.04120214333862694

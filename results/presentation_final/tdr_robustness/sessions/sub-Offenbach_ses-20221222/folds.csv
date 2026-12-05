@@ -1,0 +1,6 @@
+session,fold,train_before_row,first_test_row,status,inner_axis_issues,crossfit_rows,training_switches,test_rows,test_switches,c_a,c_b,interaction,retained_fields,rank_a,rank_b,condition_number
+sub-Offenbach_ses-20221222,0,-5,0,no certified training/test rows,,,,,,,,,,,,
+sub-Offenbach_ses-20221222,1,216,221,Fewer than 60 cross-fitted rows or ten of either class,Invalid scaling or constant neural feature,,,,,,,,,,,
+sub-Offenbach_ses-20221222,2,437,442,complete,,260.0,57.0,220.0,41.0,0.1,0.1,True,player reward choice_recorded choice_actor captured_tokens previous_reward reward_two_back previous_choice original_order,10.0,12.0,122.60223838675624
+sub-Offenbach_ses-20221222,3,657,662,complete,,392.0,77.0,220.0,44.0,10.0,0.1,True,player reward choice_recorded choice_actor captured_tokens previous_reward reward_two_back previous_choice original_order,10.0,12.0,86.3383285659794
+sub-Offenbach_ses-20221222,4,877,882,complete,,699.0,142.0,220.0,45.0,10.0,0.1,True,player reward choice_recorded choice_actor captured_tokens previous_reward reward_two_back previous_choice original_order,10.0,12.0,59.381676657689475

@@ -1,0 +1,17 @@
+period,role,reward,mean,recording
+post_feedback,0,0,-0.01611491717459689,sub-Lalo_ses-20230120
+post_feedback,0,1,0.010407476861688442,sub-Lalo_ses-20230120
+post_feedback,1,0,-0.4485856538104216,sub-Lalo_ses-20230120
+post_feedback,1,1,-0.019670319719558304,sub-Lalo_ses-20230120
+pre_feedback,0,0,-0.22470323059111486,sub-Lalo_ses-20230120
+pre_feedback,0,1,0.02299908204382034,sub-Lalo_ses-20230120
+pre_feedback,1,0,-0.27799600630096205,sub-Lalo_ses-20230120
+pre_feedback,1,1,-0.1074939652697761,sub-Lalo_ses-20230120
+post_feedback,0,0,0.029855068221445975,sub-Offenbach_ses-20230120
+post_feedback,0,1,-0.09135148062418107,sub-Offenbach_ses-20230120
+post_feedback,1,0,0.07689373461853528,sub-Offenbach_ses-20230120
+post_feedback,1,1,-0.06618433057841235,sub-Offenbach_ses-20230120
+pre_feedback,0,0,0.08355196053077929,sub-Offenbach_ses-20230120
+pre_feedback,0,1,-0.04267371336856313,sub-Offenbach_ses-20230120
+pre_feedback,1,0,0.05787260709484074,sub-Offenbach_ses-20230120
+pre_feedback,1,1,-0.08200221011074377,sub-Offenbach_ses-20230120

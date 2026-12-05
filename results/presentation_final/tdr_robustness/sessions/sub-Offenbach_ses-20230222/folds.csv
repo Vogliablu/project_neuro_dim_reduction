@@ -1,0 +1,6 @@
+session,fold,train_before_row,first_test_row,status,inner_axis_issues
+sub-Offenbach_ses-20230222,0,-5,0,no certified training/test rows,
+sub-Offenbach_ses-20230222,1,167,172,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230222,2,339,344,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230222,3,511,516,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature
+sub-Offenbach_ses-20230222,4,682,687,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature

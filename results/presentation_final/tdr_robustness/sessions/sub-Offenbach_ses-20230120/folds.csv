@@ -1,0 +1,6 @@
+session,fold,train_before_row,first_test_row,status,inner_axis_issues,crossfit_rows,training_switches,test_rows,test_switches,c_a,c_b,interaction,retained_fields,rank_a,rank_b,condition_number
+sub-Offenbach_ses-20230120,0,-5,0,no certified training/test rows,,,,,,,,,,,,
+sub-Offenbach_ses-20230120,1,92,97,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature,,,,,,,,,,,
+sub-Offenbach_ses-20230120,2,189,194,Invalid scaling or constant neural feature,Invalid scaling or constant neural feature,,,,,,,,,,,
+sub-Offenbach_ses-20230120,3,286,291,Fewer than 60 cross-fitted rows or ten of either class,Invalid scaling or constant neural feature,,,,,,,,,,,
+sub-Offenbach_ses-20230120,4,383,388,complete,,75.0,20.0,97.0,9.0,0.01,0.01,False,player reward choice_recorded choice_actor captured_tokens previous_reward reward_two_back previous_choice original_order,10.0,11.0,594.0419895591565
